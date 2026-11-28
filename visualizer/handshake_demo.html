@@ -293,13 +293,6 @@ function drawScene(ctx, P, t, cars) {
   ctx.fillStyle = P.dumpster; ctx.strokeStyle = P.dumpLine; ctx.lineWidth = 1.5;
   ctx.fillRect(px(Du.s) - SC * Du.len / 2, py(Du.d) - SC * Du.wid / 2, SC * Du.len, SC * Du.wid);
   ctx.strokeRect(px(Du.s) - SC * Du.len / 2, py(Du.d) - SC * Du.wid / 2, SC * Du.len, SC * Du.wid);
-  const Hc = humanAt(t, cars);                                                                        /* sends no frame */
-  drawPlainCar(ctx, { s: Hc.s, d: Hc.d, h: Hc.h, steer: Hc.steer, len: Hc.len, wid: Hc.wid }, 'sedan', '#4a5566', P);
-  drawPlainCar(ctx, Object.assign({ h: 180 }, S.whiteSuv), 'suv', '#c3c8d0', P);
-  drawPlainCar(ctx, Object.assign({ h: 180 }, S.blueCar), 'sedan', '#5d7290', P);
-  label(ctx, 'human-driven (no frame)', Math.max(px(Hc.s), 62), py(Hc.d - Hc.wid / 2) + 12, '10px sans-serif', P.text, 'center');   /* below it: car B passes above it */
-  label(ctx, 'parked SUV', px(S.whiteSuv.s), py(S.whiteSuv.d + S.whiteSuv.wid / 2) - 4, '10px sans-serif', P.text, 'center');
-  label(ctx, 'parked car', px(S.blueCar.s), py(S.blueCar.d + S.blueCar.wid / 2) - 4, '10px sans-serif', P.text, 'center');
   drawStick(ctx, S.person.s, S.person.d, P.ped);                                                      /* the one person, behind the SUV */
   label(ctx, 'person', px(S.person.s), py(S.person.d) - 18, '600 10px sans-serif', P.ped, 'center');
   if (!PROTO || t < 12.5) label(ctx, 'parking lot', px(1090), py(S.walkFar.d1) - 6, '10px sans-serif', P.text, 'right');   /* the status box sits there later */
@@ -308,6 +301,16 @@ function drawScene(ctx, P, t, cars) {
   if (!evNear) label(ctx, 'centre line', px(-1600), py(mid) - 4, '10px sans-serif', '#FAC775', 'left');
   label(ctx, 'near sidewalk (where the clip was filmed)', px(-1250), py(-412), '10px sans-serif', P.text, 'left');
   label(ctx, 'dumpster', px(Du.s), py(Du.d) + SC * Du.wid / 2 + 11, '10px sans-serif', P.text, 'center');
+}
+function drawOtherCars(ctx, P, t, cars) {                                                             /* drawn above route lines alongside A/B/C */
+  const S = SCENE;
+  const Hc = humanAt(t, cars);                                                                        /* sends no frame */
+  drawPlainCar(ctx, { s: Hc.s, d: Hc.d, h: Hc.h, steer: Hc.steer, len: Hc.len, wid: Hc.wid }, 'sedan', '#4a5566', P);
+  drawPlainCar(ctx, Object.assign({ h: 180 }, S.whiteSuv), 'suv', '#c3c8d0', P);
+  drawPlainCar(ctx, Object.assign({ h: 180 }, S.blueCar), 'sedan', '#5d7290', P);
+  label(ctx, 'human-driven (no frame)', Math.max(px(Hc.s), 62), py(Hc.d - Hc.wid / 2) + 12, '10px sans-serif', P.text, 'center');   /* below it: car B passes above it */
+  label(ctx, 'parked SUV', px(S.whiteSuv.s), py(S.whiteSuv.d + S.whiteSuv.wid / 2) - 4, '10px sans-serif', P.text, 'center');
+  label(ctx, 'parked car', px(S.blueCar.s), py(S.blueCar.d + S.blueCar.wid / 2) - 4, '10px sans-serif', P.text, 'center');
 }
 
 /* ---------- scene state (scripted motion) ---------- */
@@ -930,6 +933,7 @@ function drawStreet(ctx, t, P) {
     }
   }
   drawRoutes(ctx, P, t);
+  drawOtherCars(ctx, P, t, cars);
   drawCar(ctx, P, 'A', cars.A, 'A');
   drawCar(ctx, P, 'B', cars.B, 'B');
   drawCar(ctx, P, 'C', cars.C, 'C');
