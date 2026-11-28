@@ -26,7 +26,8 @@ When two automated vehicles meet head-on in a single-car street without a shared
 
 1. **Shared Narrow-Segment Map:** Encodes passable width, passing bays, and uphill/downhill priority across three real-street scenes (`M1` `380 cm` `MEASURED`, `M2` `305 cm` `PHOTO_ESTIMATE`, `M3` `17.1%` slope / `450 cm` `MEASURED_UNCONFIRMED`).
 2. **Ephemeral Handshake via `/dev/v2v_ttl`:** Our custom QNX 8.0.6 resource manager (`devctl`, `ionotify`, `ConnectClientInfo`, `ClockCycles`, `procmgr_ability`) enforces per-segment mutual exclusion and bounded leases over signed `138 B` frames and `106 B` plan-hash votes.
-3. **QNX 8.0.6 Commitment Boundary:** `secpolcompile` confines `/dev/v2v_ttl` and blocks planner-to-gate signals even as root; `gate` and `act` run at `SCHED_FIFO 66/65` with `_NTO_CHF_COID_DISCONNECT` / `_PULSE_CODE_COIDDEATH` disconnect detection, custom `mkqnximage` IFS + `slm` supervision, and a cross-compiled Rust `staticlib` trust core (`slog2`, `tracelogger`, `/sysram`).
+3. **QNX 8.0.6 Commitment Boundary:** `secpolcompile` confines `/dev/v2v_ttl` and blocks planner-to-gate signals even as root; `gate` and `act` run at `SCHED_FIFO 66/65` with `_NTO_CHF_COID_DISCONNECT` / `_PULSE_CODE_COIDDEATH` disconnect detection, custom `mkqnximage` IFS + `slm` supervision (`slog2`, `tracelogger`, `/sysram`).
+4. **Memory-Safe Hybrid Core (`no_std` Rust `staticlib`):** C owns the QNX resource-manager shell (`resmgr_attach`, `dispatch_*`, `iofunc_*`), while `rust_port/` compiles the pure state-machine/CRC/vote logic as a `no_std` `staticlib` (`aarch64-unknown-nto-qnx800`, zero `unsafe` in `gateway.rs`/`votes.rs`/`silent.rs`, `unsafe` confined to `*_ffi.rs`) linked into the QNX build (`0` differences across `5` `nopol` differential harnesses).
 
 ---
 
@@ -45,16 +46,20 @@ When two automated vehicles meet head-on in a single-car street without a shared
 
 ---
 
-## 4. Quick Verification (30-Second Judge Path)
+## 4. Quick Verification (3-Tier Judge Funnel)
 
-* **Zero-install interactive walkthrough (browser):** Open the live simulation in your browser — [Before & After](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/before_after.html) (side-by-side deadlock vs. deterministic handshake), [Interactive Handshake Demo](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/handshake_demo.html), or [GIF Portal](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/portal.html) (source in the [GitHub repo](https://github.com/jiarong0423/ephemeral-v2v-qnx)).
-* **Host verification & recorded QNX 8.0.6 log check (no QNX licence needed):**
+| Tier | Environment & Time | What You Can Verify |
+|---|---|---|
+| **Tier 1: Zero-install visual walkthrough** | Any browser (`~30 s`) | Live simulation walkthroughs: [Before & After](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/before_after.html) (deadlock vs. deterministic handshake), [Interactive Handshake Demo](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/handshake_demo.html), and [GIF Portal](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/portal.html) (source in the [GitHub repo](https://github.com/jiarong0423/ephemeral-v2v-qnx)) |
+| **Tier 2: Offline host & QNX log audit** | macOS / Linux, no QNX licence (`~1 min`) | Re-run host C/Rust tests, legal-gap checker, and deterministic QNX 8.0.6 serial-log verifier (commands below) |
+| **Tier 3: Full QNX 8.0.6 cross-build & QEMU boot** | QNX SDP 8.0.6 + QEMU `aarch64le` (`~5 min`) | Rebuild C + Rust `staticlib`, compile `secpol`, pack IFS with `mkqnximage`, and boot QNX 8.0.6 ([recipe](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/TECHNICAL_APPENDIX.md#5-build-and-boot-on-qnx-806-qemu-aarch64le)) |
+
+* **Tier 2 copy-paste commands (no QNX licence needed):**
   * `make -C qnx_target test` → `ALL PASS (0 failed)` & `SECMEM ALL PASS (0 failed)`
   * `cd rust_port && cargo test` → `16 passed; 0 failed`
   * `node visualizer/legal_gap_report.mjs` → `RESULT: PASS` (`>= 50 cm` moving-vehicle clearance)
   * `bash scripts/g23_qnx_check.sh evidence/qnx_806/logs/g23s_qnx_secpol.serial.clean.log secpol secure` → `PASS CHK-DENY` (`6/6` + `4,218/4,218` `EPERM`) & `CHECK secpol ALL PASS`
   * Python 3.10+ check: `python3 -I j24c/scripts/j24c_gt_analyzer.py selftest` → `CHECK GT ALL PASS total_episodes=210`
-* **Full QNX 8.0.6 build & boot recipe:** [`docs/TECHNICAL_APPENDIX.md`](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/TECHNICAL_APPENDIX.md#5-build-and-boot-on-qnx-806-qemu-aarch64le)
 
 ---
 
