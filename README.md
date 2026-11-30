@@ -2,7 +2,7 @@
 
 **Category:** Automotive & Mobility · **Bonus Track:** Best Use of QNX-Specific Technologies  
 **Target & Toolchain:** QNX Neutrino RTOS 8.0.6 (`aarch64le` QEMU TCG) · QNX SDP 8.0.6 (`qcc`, `mkqnximage`, `secpolcompile`), C & Rust (`staticlib`)  
-**Development Window:** Nov 3 – Nov 26, 2026 (QNX Global Hackathon Submission Period)
+**Built during:** the QNX Global Hackathon Submission Period (Nov 2 – Dec 15, 2026); work started Nov 3, 2026
 
 > **Demo video line references:** Line numbers shown in the demo video (`README.md:3–136`) point to `README.md` at commit [`fd47ccd`](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/fd47ccd/README.md).
 
