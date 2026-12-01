@@ -19,7 +19,7 @@ import hashlib
 import re
 import sys
 
-BASE_SHA = "748dc894aa7d89fc414d596d4c69f3ef31ca87f135f1b3141986b043af2b63a1"  # 2026-11-26 G23S: 8.0.6 combined policy (G17L learn, ledger 51); old fe79f993bf9c9c40 isolated
+BASE_SHA = "0c4fd7c2f7636e7f97cc8487e3b7d95d30f156ac77aa3e529e2060d8ca434878"  # public redacted G23S base policy (docs/REDACTIONS.md:24; pre-redaction sha256 748dc894aa7d89fc414d596d4c69f3ef31ca87f135f1b3141986b043af2b63a1)
 FORBIDDEN = ("spawn", "fork", "pathspace", "public_channel", "io", "mem_phys", "settypeid", "channel_connect")
 
 
