@@ -1,0 +1,12 @@
+QNX_HOST=/workspace/qnx800/host/linux/x86_64
+QNX_TARGET=/workspace/qnx800/target/qnx
+MAKEFLAGS=-I/workspace/qnx800/target/qnx/usr/include
+rustc 1.85.1-dev
+-rw-r--r-- 1 root root 2520932 Dec  1 07:05 /workspace/qnx_target/build_probe/806/libv2v_core-aarch64.a
+total 3116
+-rw-r--r-- 1 root root 2520932 Dec  1 07:05 libv2v_core-aarch64.a
+-rwxr-xr-x 1 root root   18984 Dec  1 07:05 probe_ext-aarch64
+-rwxr-xr-x 1 root root   24224 Dec  1 07:05 probe_ext3-aarch64
+-rwxr-xr-x 1 root root   19448 Dec  1 07:05 probe_ipc-aarch64
+-rwxr-xr-x 1 root root  577696 Dec  1 07:05 v2v-ttl-resmgr-aarch64
+-rwxr-xr-x 1 root root   19152 Dec  1 07:05 v2v_shed_harness-aarch64

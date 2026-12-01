@@ -45,3 +45,4 @@ Consequence for hashes: the sha256 of a published copy differs from the original
 - `qnx_reg_20261118/abl_full/spec2_b4m4abl_runs.csv` (one row per run, `201,124,095` bytes, over the GitHub file limit); see `qnx_reg_20261118/NOTES_594000.md`.
 - Images (`ifs.bin`, disk images), the QNX SDP, the licence directory, keys and binaries.
 | `evidence/qnx_806/logs/g23s_rec_qnx_summary.txt` | 36 | local path prefix -> `<WORKDIR>/` | `f07565a419d7cdb996cddfcaf7e38b5cede765fc3ddea5cd3f563c73bfd9d340` | `c1d78fea2218c089a90ffff4d2c5b861ec57cfb18f796fc312532d1bb6955ee1` |
+| `evidence/qnx_806/cpu_offline_20261201/PROBE_RUN_R.sh` | 21,48 | local path prefix -> `<local-scratch>`; Chinese note in comment -> English | `34cdf82fc52dab8c9b1bd1a7682b8d56f874c076c692bb9bf17f1669d9ee771b` | `62fe191c9b664f5f5d7c42df6f734ad49e00c6c66c7d58e57c3fd49e6cc4a4a6` |
