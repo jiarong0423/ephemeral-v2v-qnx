@@ -1,5 +1,7 @@
 # rust_port: Stage 1 of the Rust track (2026-11-10)
 
+*Historical porting record (`2026-11-10`–`2026-11-15`, host-only stage). For subsequent QNX SDP 8.0.6 on-target Rust execution (`RC1` and `M5` CPU-offlining runs), see [`docs/QNX_EVIDENCE_TABLE.md`](../docs/QNX_EVIDENCE_TABLE.md).*
+
 The C code (`qnx_target/`) is the reference and is **not changed**. `rust_port/` holds a Rust port of the pure logic, checked
 bit for bit against the C original by running both on the same inputs.
 
