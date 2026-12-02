@@ -15,13 +15,12 @@
 
 > Crawl-speed simulation prototype (`<= 0.3 m/s`, up to 3 vehicles) on QNX 8.0.6 in QEMU. Not certified; QEMU timings are relative, not hardware real-time bounds.
 
-| To check | Where to look |
+| Judging criterion | Where it is answered |
 |---|---|
-| QNX implementation | [Commitment boundary](#2-three-layer-architecture): resource manager `/dev/v2v_ttl`, `secpol`, `SCHED_FIFO 66/65`, `_PULSE_CODE_COIDDEATH`, `slm`; [QNX evidence table](docs/QNX_EVIDENCE_TABLE.md) |
-| Measured results | [Headline results](#3-headline-results) |
-| Try it | [30-second judge path](#4-quick-verification-30-second-judge-path): browser walkthroughs with no install |
-| The problem | [Narrow streets, interference with fire response, undisclosed remote assistance](#1-the-problem) |
-| Role of AI | A road-entry permit that expires, decided by deterministic C and Rust; [how AI agents built and audited it](#5-role-of-ai-scope--honest-disclosures) |
+| Technological Implementation | [Commitment boundary](#2-three-layer-architecture): resource manager `/dev/v2v_ttl`, `secpol`, `SCHED_FIFO 66/65`, `_PULSE_CODE_COIDDEATH`, `slm`; [QNX evidence table](docs/QNX_EVIDENCE_TABLE.md); [measured results](#3-headline-results) |
+| Design | [30-second judge path](#4-quick-verification-30-second-judge-path): browser walkthroughs with no install; [three-layer architecture](#2-three-layer-architecture) |
+| Potential Impact | [The problem](#1-the-problem): narrow streets, interference with fire response, undisclosed remote assistance |
+| Innovation & AI Creativity | A road-entry permit that expires, decided by deterministic C and Rust; [how AI agents built and audited it](#5-role-of-ai-scope--honest-disclosures) |
 
 ---
 
