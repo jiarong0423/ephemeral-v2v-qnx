@@ -14,7 +14,7 @@
 |---|---|
 | Technological Implementation | [Commitment boundary](#2-three-layer-architecture): resource manager `/dev/v2v_ttl`, `secpol`, `SCHED_FIFO 66/65`, `_PULSE_CODE_COIDDEATH`, `slm`; [QNX evidence table](docs/QNX_EVIDENCE_TABLE.md); [measured results](#3-headline-results) |
 | Design | [30-second judge path](#4-quick-verification-30-second-judge-path): browser walkthroughs with no install; [three-layer architecture](#2-three-layer-architecture) |
-| Potential Impact | [The problem](#1-the-problem): narrow streets, interference with fire response, undisclosed remote assistance |
+| Potential Impact | [The problem](#1-the-problem): narrow streets and fire-response interference; where it could start; why QNX |
 | Innovation & AI Creativity | A road-entry permit that expires, decided by deterministic C and Rust; [how AI agents built and audited it](#5-role-of-ai-scope--honest-disclosures) |
 
 **Why 8.0.6:** built and run on QNX SDP 8.0.6 (each probe image build checks the 8.0.6 `procnto` hash `44f563a0` and `LDQNX` boot line), with the Rust trust core compiled by QNX's Rust package (`rustc 1.85.1-dev`) and linked as a `staticlib` (`evidence/qnx_806/cpu_offline_20261201/compile_806.log:4`; M5 logs: `evidence/qnx_806/cpu_offline_20261201/`). **In our runs, timer delegation kept the expiry sweep alive while CPUs went offline:** with QNX's documented `TimerDelegate` flow, sweeps held ~50/s through 8 CPU 1/0 offline/online cycles in 3 of 3 boots, versus 0.3/s when CPU 0 (the timer's CPU) went offline without delegation (QEMU TCG, 2 CPUs, `nopol`; full scope in [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md)). Numbers and log lines: [`docs/CLAIMS_INDEX.md`](docs/CLAIMS_INDEX.md).
@@ -30,6 +30,10 @@ When two automated vehicles meet head-on in a single-car street without a shared
 - **Urban geometry bottleneck:** **20.7%** of Taipei City's listed road length (`294,081 m` of `1,421,942 m`; `data.gov.tw 132587`, end of 2025) is under `6 m` wide, turning into one-lane squeezes once curbs are occupied.
 - **Emergency response interference:** San Francisco's rehearing filing (`CPUC A.23-09-015`, through `2023-08-07`) cited **55 written reports** of driverless vehicles interfering with fire response.
 - **Remote-assist opacity:** **0 of 7** autonomous-vehicle operators surveyed by a U.S. Senate oversight inquiry (`Sen. Edward J. Markey, "Remote Backseat Operators", 2026-03-31`) disclosed how often remote human operators intervene.
+
+**Where it could start (a proposed first setting, not tried with any operator).** The rule needs every vehicle that has to move to send signed frames: a car that sends none is seen, but the plan cannot ask it to move. So the first setting we would target is a narrow shared way where one operator runs every vehicle, such as carts in a warehouse or factory aisle, or shuttles on a campus lane. One owner can put the same rule and one fleet certificate authority (simulated in our prototype) on all of them, with no agreement needed between carmakers. We have not surveyed or piloted such a site; our scenes are street scenes in simulation.
+
+**Why this needs QNX.** A permit to enter a one-car road is only useful if it is withdrawn on time when something fails. On QNX 8.0.6, our resource manager `/dev/v2v_ttl` and gate hold that decision, `secpol` blocks the planner from signalling the gate even as root, `gate` and `act` run at `SCHED_FIFO 66/65`, and a channel-death pulse tells the actuator that the gate is gone. In our QEMU runs the actuator saw gate death within 5–10 ms (12 ms in a separate run); with that watch switched off, braking waited for permit expiry, 477 ms. Under load, p99 decision-to-actuation was 11.9–12.0 ms with the priority settings and 30.0–36.0 ms without. When the planner was killed, the gate revoked the permit, the car stopped, and `slm` started a new planner. These are relative QEMU TCG timings, not hardware real-time bounds.
 
 ---
 

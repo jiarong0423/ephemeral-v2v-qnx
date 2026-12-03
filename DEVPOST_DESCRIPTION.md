@@ -21,6 +21,10 @@ When two automated vehicles meet head-on in a single-car street without a shared
 
 *What if both vehicles shared one lightweight, zero-OEM-bias give-way rule, backed by a QNX 8.0.6 microkernel commitment gate that no planner can override?*
 
+**Where it could start (a proposed first setting, not tried with any operator).** The rule needs every vehicle that has to move to send signed frames: a car that sends none is seen, but the plan cannot ask it to move. So the first setting we would target is a narrow shared way where one operator runs every vehicle, such as carts in a warehouse or factory aisle, or shuttles on a campus lane. One owner can put the same rule and one fleet certificate authority (simulated in our prototype) on all of them, with no agreement needed between carmakers. We have not surveyed or piloted such a site; our scenes are street scenes in simulation.
+
+**Why this needs QNX.** A permit to enter a one-car road is only useful if it is withdrawn on time when something fails. On QNX 8.0.6, our resource manager `/dev/v2v_ttl` and gate hold that decision, `secpol` blocks the planner from signalling the gate even as root, `gate` and `act` run at `SCHED_FIFO 66/65`, and a channel-death pulse tells the actuator that the gate is gone. In our QEMU runs the actuator saw gate death within 5–10 ms (12 ms in a separate run); with that watch switched off, braking waited for permit expiry, 477 ms. Under load, p99 decision-to-actuation was 11.9–12.0 ms with the priority settings and 30.0–36.0 ms without. When the planner was killed, the gate revoked the permit, the car stopped, and `slm` started a new planner. These are relative QEMU TCG timings, not hardware real-time bounds.
+
 ---
 
 ## 2. Three-Layer Architecture (4 Core Pillars on QNX 8.0.6)
