@@ -1,5 +1,7 @@
 # QNX-Ephemeral-V2V: Deterministic Narrow-Lane Give-Way Logic on QNX 8.0.6
 
+**Two cars meet in a lane only one can use. Each computes the same give-way plan from the same frames (or all hold), and QNX refuses road entry without a short, unexpired permit.**
+
 **Hackathon Category:** Automotive & Mobility · **Bonus Track:** Best Use of QNX-Specific Technologies  
 **Target & Toolchain:** QNX Neutrino RTOS 8.0.6 (`aarch64le` QEMU TCG) · QNX SDP 8.0.6 (`qcc`, `mkqnximage`, `secpolcompile`), C & Rust (`staticlib`)  
 **Built during:** the QNX Global Hackathon Submission Period (Nov 2 – Dec 15, 2026); work started Nov 3, 2026  
