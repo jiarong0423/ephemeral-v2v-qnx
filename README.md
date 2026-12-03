@@ -1,19 +1,14 @@
 # QNX-Ephemeral-V2V: Deterministic Narrow-Lane Give-Way Logic on QNX 8.0.6
 
-**Category:** Automotive & Mobility · **Bonus Track:** Best Use of QNX-Specific Technologies  
-**Target & Toolchain:** QNX Neutrino RTOS 8.0.6 (`aarch64le` QEMU TCG) · QNX SDP 8.0.6 (`qcc`, `mkqnximage`, `secpolcompile`), C & Rust (`staticlib`)  
-**Built during:** the QNX Global Hackathon Submission Period (Nov 2 – Dec 15, 2026); work started Nov 3, 2026  
-**Why 8.0.6:** built and run on QNX SDP 8.0.6 (each probe image build checks the 8.0.6 `procnto` hash `44f563a0` and `LDQNX` boot line), with the Rust trust core compiled by QNX's Rust package (`rustc 1.85.1-dev`) and linked as a `staticlib` (`evidence/qnx_806/cpu_offline_20261201/compile_806.log:4`; M5 logs: `evidence/qnx_806/cpu_offline_20261201/`). **In our runs, timer delegation kept the expiry sweep alive while CPUs went offline:** with QNX's documented `TimerDelegate` flow, sweeps held ~50/s through 8 CPU 1/0 offline/online cycles in 3 of 3 boots, versus 0.3/s when CPU 0 (the timer's CPU) went offline without delegation (QEMU TCG, 2 CPUs, `nopol`; full scope in [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md)). Numbers and log lines: [`docs/CLAIMS_INDEX.md`](docs/CLAIMS_INDEX.md).
-
-> **Demo video line references:** Line numbers shown in the demo video (`README.md:3–136`) point to `README.md` at commit [`fd47ccd`](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/fd47ccd/README.md).
-
----
-
 **Two cars meet in a lane only one can use. Each computes the same give-way plan from the same frames (or all hold), and QNX refuses road entry without a short, unexpired permit.**
 
 **[▶ Demo video](https://youtu.be/A0JHDZikK7w)** · **[▶ Live walkthrough](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/before_after.html)** (simulation, in your browser) · [Claims and log lines](docs/CLAIMS_INDEX.md) · [QNX evidence table](docs/QNX_EVIDENCE_TABLE.md) · [Known limitations](KNOWN_LIMITATIONS.md)
 
 > Crawl-speed simulation prototype (`<= 0.3 m/s`, up to 3 vehicles) on QNX 8.0.6 in QEMU. Not certified; QEMU timings are relative, not hardware real-time bounds.
+
+**Category:** Automotive & Mobility · **Bonus Track:** Best Use of QNX-Specific Technologies  
+**Target & Toolchain:** QNX Neutrino RTOS 8.0.6 (`aarch64le` QEMU TCG) · QNX SDP 8.0.6 (`qcc`, `mkqnximage`, `secpolcompile`), C & Rust (`staticlib`)  
+**Built during:** the QNX Global Hackathon Submission Period (Nov 2 – Dec 15, 2026); work started Nov 3, 2026  
 
 | Judging criterion | Where it is answered |
 |---|---|
@@ -21,6 +16,10 @@
 | Design | [30-second judge path](#4-quick-verification-30-second-judge-path): browser walkthroughs with no install; [three-layer architecture](#2-three-layer-architecture) |
 | Potential Impact | [The problem](#1-the-problem): narrow streets, interference with fire response, undisclosed remote assistance |
 | Innovation & AI Creativity | A road-entry permit that expires, decided by deterministic C and Rust; [how AI agents built and audited it](#5-role-of-ai-scope--honest-disclosures) |
+
+**Why 8.0.6:** built and run on QNX SDP 8.0.6 (each probe image build checks the 8.0.6 `procnto` hash `44f563a0` and `LDQNX` boot line), with the Rust trust core compiled by QNX's Rust package (`rustc 1.85.1-dev`) and linked as a `staticlib` (`evidence/qnx_806/cpu_offline_20261201/compile_806.log:4`; M5 logs: `evidence/qnx_806/cpu_offline_20261201/`). **In our runs, timer delegation kept the expiry sweep alive while CPUs went offline:** with QNX's documented `TimerDelegate` flow, sweeps held ~50/s through 8 CPU 1/0 offline/online cycles in 3 of 3 boots, versus 0.3/s when CPU 0 (the timer's CPU) went offline without delegation (QEMU TCG, 2 CPUs, `nopol`; full scope in [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md)). Numbers and log lines: [`docs/CLAIMS_INDEX.md`](docs/CLAIMS_INDEX.md).
+
+> **Demo video line references:** Line numbers shown in the demo video (`README.md:3–136`) point to `README.md` at commit [`fd47ccd`](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/fd47ccd/README.md).
 
 ---
 
