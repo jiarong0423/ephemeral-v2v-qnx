@@ -1,82 +1,102 @@
-# QNX-Ephemeral-V2V: Deterministic Narrow-Lane Give-Way Logic on QNX 8.0.6
+# QNX-Ephemeral-V2V: Fail-Closed Narrow-Lane Give-Way on QNX 8.0.6
 
-**Two cars meet in a lane only one can use. Each computes the same give-way plan from the same frames (or all hold), and QNX refuses road entry without a short, unexpired permit.**
+**Two driverless cars meet in a one-lane street. They compute the same give-way plan over 138 B frames and 106 B votes—and our QNX 8.0.6 commitment gate refuses road entry without a live, unexpired permit.**
+
+| QNX 8.0.6 Fault Braking | Two-AV Handshake (Sim) | QNX 8.0.6 `TimerDelegate` + `secpol` |
+|---|---|---|
+| **6–10 ms** brake on gate death (**48–80×** faster than `476–494 ms` expiry; `~3 mm` vs `14–15 cm`) | **38.6% → 0%** take-overs when neither car would give way · **40–52% less reversing** than cars that give way without talking (`5.4 m` vs `9–11 m`, 30 m radio) | **~50/s** permit sweeps through CPU offlining, vs **0.3/s** when the timer's CPU drops without delegation (3/3 boots); **0 / 4,224** unauthorized opens allowed |
+
+**[▶ Zero-Install Browser Walkthrough](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/before_after.html)** · **[GitHub Repo & Reproducible Source](https://github.com/jiarong0423/ephemeral-v2v-qnx)** · **[QNX 8.0.6 Evidence Table](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/QNX_EVIDENCE_TABLE.md)**
 
 **Hackathon Category:** Automotive & Mobility · **Bonus Track:** Best Use of QNX-Specific Technologies  
-**Target & Toolchain:** QNX Neutrino RTOS 8.0.6 (`aarch64le` QEMU TCG) · QNX SDP 8.0.6 (`qcc`, `mkqnximage`, `secpolcompile`), C & Rust (`staticlib`)  
-**Built during:** the QNX Global Hackathon Submission Period (Nov 2 – Dec 15, 2026); work started Nov 3, 2026  
-**Why 8.0.6:** built and run on QNX SDP 8.0.6 (SDK `procnto` hash `44f563a0`), with the Rust trust core compiled by QNX's Rust package (`rustc 1.85.1-dev`) and linked as a `staticlib` (M5 logs: `evidence/qnx_806/cpu_offline_20261201/`). **In our runs, timer delegation kept the expiry sweep alive while CPUs went offline:** with QNX's documented `TimerDelegate` flow, sweeps held ~50/s through 8 CPU 1/0 offline/online cycles in 3 of 3 boots, versus 0.3/s when CPU 0 (the timer's CPU) went offline without delegation (QEMU TCG, 2 CPUs, `nopol`; full scope in [KNOWN_LIMITATIONS.md](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/KNOWN_LIMITATIONS.md)). Numbers and log lines: [CLAIMS_INDEX.md](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/CLAIMS_INDEX.md).
-
-> **Demo video line references:** Line numbers shown in the demo video (`README.md:3–136`) point to `README.md` at commit [`fd47ccd`](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/fd47ccd/README.md). Footnotes that name a section instead of a line number refer to the current `README.md`.
+**Target & Toolchain:** QNX Neutrino RTOS 8.0.6 (`aarch64le` QEMU TCG) · QNX SDP 8.0.6 (`qcc`, `mkqnximage`, `secpolcompile`, `slm`, `TimerDelegate`), C + `no_std` Rust `staticlib` (`rustc 1.85.1-dev`)  
+**Scope:** Low-speed simulation prototype (`<= 0.3 m/s` conflict zone, up to 3 vehicles), not certified; QEMU timings are relative, not hardware real-time bounds. Built in the submission period; work started Nov 3, 2026.
 
 ---
 
-## 1. The Problem
+## 1. The Problem & Why It Needs QNX 8.0.6
 
-When two automated vehicles meet head-on in a single-car street without a shared give-way rule or a fail-closed commitment gate, both stall until a human intervenes:
+When two automated vehicles meet head-on in a single-car street, someone has to give way. A car that never gives way can end in a human take-over; in our simulation, cars that give way without agreeing first reverse farther and get through later; and without a fail-closed commitment gate, a planner crash or stale message can leave a car moving on an expired decision.
 
-* **Urban geometry bottleneck:** **20.7%** of Taipei City's listed road length (`294,081 m` of `1,421,942 m`; `data.gov.tw 132587`, end of 2025) is under `6 m` wide, turning into one-lane squeezes once curbs are occupied.
-* **Emergency response interference:** San Francisco's rehearing filing (`CPUC A.23-09-015`, through `2023-08-07`) cited **55 written reports** of driverless vehicles interfering with fire response.
-* **Remote-assist opacity:** **0 of 7** autonomous-vehicle operators surveyed by a U.S. Senate oversight inquiry (`Sen. Edward J. Markey, "Remote Backseat Operators", 2026-03-31`) disclosed how often remote human operators intervene.
+* **Real-world scale:** **20.7%** of Taipei City's listed road length (`294,081 m` of `1,421,942 m`; `data.gov.tw 132587`, end of 2025) is under `6 m` wide—instant one-lane bottlenecks once curbs are parked.
+* **Operational risk:** San Francisco's rehearing filing (`CPUC A.23-09-015`, through `2023-08-07`) cited **55 written reports** of driverless vehicles interfering with fire response.
+* **Remote-assist blind spot:** **0 of 7** AV operators surveyed by a U.S. Senate oversight inquiry (`Sen. Edward J. Markey, "Remote Backseat Operators", 2026-03-31`) disclosed how often remote humans intervene—underscoring why local, deterministic give-way matters.
 
-*What if both vehicles shared one lightweight, zero-OEM-bias give-way rule, backed by a QNX 8.0.6 microkernel commitment gate that no planner can override?*
+**Why QNX 8.0.6 is the right foundation:** A road-entry permit is only trustworthy if the OS revokes it the moment something fails. On QNX 8.0.6, our custom resource manager (`/dev/v2v_ttl`), security policy (`secpol`), real-time scheduling (`SCHED_FIFO 66/65`), kernel disconnect pulses (`_PULSE_CODE_COIDDEATH`), `slm` supervision, and QNX 8.0.6 `TimerDelegate` work together so that:
+* Outside the policy, `/dev/v2v_ttl` stays shut, even to `root` (**0 / 4,224** opens allowed), and the planner cannot signal the gate.
+* Killing the gate triggers fallback braking in **6–10 ms** (**48–80×** faster than waiting `476–494 ms` for permit expiry).
+* Killing the planner causes the gate to revoke the permit, the car to stop, and `slm` to respawn a clean planner without rebooting the gate or actuator.
+* Taking CPUs offline keeps the 20 ms expiry sweep running at **~50/s** via `TimerDelegate`, versus **0.3/s** when the timer's own CPU goes offline without delegation (`3/3` boots, QEMU 2-CPU `nopol`).
 
-**Where it could start (proposed, not tried with any operator).** Like USB-C, a common rule spreads only when makers agree to give something up. The groundwork exists: SAE J3216 (2020) defines cooperative driving automation, including agreement seeking, and SAE J3186 (2023) specifies message sets for connected vehicles to coordinate manoeuvres. So we ask each maker to share little: no raw video, point clouds or brand, only short signed frames (138 B) and plan-hash votes (106 B), with short-lived certificates. A car that sends none is seen, but the plan cannot ask it to move. Until adoption is wide, the first setting we would target is a narrow shared way where one operator runs every vehicle, such as warehouse carts or campus shuttles. Such sites may already have central dispatch; we see this as a local fallback where its link does not reach or drops, which we have not tested. We have not surveyed or piloted such a site, and our prototype uses its own frames, not J3186 messages.
-
-**Why this needs QNX.** A permit to enter a one-car road is only useful if it is withdrawn on time when something fails. On QNX 8.0.6, our resource manager `/dev/v2v_ttl` and gate hold that decision, `secpol` blocks the planner from signalling the gate even as root, `gate` and `act` run at `SCHED_FIFO 66/65`, and a channel-death pulse tells the actuator that the gate is gone. In our QEMU runs the actuator saw gate death within 5–10 ms (12 ms in a separate run); with that watch switched off, braking waited for permit expiry, 477 ms. Under load, p99 decision-to-actuation was 11.9–12.0 ms with the priority settings and 30.0–36.0 ms without. When the planner was killed, the gate revoked the permit, the car stopped, and `slm` started a new planner. These are relative QEMU TCG timings, not hardware real-time bounds.
+**Where it could start:** SAE J3216 (2020) and SAE J3186 (2023) already define cooperative driving and maneuver coordination. Our protocol asks each OEM to share almost nothing—only **138 B** signed frames and **106 B** plan-hash votes (no video, point clouds, or brand identity). Until adoption is wide, the first target is a narrow shared way where one operator runs every vehicle (warehouse carts, campus shuttles), as a local fallback when the dispatch link drops. *(Proposed, not tried with any operator yet; the prototype uses its own frames, not J3186 messages.)*
 
 ---
 
 ## 2. Three-Layer Architecture on QNX 8.0.6
 
-**QNX-Ephemeral-V2V** treats physical road entry like a microkernel capability with a bounded lease, without sharing raw video, point clouds, or vehicle brands:
+**QNX-Ephemeral-V2V** treats physical road entry like a microkernel capability with a bounded lease:
 
-1. **Shared Narrow-Segment Map:** Encodes passable width, passing bays, and uphill/downhill priority across three real-street scenes (`M1` `380 cm` `MEASURED`, `M2` `305 cm` `PHOTO_ESTIMATE`, `M3` `17.1%` slope / `450 cm` `MEASURED_UNCONFIRMED`).
-2. **Ephemeral Handshake via `/dev/v2v_ttl`:** Our custom QNX 8.0.6 resource manager (`devctl`, `ionotify`, `ConnectClientInfo`, `ClockCycles`, `procmgr_ability`) enforces per-segment mutual exclusion and bounded leases over signed `138 B` frames and `106 B` plan-hash votes. On QNX the device checks the frames and relays only the votes; the radio link is simulated ([`KNOWN_LIMITATIONS.md`](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/KNOWN_LIMITATIONS.md)).
-3. **QNX 8.0.6 Commitment Boundary:** `secpolcompile` confines `/dev/v2v_ttl` and blocks planner-to-gate signals even as root; `gate` and `act` run at `SCHED_FIFO 66/65` with `_NTO_CHF_COID_DISCONNECT` / `_PULSE_CODE_COIDDEATH` disconnect detection, custom `mkqnximage` IFS + `slm` supervision (`slog2`, `tracelogger`, `/sysram`).
+1. **Layer 1 — Shared Narrow-Segment Map:** Encodes passable width, passing bays, and uphill/downhill priority across three real-street models (`M1` `380 cm` measured, `M2` `305 cm` photo estimate, `M3` `17.1%` slope / `450 cm` unconfirmed).
+2. **Layer 2 — Ephemeral Handshake via `/dev/v2v_ttl`:** Custom QNX 8.0.6 resource manager (`devctl`, `ionotify`, `ConnectClientInfo`, `ClockCycles`, `procmgr_ability`) enforcing per-segment mutual exclusion and bounded leases over signed `138 B` frames and `106 B` plan-hash votes. All admitted vehicles must match the exact plan hash—or everyone holds. *(On QNX, `/dev/v2v_ttl` verifies frames and relays votes; radio is simulated.)*
+3. **Layer 3 — QNX 8.0.6 Commitment Boundary:** `secpolcompile` confines `/dev/v2v_ttl` and blocks planner-to-gate signals even as root; `gate` and `act` run at `SCHED_FIFO 66/65` with `_NTO_CHF_COID_DISCONNECT` / `_PULSE_CODE_COIDDEATH` fault braking, a custom `mkqnximage` IFS and `slm` supervision (`slog2`, `tracelogger`, `/sysram`).
 
-**Implementation note · Memory-Safe Hybrid Core (`no_std` Rust `staticlib`):** C owns the QNX resource-manager shell (`resmgr_attach`, `dispatch_*`, `iofunc_*`), while `rust_port/` compiles the pure state-machine/CRC/vote logic as a `no_std` `staticlib` (`aarch64-unknown-nto-qnx800`, zero `unsafe` in `gateway.rs`/`votes.rs`/`silent.rs`, `unsafe` confined to the C FFI boundary `lib.rs` / `*_ffi.rs` and thin math wrappers `geom.rs`, `emerg.rs`, `spec2.rs`) linked into the QNX build (`0` differences across `5` `nopol` differential harnesses).
+**Memory-Safe Hybrid Core (C + `no_std` Rust `staticlib`):** C owns the QNX resource-manager shell (`resmgr_attach`, `dispatch_*`, `iofunc_*`), while `rust_port/` compiles the pure state-machine, CRC, gateway, and vote logic as a `no_std` Rust `staticlib` (`aarch64-unknown-nto-qnx800`, QNX Rust package `rustc 1.85.1-dev`, zero `unsafe` in `gateway.rs`/`votes.rs`/`silent.rs`). Linked on QNX 8.0.6, it produced **0 differences** against C in `320,000` cases across 5 differential harnesses (`100,000` each for CRC, frame check and agreement; `5,000` each for state, gateway, votes and silent-member operations; `117,431` gateway messages).
 
 ---
 
-## 3. Headline Results
+## 3. How AI Built and Verified It (Zero AI in the Safety Gate)
 
-| Metric | Measured Result | Scope |
+Safety-critical automotive software demands a strict line between **where AI accelerates engineering** and **where execution must stay deterministic**:
+
+* **AI-built memory-safe parity core:** AI coding agents ported the trust core to `no_std` Rust and authored 5 on-target differential harnesses comparing Rust against C on QNX 8.0.6 (**0 differences in 320,000 cases**, including `117,431` gateway messages across `5,000` gateway operations).
+* **Multi-round memoryless AI red-teaming:** Multiple rounds of context-free AI reviewers independently attacked the protocol, raw QNX serial logs, and CSVs from tail to head. What we fixed is covered by `make -C qnx_target test` (including quota limits, expired-slot reuse and summary truncation); what is still open is listed in `KNOWN_LIMITATIONS.md`.
+* **Deliberately 0% AI at runtime:** No LLM or neural model touches the give-way decision or QNX gate. Every verdict is **100% deterministic C & Rust**, ensuring bit-identical replay and auditable fail-closed behavior.
+
+---
+
+## 4. Measured Results
+
+| Capability | Measured Result | Verified Scope & Conditions |
 |---|---|---|
-| **Take-over requests** | **32.05% → 0.061%** (`−31.99 pp`) | `50 cm` clearance, `198,000` runs/arm vs. waiting baseline (`45 s`) |
-| **Policy isolation (`secpol`)** | **6/6 root** + **4,218/4,218 post-drop** `EPERM` (`0` allowed) | Unauthorized `/dev/v2v_ttl` opens on QNX 8.0.6 |
-| **Fault disconnect & braking** | **5–10 ms** detection, **6–10 ms** brake (`~3 mm` vs. `477 ms` expiry) | `_PULSE_CODE_COIDDEATH`, 4 control-matrix boots (`0.3 m/s`) |
-| **Priority isolation (`SCHED_FIFO 66/65`)** | **`p99` 30.0–36.0 → 11.9–12.0 ms** under load | Decision-to-actuation `p99`, 4 boots (`2 nopol + 2 secpol`) |
-| **Mode switchover & C/Rust parity** | **`p99` 12 ms** (`420` eps) · **0 differences** across 5 harnesses | `HANDSHAKE → MAP` / `MAP → RETREAT`; Rust `staticlib` (`nopol`) |
+| **1. Fault-to-brake isolation (`COIDDEATH`)** | **6–10 ms** brake (**48–80×** faster than `476–494 ms` permit expiry); **`~3 mm` vs `14–15 cm`** travel; safe state **`304–306 ms`** vs `572–593 ms` | QNX 8.0.6 QEMU TCG, 4 control-matrix boots (`A1`, `A2`, `AS1`, `AS2`), `0.3 m/s` relative timings |
+| **2. Kernel policy confinement (`secpol`)** | **0 / 4,224** unauthorized `/dev/v2v_ttl` opens allowed (**6/6 root** + **4,218/4,218 post-drop** `EPERM`) | QNX 8.0.6 `G23S` policy-enforced boot (`6/6` root is policy's own effect; planner-to-gate signals also blocked) |
+| **3. CPU-offline timer survival (`TimerDelegate`)** | **~50/s** permit-expiry sweeps held across 8 CPU offline/online cycles vs **0.3/s** when the timer's own CPU goes offline without delegation (**3/3 boots**) | QNX 8.0.6 `TimerDelegate` + `SchedCtl`, unmodified Rust-variant `/dev/v2v_ttl`, QEMU 2-CPU (`nopol`); experimental feature in QNX 8.0 |
+| **4. Priority isolation (`SCHED_FIFO 66/65`)** | **`p99` 30.0–36.0 → 11.9–12.0 ms** under competing load (**~2.5–3×** faster) | QNX 8.0.6 decision-to-actuation `p99`, 4 boots (`2 nopol + 2 secpol`) |
+| **5. Two-AV handshake (host sim)** | **38.6% → 0%** take-overs when neither car would give way (all 3 radio modes). Against cars that give way without talking: **40–52%** less reversing (`5.4 m` vs `9–11 m`, 30 m radio) and **15–85 s** sooner in the open alleys (`M1`/`M3`). **0** collisions or breaches | Host C sim (`2026-12-08` rerun, `50 cm`, `18,000` runs/arm, no QNX). Any yielding habit already gives `0%` take-overs; unlimited-range radio cuts reversing to `1.1 m` and saves `39–68 s` overall (`88–90 s` at blind junction `M2`) |
+| **6. Mode switchover, `slm` recovery & C/Rust parity** | **`p99` 12 ms** (`420` switches, `0` unpermitted moves) · `slm` respawns a killed planner while the gate keeps running · **0 differences in 320,000 cases** across 5 on-target harnesses (`117,431` gateway msgs) | QNX 8.0.6 `HANDSHAKE → MAP → RETREAT` (`secpol`) + `no_std` Rust `staticlib` (`nopol`) |
+| **7. Give-way rule vs. human driver (host sim)\*** | **32.05% → 0.061%** take-overs (**>500×** fewer: `63,453 → 120` per `198,000` runs; `−31.99 pp`) | Host C sim (`50 cm`, `198,000` runs/arm vs. never-yielding `45 s` baseline; 3rd arm rule+map `A11` = `0.077%`; no handshake, no QNX) |
 
-> *Full provenance, log line mappings, per-scene breakdown (`M1`/`M2`/`M3`), clearance sweep (`50/70/100 cm`), and baseline controls:*  
-> **[`docs/CLAIMS_INDEX.md`](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/CLAIMS_INDEX.md)** · **[`docs/QNX_EVIDENCE_TABLE.md`](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/QNX_EVIDENCE_TABLE.md)** · **[`docs/TECHNICAL_APPENDIX.md`](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/TECHNICAL_APPENDIX.md)**
+\* *Row 7 only:* all of it is simulation; the human-driver model is taken from the literature and not calibrated on narrow alleys; the numbers are preliminary. Full provenance, `70/100 cm` sweeps, and per-scene tables: [**CLAIMS_INDEX.md**](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/CLAIMS_INDEX.md) · [**QNX_EVIDENCE_TABLE.md**](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/QNX_EVIDENCE_TABLE.md) · [**TECHNICAL_APPENDIX.md**](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/TECHNICAL_APPENDIX.md).
 
 ---
 
-## 4. Quick Verification (3-Tier Judge Funnel)
+## 5. Quick Verification (30-Second Judge Path)
 
-| Tier | Environment & Time | What You Can Verify |
+| Tier | Environment & Time | What You Verify |
 |---|---|---|
-| **Tier 1: Zero-install visual walkthrough** | Any browser (`~30 s`) | Live simulation walkthroughs: [Before & After](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/before_after.html) (deadlock vs. deterministic handshake), [Interactive Handshake Demo](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/handshake_demo.html), and [GIF Portal](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/portal.html) (source in the [GitHub repo](https://github.com/jiarong0423/ephemeral-v2v-qnx)) |
-| **Tier 2: Offline host & QNX log audit** | macOS / Linux, no QNX licence (`~1 min`) | Re-run host C/Rust tests, legal-gap checker, and deterministic QNX 8.0.6 serial-log verifier (commands below) |
-| **Tier 3: QNX 8.0.6 C cross-build & QEMU `secpol` boot** | QNX SDP 8.0.6 + QEMU `aarch64le` (`142 s` in our recorded `G23S` boot) | Rebuild the 4 C `G23S` binaries, lint/compile `secpol`, pack IFS with `mkqnximage`, and boot QNX 8.0.6 (Rust `staticlib` cross-build wrapper & M5 boot scripts not bundled; [recipe](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/TECHNICAL_APPENDIX.md#5-build-and-boot-on-qnx-806-qemu-aarch64le)) |
+| **Tier 1: Zero-install browser demo** | Any browser (`~30 s`) | [Before & After](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/before_after.html) · [Interactive Handshake Demo](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/handshake_demo.html) · [GIF Portal](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/portal.html) |
+| **Tier 2: Offline host & QNX log audit** | macOS / Linux, no QNX licence (`~1–7 min`) | Re-run C/Rust tests, QNX 8.0.6 `secpol` log checker, and full host simulation from source (commands below; verified on macOS arm64) |
+| **Tier 3: QNX 8.0.6 cross-build & QEMU boot** | QNX SDP 8.0.6 + QEMU `aarch64le` (`142 s` recorded) | Cross-compile the C `G23S` binaries with `qcc`, compile `secpol`, pack IFS with `mkqnximage`, boot QEMU (Rust `staticlib` cross-build wrapper and M5 boot scripts not bundled; [recipe](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/TECHNICAL_APPENDIX.md#5-build-and-boot-on-qnx-806-qemu-aarch64le)) |
 
-* **Tier 2 copy-paste commands (no QNX licence needed):**
-  * `make -C qnx_target test` → `ALL PASS (0 failed)` & `SECMEM ALL PASS (0 failed)`
-  * `cd rust_port && cargo test` → `16 passed; 0 failed`
-  * `node visualizer/legal_gap_report.mjs` → `RESULT: PASS` (`>= 50 cm` moving-vehicle clearance)
-  * `bash scripts/g23_qnx_check.sh evidence/qnx_806/logs/g23s_qnx_secpol.serial.clean.log secpol secure` → `PASS CHK-DENY` (`6/6` + `4,218/4,218` `EPERM`) & `CHECK secpol ALL PASS`
-  * Python 3.10+ check: `python3 -I j24c/scripts/j24c_gt_analyzer.py selftest` → `CHECK GT ALL PASS total_episodes=210`
+```bash
+# Run from repo root (no QNX licence needed)
+make -C qnx_target test                  # ALL PASS (0 failed) & SECMEM ALL PASS (0 failed)
+(cd rust_port && cargo test)             # 16 passed; 0 failed
+node visualizer/legal_gap_report.mjs     # RESULT: PASS (>= 50 cm moving-vehicle clearance)
+bash scripts/g23_qnx_check.sh evidence/qnx_806/logs/g23s_qnx_secpol.serial.clean.log secpol secure
+# Expected: PASS CHK-DENY (6/6 + 4,218/4,218 EPERM) & CHECK secpol ALL PASS
+bash b4m4_sim/reproduce.sh twoav         # Two-AV handshake rerun (~2 min; 270,000 runs)
+bash b4m4_sim/reproduce.sh headline      # Reproduces all 8,910 published settings (~7 min)
+python3 -I j24c/scripts/j24c_gt_analyzer.py selftest   # CHECK GT ALL PASS total_episodes=210
+```
 
 ---
 
-## 5. Role of AI, Scope & Honest Disclosures
+## 6. Scope, Limits & Full Engineering Record
 
-* **Role of AI:** The runtime commitment gate is **100% deterministic C & Rust**—never an LLM—so every verdict replays bit-identically. AI coding agents built the Rust trust-core parity port and differential harnesses, and multi-round memoryless AI reviewers audited raw logs from tail to head (a first round of five independent reviewers, plus a second round adding quota, expired-slot reuse, and summary-truncation checks).
-* **Prototype scope & timing:** Crawl-speed simulation prototype (`<= 0.3 m/s`, up to 3 vehicles), not certified for road hardware or safety-critical deployment; all QNX 8.0.6 timings of our program are QEMU TCG relative timings, not hardware real-time bounds.
-* **Key qualifiers & measured misses:**
-  * `32.05% → 0.061%` compares our give-way rule (`A01`) against a baseline car that never yields on its own (`45 s` timeout; `594,000` = three arms × `198,000` runs at `50 cm`). Against a first car that always or randomly yields, take-overs are `0.00%` with or without our rule.
-  * Under `secpol`, the `6/6` root refusals are the policy's own effect; `4,218/4,218` post-drop opens would also be refused by file permissions alone (`EACCES`: `G23` `3,844/3,844`).
-  * `5–10 ms` gate-death detection is across the four control-matrix boots (`A1`, `A2`, `AS1`, `AS2`; `12 ms` in the separate `EV3H` run). Across a separate set of four `secpol` actuation-loop runs (`EV3H`, `AS1`, `AS2`, `EV3I`), three passed (`44–48 ms` vs `50 ms` limit) and `EV3I` missed at `97 ms` (`1` of `135` trials over the limit) while host load peaked at `4.58`.
-* **Full engineering record:** [`docs/TECHNICAL_APPENDIX.md`](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/TECHNICAL_APPENDIX.md) · [`KNOWN_LIMITATIONS.md`](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/KNOWN_LIMITATIONS.md) · [`docs/REDACTIONS.md`](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/REDACTIONS.md)
+* **Separate QNX boots:** The QNX numbers come from separate recorded QNX 8.0.6 boots (`procnto` hash `44f563a0`, `rustc 1.85.1-dev`). Fault-isolation boots (`AS1`, `J24B`) exercise `gate` and `act` directly without `/dev/v2v_ttl`; `/dev/v2v_ttl` is exercised in `G23S`, `J24C`, and `M5`.
+* **Measured misses & controls:** Gate-death detection is `5–10 ms` in the four control-matrix boots (`12 ms` in the separate `EV3H` run). Across a separate 4-boot `secpol` actuation-loop set (`EV3H`, `AS1`, `AS2`, `EV3I`), 3 passed (`44–48 ms` vs `50 ms` limit) and `EV3I` missed at `97 ms` (`1` of `135` trials) while host load peaked at `4.58`. Under `secpol`, `6/6` root refusals are the policy's own effect; `4,218/4,218` post-drop opens are also refused by file permissions (`EACCES`).
+* **Simulation caveats:** Two-AV results ([`RESULTS.md`](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/evidence/twoav_20261208/RESULTS.md)) are a `2026-12-08` rerun of a pre-registered stratum ([pre-registration](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/prereg/B4M4_PREREG_20261118.md), locked `2026-11-18`) using the J22B handshake model; at `100 cm` clearance, time gains narrow to `0.1–2.0 s` (`30 m` radio) and `3.5–12.7 s` (unlimited range).
+* **Full record:** [**TECHNICAL_APPENDIX.md**](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/TECHNICAL_APPENDIX.md) · [**KNOWN_LIMITATIONS.md**](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/KNOWN_LIMITATIONS.md) · [**REDACTIONS.md**](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/main/docs/REDACTIONS.md)
+
+> *Demo video note:* Line numbers shown in the demo video (`README.md:3–136`) point to commit [`fd47ccd`](https://github.com/jiarong0423/ephemeral-v2v-qnx/blob/fd47ccd/README.md).

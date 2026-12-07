@@ -1,0 +1,54 @@
+
+=== clearance 50 cm (runs per arm: 18000)
+arm       takeover%  both_done%  median_clear_s  mean_rev_cm  spot_stuck  breaches  min_lat_cm
+H             0.000     100.00          138.9        113.5           0         0       49.9
+N_tie         0.000     100.00          182.6       2106.1           0         0       49.9
+N_random      0.000      99.59          177.9       2107.3           0         0       49.9
+N_always      0.000     100.00          178.3       2041.6           0         0       49.9
+N_never      91.067       8.93           79.5         41.6           0         0      162.0
+  mean_rev_cm by scene H       : M1:0.0 M2:179.1 M3:67.4
+  mean_rev_cm by scene N_tie   : M1:2271.7 M2:2728.5 M3:737.1
+  mean_rev_cm by scene N_random: M1:2271.7 M2:2732.5 M3:733.8
+  mean_rev_cm by scene N_always: M1:2271.7 M2:2732.3 M3:487.6
+  mean_rev_cm by scene N_never : M1:0.0 M2:78.0 M3:0.0
+paired per trial, time until BOTH cars are through (negative = handshake faster):
+  H - N_tie   : median   -59.2 s  mean   -90.3 s  H faster  97.0%  slower   3.0%  same  -0.0%  unpaired 0  by scene median M1:-80.3 M2:-171.9 M3:-20.5
+  H - N_random: median   -56.8 s  mean   -80.0 s  H faster  96.6%  slower   3.4%  same  -0.0%  unpaired 74  by scene median M1:-72.1 M2:-123.7 M3:-20.4
+  H - N_always: median   -53.6 s  mean   -78.2 s  H faster  93.9%  slower   6.0%  same   0.1%  unpaired 0  by scene median M1:-71.0 M2:-125.1 M3:-1.5
+  H - N_never : median   -10.2 s  mean   -10.2 s  H faster  92.5%  slower   7.5%  same   0.0%  unpaired 16392  by scene median M2:-10.2 M3:+12.1
+
+=== clearance 70 cm (runs per arm: 18000)
+arm       takeover%  both_done%  median_clear_s  mean_rev_cm  spot_stuck  breaches  min_lat_cm
+H             0.000     100.00          138.9        113.5           0         0      132.6
+N_tie         0.000     100.00          182.6       2106.3           0         0       72.0
+N_random      0.000      99.59          177.9       2107.5           0         0       69.7
+N_always      0.000     100.00          178.3       2042.0           0         0       72.0
+N_never      91.067       8.93           79.5         41.6           0         0      162.0
+  mean_rev_cm by scene H       : M1:0.0 M2:179.1 M3:67.5
+  mean_rev_cm by scene N_tie   : M1:2271.7 M2:2728.9 M3:737.2
+  mean_rev_cm by scene N_random: M1:2271.7 M2:2732.9 M3:733.8
+  mean_rev_cm by scene N_always: M1:2271.7 M2:2732.7 M3:488.4
+  mean_rev_cm by scene N_never : M1:0.0 M2:78.0 M3:0.0
+paired per trial, time until BOTH cars are through (negative = handshake faster):
+  H - N_tie   : median   -59.2 s  mean   -90.3 s  H faster  97.0%  slower   3.0%  same   0.0%  unpaired 0  by scene median M1:-80.3 M2:-171.9 M3:-20.4
+  H - N_random: median   -56.8 s  mean   -80.1 s  H faster  96.6%  slower   3.4%  same  -0.0%  unpaired 74  by scene median M1:-72.1 M2:-123.7 M3:-20.4
+  H - N_always: median   -53.6 s  mean   -78.2 s  H faster  93.9%  slower   5.9%  same   0.2%  unpaired 0  by scene median M1:-71.0 M2:-125.1 M3:-1.6
+  H - N_never : median   -10.2 s  mean   -10.2 s  H faster  92.5%  slower   7.5%  same   0.0%  unpaired 16392  by scene median M2:-10.2 M3:+12.1
+
+=== clearance 100 cm (runs per arm: 18000)
+arm       takeover%  both_done%  median_clear_s  mean_rev_cm  spot_stuck  breaches  min_lat_cm
+H             0.000     100.00          138.9        113.5           0         0      132.6
+N_tie         0.000     100.00          152.7       1458.6           0         0      130.1
+N_random      0.000     100.00          149.7       1457.7           0         0      126.8
+N_always      0.000     100.00          146.1       1392.3           0         0      126.8
+N_never      91.067       8.93           79.5         41.6           0         0      162.0
+  mean_rev_cm by scene H       : M1:0.0 M2:179.1 M3:67.5
+  mean_rev_cm by scene N_tie   : M1:2271.7 M2:1514.5 M3:737.2
+  mean_rev_cm by scene N_random: M1:2271.7 M2:1514.5 M3:733.8
+  mean_rev_cm by scene N_always: M1:2271.7 M2:1514.5 M3:488.4
+  mean_rev_cm by scene N_never : M1:0.0 M2:78.0 M3:0.0
+paired per trial, time until BOTH cars are through (negative = handshake faster):
+  H - N_tie   : median    -3.2 s  mean   -25.2 s  H faster  97.0%  slower   3.0%  same   0.0%  unpaired 0  by scene median M1:-80.3 M2:-3.2 M3:-20.4
+  H - N_random: median    -2.1 s  mean   -22.0 s  H faster  96.6%  slower   3.4%  same   0.0%  unpaired 0  by scene median M1:-72.1 M2:-0.2 M3:-20.4
+  H - N_always: median    -0.2 s  mean   -17.3 s  H faster  94.8%  slower   5.0%  same   0.2%  unpaired 0  by scene median M1:-71.0 M2:-0.2 M3:-3.6
+  H - N_never : median   -10.2 s  mean   -10.2 s  H faster  92.5%  slower   7.5%  same   0.0%  unpaired 16392  by scene median M2:-10.2 M3:+12.1

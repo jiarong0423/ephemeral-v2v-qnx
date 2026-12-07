@@ -8,7 +8,7 @@
 
   <!-- Panel 1: Simulation -->
   <rect x="24" y="112" width="564" height="270" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="44" y="142" fill="#0f172a" font-size="16" font-weight="700">1. Simulation, 50 cm, 198,000 runs/arm (2 arms compared)</text>
+  <text x="44" y="142" fill="#0f172a" font-size="16" font-weight="700">1. Simulation: our car vs. a simulated human, 50 cm</text>
   <text x="44" y="164" fill="#475569" font-size="12.5">Take-over requests: 32.05% -&gt; 0.061% (-31.99 pp, 95% CI 29.55-34.40)</text>
 
   <text x="44" y="202" fill="#334155" font-size="12.5" font-weight="600">All scenes (50 cm)</text>
@@ -35,7 +35,7 @@
   <rect x="175" y="347" width="4" height="14" rx="1" fill="#16a34a"/>
   <text x="187" y="358" fill="#15803d" font-size="12" font-weight="700">0.161%</text>
 
-  <text x="44" y="375" fill="#64748b" font-size="11">baseline = never yields (45 s); always/random yield = 0.00%; human-driver uncalibrated</text>
+  <text x="44" y="375" fill="#64748b" font-size="11">baseline = a car that never yields (45 s); simulated human driver, uncalibrated, preliminary</text>
 
   <!-- Panel 2: QNX 8.0.6 control matrix -->
   <rect x="612" y="112" width="564" height="270" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>

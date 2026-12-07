@@ -2,7 +2,17 @@
 
 Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository file and line it comes from. Log paths are under `evidence/qnx_806/logs/` unless a directory is given. "Run" means a check you can repeat on the host without QNX.
 
-## Host simulation (take-over requests)
+## Host simulation: two self-driving cars
+
+| Number | Meaning | Source |
+|---|---|---|
+| `5.4 m` vs. `9–11 m` | reversing, both cars, mean, `50 cm`, radio within `30 m` | `evidence/twoav_20261208/report_radio30.txt`; run: `V2V_2AV_MEET=2 bash b4m4_sim/reproduce.sh twoav` |
+| `1–23 s` (mean `29–42 s`); `16–84 s` in `M1` / `M3`; `0.0 s` in `M2` | per-trial time saved, radio within `30 m` | `evidence/twoav_20261208/report_radio30.txt` |
+| `1.1 m`; `39–68 s` (`38.8–67.7`); `88–90 s` in `M2` | the same with no radio range limit | `evidence/twoav_20261208/report_main.txt`; run: `bash b4m4_sim/reproduce.sh twoav` |
+| `0.1–2.0 s`; `3.5–12.7 s` | the two time savings at `100 cm` | `report_radio30.txt`; `report_main.txt` |
+| `8,910` settings identical | headline rerun from source | run: `bash b4m4_sim/reproduce.sh headline` |
+
+## Host simulation (take-over requests: our car meeting a simulated human driver)
 
 | Number | Meaning | Source |
 |---|---|---|
@@ -13,7 +23,7 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 | `594,000`, `198,000`, three arms | `2,970` settings × `200` trials at `50 cm`; `990` settings per arm | `qnx_reg_20261118/NOTES_594000.md` (steps 4–5); run: the `awk` line there on `qnx_reg_20261118/abl_full/spec2_b4m4abl.csv` |
 | `1,782,000` | all three clearances | `qnx_reg_20261118/abl_full/run.log:44`; `qnx_reg_20261118/effects_by_clr.py:6` |
 | `45 s` | baseline take-over request time | `j24c/qnx_target/src/v2v_spec2_sim.inc.c:4876` |
-| `50 cm` | preregistered clearance | `qnx_reg_20261118/effects_by_clr.txt:19` (`clr50`); `g23/qnx_target/src/v2v_ttl_resmgr.c:205` (half-metre meeting gap) |
+| `50 cm` | preregistered clearance | `docs/prereg/B4M4_PREREG_20261118.md` section 5; `qnx_reg_20261118/effects_by_clr.txt:19` (`clr50`); `g23/qnx_target/src/v2v_ttl_resmgr.c:205` (half-metre meeting gap) |
 | `M1` `50.67% → 0.000%` | per scene, `50 cm` | `qnx_reg_20261118/effects_by_clr.txt:10` |
 | `M2` `38.22% → 0.005%` | per scene, `50 cm` | `qnx_reg_20261118/effects_by_clr.txt:13` |
 | `M3` `14.39% → 0.161%` | per scene, `50 cm` | `qnx_reg_20261118/effects_by_clr.txt:16` |
@@ -41,6 +51,7 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 | `5–10 ms` (`12 ms` in separate `EV3H`) | gate death seen, max per boot (`5`, `7`, `10`, `8` in `J24A`; `12 ms` in `EV3H`) | `a1_nopol_qnx_nopol.serial.clean.log:911`, `a2_nopol_qnx_nopol.serial.clean.log:911`, `as1_qnx_secpol.serial.clean.log:912`, `as2_qnx_secpol.serial.clean.log:912`, `ev3h_qnx_secpol.serial.clean.log:912` |
 | `6–10 ms` | onset-to-brake, same four boots | same four lines |
 | `304–306 ms` | onset-to-safe, same four boots | same four lines |
+| `476–494 ms`; `572–593 ms` | permit-expiry path, onset-to-brake and onset-to-safe, four control-matrix boots (`0.3 m/s` × `476–494 ms` = `14.3–14.8 cm`) | `a1_nopol_qnx_nopol.serial.clean.log:911`, `a2_nopol_qnx_nopol.serial.clean.log:911`, `as1_qnx_secpol.serial.clean.log:912`, `as2_qnx_secpol.serial.clean.log:912` |
 | `10 ms` → `3 mm`; `477 ms` → `14.3 cm` | gate-death braking vs expiry path with the death watch off, at `0.3 m/s` (`0.3 × 0.010 = 0.003 m`; `0.3 × 0.477 = 0.1431 m`) | `as1_qnx_secpol.serial.clean.log:912` |
 | `135` trials/boot | `27` fault rows × `5` trials | `docs/QNX_EVIDENCE_TABLE.md:14`; per-check trial counts in the logs above |
 | `45`, `48`, `44 ms` (pass); `97 ms` (miss) | largest actuation-loop interval of the four `secpol` boots `EV3H`, `AS1`, `AS2`, `EV3I`; limit `50 ms` | `ev3h_qnx_secpol.serial.clean.log:911`, `as1_qnx_secpol.serial.clean.log:911`, `as2_qnx_secpol.serial.clean.log:911`, `ev3i_qnx_secpol.serial.clean.log:930` |
@@ -67,7 +78,7 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 | Number | Command | Output line |
 |---|---|---|
 | `0 failed` | `make -C qnx_target test` | `ALL PASS (0 failed)`, `SECMEM ALL PASS (0 failed)` |
-| `16 passed` | `cd rust_port && cargo test` | `test result: ok. 16 passed; 0 failed` |
+| `16 passed` | `(cd rust_port && cargo test)` | `test result: ok. 16 passed; 0 failed` |
 | `>= 50 cm` | `node visualizer/legal_gap_report.mjs` | `RESULT: PASS` |
 | `210` | `python3 -I j24c/scripts/j24c_gt_analyzer.py selftest` | `CHECK GT ALL PASS total_episodes=210` |
 
@@ -78,3 +89,17 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 | `20.7%`, `294,081 m`, `1,421,942 m` | `data.gov.tw` dataset `132587`, end of 2025 |
 | `55` written reports | CPUC filing `A.23-09-015`, through `2023-08-07` |
 | `0 of 7` operators | Sen. Edward J. Markey, "Remote Backseat Operators", `2026-03-31` |
+
+## Figures derived on the first screen
+
+| Number | How it is derived | Source |
+|---|---|---|
+| `48–80×` | expiry-path brake max ÷ gate-death brake max, per boot: `478/6`, `476/8`, `477/10`, `494/8` | `a1_nopol_qnx_nopol.serial.clean.log:911`, `a2_nopol_qnx_nopol.serial.clean.log:911`, `as1_qnx_secpol.serial.clean.log:912`, `as2_qnx_secpol.serial.clean.log:912` |
+| `~2.5–3×` | `p99` without ÷ with the priority guarantee: `29,986/12,010` to `35,974/11,882` | the two `p99` rows above |
+| `0 / 4,224` | `6` refused as started + `4,218` refused after the uid drop | `g23s_qnx_summary.txt:13` |
+| `320,000` cases | `3 × 100,000` (CRC, frame check, agreement) + `4 × 5,000` (state, gateway, votes, silent) | `rc1_qnx_nopol.serial.clean.log:99-117` |
+| `117,431` | messages through `gw_admit` | `rc1_qnx_nopol.serial.clean.log:108` |
+| `38.6% → 0%` | take-over, neither car gives way vs. hand-shake; same under all three radio assumptions | `evidence/twoav_20261208/report_main.txt`, `report_radio30.txt`, `report_sight.txt` |
+| `40–52%` less reversing | `541.4 cm` against `908.5–1116.8 cm`, radio within `30 m` | `evidence/twoav_20261208/report_radio30.txt` |
+| `15–85 s` | per-trial median in `M1` and `M3`, both radio assumptions | `evidence/twoav_20261208/report_main.txt`, `report_radio30.txt` |
+| `>500×` fewer | `63,453 / 120 = 528.8` | `qnx_reg_20261118/NOTES_594000.md:26-27` |
