@@ -27,14 +27,15 @@ When two automated vehicles meet head-on in a single-car street without a shared
 
 ---
 
-## 2. Three-Layer Architecture (4 Core Pillars on QNX 8.0.6)
+## 2. Three-Layer Architecture on QNX 8.0.6
 
 **QNX-Ephemeral-V2V** treats physical road entry like a microkernel capability with a bounded lease, without sharing raw video, point clouds, or vehicle brands:
 
 1. **Shared Narrow-Segment Map:** Encodes passable width, passing bays, and uphill/downhill priority across three real-street scenes (`M1` `380 cm` `MEASURED`, `M2` `305 cm` `PHOTO_ESTIMATE`, `M3` `17.1%` slope / `450 cm` `MEASURED_UNCONFIRMED`).
 2. **Ephemeral Handshake via `/dev/v2v_ttl`:** Our custom QNX 8.0.6 resource manager (`devctl`, `ionotify`, `ConnectClientInfo`, `ClockCycles`, `procmgr_ability`) enforces per-segment mutual exclusion and bounded leases over signed `138 B` frames and `106 B` plan-hash votes.
 3. **QNX 8.0.6 Commitment Boundary:** `secpolcompile` confines `/dev/v2v_ttl` and blocks planner-to-gate signals even as root; `gate` and `act` run at `SCHED_FIFO 66/65` with `_NTO_CHF_COID_DISCONNECT` / `_PULSE_CODE_COIDDEATH` disconnect detection, custom `mkqnximage` IFS + `slm` supervision (`slog2`, `tracelogger`, `/sysram`).
-4. **Memory-Safe Hybrid Core (`no_std` Rust `staticlib`):** C owns the QNX resource-manager shell (`resmgr_attach`, `dispatch_*`, `iofunc_*`), while `rust_port/` compiles the pure state-machine/CRC/vote logic as a `no_std` `staticlib` (`aarch64-unknown-nto-qnx800`, zero `unsafe` in `gateway.rs`/`votes.rs`/`silent.rs`, `unsafe` confined to the C FFI boundary `lib.rs` / `*_ffi.rs` and thin math wrappers `geom.rs`, `emerg.rs`, `spec2.rs`) linked into the QNX build (`0` differences across `5` `nopol` differential harnesses).
+
+**Implementation note · Memory-Safe Hybrid Core (`no_std` Rust `staticlib`):** C owns the QNX resource-manager shell (`resmgr_attach`, `dispatch_*`, `iofunc_*`), while `rust_port/` compiles the pure state-machine/CRC/vote logic as a `no_std` `staticlib` (`aarch64-unknown-nto-qnx800`, zero `unsafe` in `gateway.rs`/`votes.rs`/`silent.rs`, `unsafe` confined to the C FFI boundary `lib.rs` / `*_ffi.rs` and thin math wrappers `geom.rs`, `emerg.rs`, `spec2.rs`) linked into the QNX build (`0` differences across `5` `nopol` differential harnesses).
 
 ---
 

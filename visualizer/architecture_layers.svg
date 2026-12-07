@@ -33,12 +33,13 @@
   <rect x="424" y="114" width="352" height="36" rx="10" fill="#dbeafe"/>
   <text x="440" y="137" fill="#1e3a8a" font-size="15" font-weight="700">Layer 2 · Hand-shake via /dev/v2v_ttl</text>
   <text x="440" y="172" fill="#1e40af" font-size="13" font-weight="600">Our QNX resource manager /dev/v2v_ttl</text>
-  <text x="440" y="200" fill="#334155" font-size="12.5">• One direction per segment (devctl)</text>
-  <text x="440" y="226" fill="#334155" font-size="12.5">• Bounded leases</text>
-  <text x="440" y="252" fill="#334155" font-size="12.5">• Pulse wake</text>
+  <text x="440" y="196" fill="#334155" font-size="12.5">• Each car sends a signed 138 B frame</text>
+  <text x="440" y="216" fill="#334155" font-size="12.5">• Each computes the plan, votes its hash (106 B)</text>
+  <text x="440" y="236" fill="#1e40af" font-size="12.5" font-weight="600">• All admitted cars match -&gt; move; else hold</text>
+  <text x="440" y="260" fill="#334155" font-size="12.5">• One direction per segment, bounded leases</text>
   <text x="440" y="294" fill="#1e3a8a" font-size="12.5" font-weight="600">Unauthorised opens refused by security policy</text>
   <text x="440" y="314" fill="#475569" font-size="11.5">6/6 root (EPERM, policy effect) + 4,218/4,218</text>
-  <text x="440" y="331" fill="#64748b" font-size="11">post-drop (EACCES without policy: G23 3,844)</text>
+  <text x="440" y="331" fill="#64748b" font-size="11">post-drop (file permissions alone also refuse these)</text>
 
   <!-- Layer 3 -->
   <rect x="824" y="114" width="352" height="234" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
