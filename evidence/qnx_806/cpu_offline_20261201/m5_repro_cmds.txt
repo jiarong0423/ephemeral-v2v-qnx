@@ -1,0 +1,35 @@
+# m5_repro_cmds.txt - clean standalone M5 CPU-offlining command sequence for boot/build_qnx_image.sh (V2V_BOOT_CMDS).
+# Reconstructed directly from evidence/qnx_806/cpu_offline_20261201/PROBE_RUN_R.sh:105-115, v2v_shed_harness.c:6-18,
+# and the recorded boot output in m5_boot1_qnx_probe806.serial.clean.log:17-90.
+# Requires:
+#   - Rust-backed v2v-ttl-resmgr binary built with -DV2V_USE_RUST + libv2v_core-aarch64.a
+#   - v2v_shed_harness-aarch64 and SDP's kpipe binary in /system/bin
+#   - procnto-smp-instr launched with `-C0,253` (SCHED_OFFLINING priority range; checked at PROBE_RUN_R.sh:117)
+#   - nopol options (OPT_SECPOL='no', OPT_USB='no', OPT_POLICY='none')
+echo "=== PROBE BEGIN ==="
+echo "[PROBE] uname: $(uname -a 2>&1)"
+/system/bin/kpipe >/dev/null 2>&1 &
+sleep 1
+echo "[PROBE] kpipe started rc=$?"
+echo "[PROBE] pipe managers: $(pidin -p pipe,kpipe 2>/dev/null | tr '\n' ' ')"
+/system/bin/v2v-ttl-resmgr --allow-unsigned >/dev/shmem/v2v_official.log 2>&1 &
+sleep 1
+echo "[PROBE] official server started: $(ls /dev/v2v_ttl 2>/dev/null | wc -l) attach line(s)"
+echo "[PROBE] official server rust banner: $(grep -c '\[rust\] backend active' /dev/shmem/v2v_official.log) line(s): $(grep '\[rust\] backend active' /dev/shmem/v2v_official.log | head -1)"
+
+echo "=== [QNXRUN] vehicles ==="
+/system/bin/v2v_shed_harness --vehicles 72 &
+VPID=$!
+/system/bin/v2v_shed_harness --power-manager 3000
+wait $VPID
+echo "[QNXRUN] vehicles rc=$?"
+
+echo "=== [QNXRUN] vehicles_soak ==="
+/system/bin/v2v_shed_harness --vehicles 140 &
+VPID=$!
+/system/bin/v2v_shed_harness --power-manager 500 100
+wait $VPID
+echo "[QNXRUN] vehicles_soak rc=$?"
+
+echo "[PROBE] official server log lines: $(wc -l < /dev/shmem/v2v_official.log), ERROR lines: $(grep -c ERROR /dev/shmem/v2v_official.log || true)"
+echo "=== PROBE END ==="

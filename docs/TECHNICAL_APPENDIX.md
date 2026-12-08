@@ -52,11 +52,13 @@ Host C simulator: our car meeting one simulated human driver (literature model, 
 
 ## 5. Build and Boot on QNX 8.0.6 (QEMU `aarch64le`)
 
-These are the steps of the **C-only** recipe that produced the policy-enforced `G23S` boot (`g23/` holds that tree's sources, policy files and scripts). We did not re-run the QEMU boot steps on this redacted public repository (the policy lint step `--merge` was re-verified after updating `BASE_SHA` to the redacted public base policy).
+These are the steps for the **C-only** `G23S` boot (`g23/`), the **`no_std` Rust `staticlib`** cross-build (`build_rust_qnx.sh`), and the **`M5` CPU-offlining (`TimerDelegate`)** QEMU boot (`evidence/qnx_806/cpu_offline_20261201/`). We did not re-run the QEMU boot steps inside this redacted public repository after cleanup (the policy lint step `--merge` was re-verified after updating `BASE_SHA` to the redacted public base policy, and `M5` originally built unmodified public `commit 73c1641` in an external SDP workspace).
 
-**Not shipped:** QNX SDP 8.0.6, the QNX licence directory, the `linux/amd64` Docker image we used for `qcc` / `mkqnximage` / `secpolcompile`, the generated image (`ifs.bin`, disk images), the SDK-generated `system.build` and `mkqnximage` option files, the QNX Rust `staticlib` cross-build wrapper (`build_rust_qnx.sh`), the legacy standalone `compile_qnx.sh`, and the full M5 CPU-offlining QEMU boot/runner scripts (`probe_cmds_M5.txt`, `opt_clockist`, `probe_driver.log`). You need your own SDP 8.0.6 and licence, Docker, `qemu-system-aarch64` and `python3`.
+**External tools required (cannot be redistributed):** QNX SDP 8.0.6, your QNX licence directory (`~/.qnx`), a `linux/amd64` Docker image (`ubuntu:22.04` installs `fakeroot` on first use), `qemu-system-aarch64`, and `python3`. The standalone `build_rust_qnx.sh` and `evidence/qnx_806/cpu_offline_20261201/m5_repro_cmds.txt` helpers were packaged directly from `PROBE_RUN_R.sh:94,105-115` and `m5_boot1_qnx_probe806.serial.clean.log:17-90` so all build/boot instructions are self-contained (not re-executed separately in a container after local SDP cleanup). Legacy internal-only helpers (`compile_qnx.sh`, host-guard `opt_clockist`) are replaced by the standalone commands below.
 
-0. **Bootstrap `g23/qemu_image/local/options` (fresh clone only):** the `mkqnximage` image step ran in our recorded builds (e.g. `boot/evidence/j24b/qnx/qnx_secpol.image.log`); the one-line fresh-clone form below has not been re-run on this redacted tree. `g23/scripts/g23_qnx_all.sh:77` requires `g23/qemu_image/local/options` to exist before running. On a fresh clone, initialize it once with `mkqnximage` inside your SDP container (using a `linux/amd64` image with `fakeroot` and the `mkqnximage` prerequisites as configured in `g23/build_qnx_image.sh:174-187`; `V2V_MKIMG_IMAGE` defaults to `ubuntu:22.04`, and do not call `g23/build_qnx_image.sh` without `V2V_BOOT_CMDS`/`V2V_BOOT_BINDIR` because its fallback checks for the unshipped `compile_qnx.sh`):
+### 5A. C-only `G23S` (`secpol` + QEMU)
+
+0. **Bootstrap `g23/qemu_image/local/options` (fresh clone only):** the `mkqnximage` image step ran in our recorded builds (e.g. `boot/evidence/j24b/qnx/qnx_secpol.image.log`); the one-line fresh-clone form below has not been re-run on this redacted tree. `g23/scripts/g23_qnx_all.sh:77` requires `g23/qemu_image/local/options` to exist before running. On a fresh clone, initialize it once with `mkqnximage` inside your SDP container (using a `linux/amd64` image with `fakeroot` and the `mkqnximage` prerequisites as configured in `g23/build_qnx_image.sh:174-187`; `V2V_MKIMG_IMAGE` defaults to `ubuntu:22.04`, and do not call `g23/build_qnx_image.sh` without `V2V_BOOT_CMDS`/`V2V_BOOT_BINDIR` because its fallback checks for the legacy `compile_qnx.sh`):
    ```bash
    # One-line fresh-clone form (container must include fakeroot & mkqnximage prerequisites):
    mkdir -p g23/qemu_image && docker run --rm --platform linux/amd64 -v "$QNX_SDP_DIR:/opt/qnx800:ro" -v "$QNX_USER_DIR:/root/.qnx" -v "$PWD/g23:/workspace" -w /workspace/qemu_image "${V2V_MKIMG_IMAGE:-ubuntu:22.04}" bash -lc 'source /opt/qnx800/qnxsdp-env.sh && mkqnximage --type=qemu --arch=aarch64le --aarch64-version=8.2 --build --force'
@@ -71,6 +73,32 @@ All in one (after Step 0 bootstrap), as we ran it:
 ```bash
 cd g23 && QNX_SDP_DIR=<your SDP 8.0.6> QNX_USER_DIR=<your licence dir> QNX_SDP_MOUNT_OPTS=':ro' V2V_MKIMG_IMAGE=<your image> bash scripts/g23_qnx_all.sh
 ```
+
+### 5B. Rust `staticlib` (`no_std`) + Parity Harnesses (`qnx_target/Makefile`)
+
+1. **Cross-build `libv2v_core-aarch64.a`** (packaged from `evidence/qnx_806/cpu_offline_20261201/PROBE_RUN_R.sh:94` using QNX SDP 8.0.6 `rustc`):
+   ```bash
+   QNX_SDP_DIR=<your SDP 8.0.6> QNX_USER_DIR=<your licence dir> bash ./build_rust_qnx.sh
+   ```
+2. **Link the Rust-backed server and parity binaries with `qcc`** inside your SDP container:
+   ```bash
+   docker run --rm --platform linux/amd64 -v "$QNX_SDP_DIR:/opt/qnx800:ro" -v "$PWD:/workspace" -w /workspace/qnx_target "${V2V_QCC_IMAGE:-ubuntu:22.04}" bash -lc 'source /opt/qnx800/qnxsdp-env.sh && make qnx-aarch64 qnx-aarch64-rust'
+   ```
+
+### 5C. `M5` CPU-Offlining & `TimerDelegate` (`evidence/qnx_806/cpu_offline_20261201/`)
+
+1. **Cross-compile `v2v_shed_harness` and stage binaries under `boot/`** (per `PROBE_RUN_R.sh:94-100`; `boot/build_qnx_image.sh` mounts `boot/` as `/workspace`, so staged files must live under `boot/`):
+   ```bash
+   mkdir -p boot/qnx_target/build/m5 boot/scripts
+   cp qnx_target/build/rust/v2v-ttl-resmgr-aarch64 boot/qnx_target/build/m5/
+   cp "$QNX_SDP_DIR/target/qnx/aarch64le/bin/kpipe" boot/qnx_target/build/m5/kpipe-aarch64
+   cp evidence/qnx_806/cpu_offline_20261201/m5_repro_cmds.txt boot/scripts/m5_repro_cmds.txt
+   docker run --rm --platform linux/amd64 -v "$QNX_SDP_DIR:/opt/qnx800:ro" -v "$PWD:/workspace" -w /workspace/evidence/qnx_806/cpu_offline_20261201 "${V2V_QCC_IMAGE:-ubuntu:22.04}" bash -lc 'source /opt/qnx800/qnxsdp-env.sh && qcc -Vgcc_ntoaarch64le -Wall -Wextra -O2 -I../../../qnx_target/include v2v_shed_harness.c -o ../../../boot/qnx_target/build/m5/v2v_shed_harness-aarch64'
+   ```
+2. **Ensure `boot/qemu_image/local/options` sets `OPT_SECPOL='no'`, `OPT_USB='no'`, `OPT_POLICY='none'`, and add `-C0,253` to `procnto-smp-instr`** in the `mkqnximage` boot options (`PROBE_RUN_R.sh:117`; required for `SCHED_OFFLINING` priority 254). Then pack the minimal image and boot with QEMU TCG (`-machine virt -cpu cortex-a76 -smp 2 -m 1024`):
+   ```bash
+   (cd boot && QNX_SDP_DIR=<your SDP 8.0.6> QNX_USER_DIR=<your licence dir> QNX_SDP_MOUNT_OPTS=':ro' V2V_VARIANT=rust V2V_BOOT_CMDS=scripts/m5_repro_cmds.txt V2V_BOOT_BINDIR=qnx_target/build/m5 V2V_BOOT_BINS="v2v_shed_harness kpipe" V2V_RESMGR=qnx_target/build/m5/v2v-ttl-resmgr-aarch64 bash build_qnx_image.sh)
+   ```
 
 ---
 

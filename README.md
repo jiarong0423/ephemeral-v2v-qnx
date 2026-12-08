@@ -77,7 +77,7 @@ When two automated vehicles meet head-on in a single-car street, someone has to 
 |---|---|---|
 | **Tier 1: Zero-install browser demo** | Any browser (`~30 s`) | [Before & After](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/before_after.html) · [Interactive Handshake Demo](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/handshake_demo.html) · [GIF Portal](https://jiarong0423.github.io/ephemeral-v2v-qnx/visualizer/portal.html) |
 | **Tier 2: Offline host & QNX log audit** | macOS / Linux, no QNX licence (`~1–7 min`) | Re-run C/Rust tests, QNX 8.0.6 `secpol` log checker, and full host simulation from source (commands below; verified on macOS arm64) |
-| **Tier 3: QNX 8.0.6 cross-build & QEMU boot** | QNX SDP 8.0.6 + QEMU `aarch64le` (`142 s` recorded) | Cross-compile the C `G23S` binaries with `qcc`, compile `secpol`, pack IFS with `mkqnximage`, boot QEMU (Rust `staticlib` cross-build wrapper and M5 boot scripts not bundled; [recipe](docs/TECHNICAL_APPENDIX.md#5-build-and-boot-on-qnx-806-qemu-aarch64le)) |
+| **Tier 3: QNX 8.0.6 cross-build & QEMU boot** | QNX SDP 8.0.6 + QEMU `aarch64le` (`142 s` recorded) | Cross-compile the C `G23S` binaries with `qcc`, cross-compile the `no_std` Rust `staticlib` (`build_rust_qnx.sh`), compile `secpol`, pack IFS with `mkqnximage`, boot QEMU including `M5` CPU-offlining ([full C, Rust & M5 recipe](docs/TECHNICAL_APPENDIX.md#5-build-and-boot-on-qnx-806-qemu-aarch64le)) |
 
 ```bash
 # Run from repo root (no QNX licence needed)
