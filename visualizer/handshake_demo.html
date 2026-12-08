@@ -55,7 +55,7 @@
 <div id="caption" aria-live="polite"></div>
 <section class="panel" id="operator"><h2>Operator view: what a fleet or remote-assistance screen would show</h2>
 <label class="losslbl"><input type="checkbox" id="loss"> Car C missed Car A's frame (the second agreement round in the QNX log)</label>
-<table id="optable"><thead><tr><th>Car</th><th>Certificate</th><th>Last frame</th><th>Own plan hash</th><th>Votes received</th><th>Doing now</th><th>Speed (animation script, not a protocol measurement)</th></tr></thead><tbody></tbody></table>
+<table id="optable"><thead><tr><th>Car</th><th>Certificate</th><th>Last frame</th><th>Own plan hash</th><th>Votes received</th><th>Doing now</th><th>Motion (animation script, not a protocol measurement)</th></tr></thead><tbody></tbody></table>
 <p class="tablenote">Follows the animation clock. Hashes and the hold come from the QNX run; certificate and frame ages are the protocol's limits (60 s, 300 ms), not live data. There is no real fleet backend.</p></section>
 
 <div class="controls">
@@ -80,7 +80,7 @@
     <tr data-st="0 1 2 3 4 5"><td>All steps: platform</td><td>QNX 8.0.6, <code>qcc</code>, <code>mkqnximage</code>, boot customisation, QEMU virt (aarch64)</td><td>Cross-built, packed into an image, started automatically at boot</td><td><span class="tag real">real</span> (software emulation, not car hardware)</td><td>built with QNX SDP 8.0.6 (procnto 44f563a0)</td></tr>
   </tbody>
 </table></div>
-<p class="tablenote" style="color:var(--muted);font-size:12px;max-width:1320px;">The decision logic is portable C and Rust; QNX supplies what makes the permit enforceable: the isolated server process, message passing, the periodic kernel pulse and privilege dropping. Animation speeds (5-15 km/h) are illustrative; the QNX actuator tests run at 0.3 m/s.</p>
+<p class="tablenote" style="color:var(--muted);font-size:12px;max-width:1320px;">The decision logic is portable C and Rust; QNX supplies what makes the permit enforceable: the isolated server process, message passing, the periodic kernel pulse and privilege dropping. Car motion in the animation is scripted and illustrative; the QNX actuator tests run at &lt;= 0.3 m/s.</p>
 
 <script>
 "use strict";
@@ -129,7 +129,7 @@ const STAGES_BASE = [
   { id: 4, from: 9.0, to: 10.50,  text: 'Distances: A has 1.9 m behind it (the human-driven car) and about 1.1 m of free ground on its kerb side, too little for a sideways step that keeps the 50 cm the road rules ask of meeting vehicles. B has about 1 m behind it (car C, whose front stands 25 cm from B\'s rear corner). C cannot go ahead (the parked SUV and the person) but has 9.3 m free behind. Once C has backed 7 m and stands there, B has 6.1 m: C\'s new place counts as an obstacle until C drives on.' },
   { id: 5, from: 10.5, to: 11.60,  text: 'Each car computes the fewest-steps route for all of them by itself: 5 steps, 1 C backs off 7 m (9.3 m are free; a car backs as far as its room allows, at most 7 m), 2 B backs off 4.5 m along its own heading (6.1 m are free with C standing at its new place), 3 A passes straight, 4 B passes, 5 C waits clear. In every step the gap between two moving vehicles stays at least 50 cm (art. 100 (5) of the Taiwan road traffic safety rules: meeting vehicles keep not less than half a metre). The route gets an automatic number from its hash: R-4F39.' },
   { id: 8, from: 11.6, to: 12.50,  text: 'Exchange 2, the ruling: each car sends back the route number it computed (a signed 106-byte vote). All three are R-4F39: the ruling passes and is relayed to every car. One missing view or another number: nobody moves yet, the views are re-sent.' },
-  { id: 6, from: 12.5, to: T_TOTAL + 0.01, text: 'Go in order: the car about to move signals its turn, or shows white reverse lamps when it backs (the traffic rules ask for the reverse light, art. 110); the others keep their hazard lights on. Each step ends with "step done" before the next one starts. Through the tight spot at walking pace (5 km/h), up to 15 km/h once clear (scripted speeds, illustrative). Every 300 ms each car sends CLEAR or PAUSE; a car moves only with CLEAR from all (motion scripted). Once the session is closed, car C drives on west, its own way.' }
+  { id: 6, from: 12.5, to: T_TOTAL + 0.01, text: 'Go in order: the car about to move signals its turn, or shows white reverse lamps when it backs (the traffic rules ask for the reverse light, art. 110); the others keep their hazard lights on. Each step ends with "step done" before the next one starts. Motion in the animation is scripted for visual clarity; our QNX actuator tests run at <= 0.3 m/s. Every 300 ms each car sends CLEAR or PAUSE; a car moves only with CLEAR from all (motion scripted). Once the session is closed, car C drives on west, its own way.' }
 ];
 const STAGES = SCEN === 'normal' ? STAGES_BASE : STAGES_BASE.slice(0, -1).concat([
   { id: 6, from: 12.5, to: P0, text: 'Go in order: only the car about to move signals, the others keep their hazard lights on; each step ends with "step done" before the next one starts. Every 300 ms each car sends CLEAR or PAUSE.' },
@@ -1123,7 +1123,7 @@ function scriptSpeedKmh(k, t) {
   const a = at(Math.max(0, t - dt)), b = at(t + dt);
   return Math.hypot(b.s - a.s, b.d - a.d) / (2 * dt) * 0.036;
 }
-function opState(k, t) { const r = opState0(k, t); r.push(scriptSpeedKmh(k, t).toFixed(1) + ' km/h'); return r; }
+function opState(k, t) { const r = opState0(k, t); r.push(scriptSpeedKmh(k, t) > 0.1 ? 'moving (scripted)' : 'stopped'); return r; }
 function opState0(k, t) {
   const NAME = { A:'Car A (two-ended)', B:'Car B (SUV)', C:'Car C (two-seat)' };
   if (t < 5.5) return [NAME[k], '-', '-', '-', '-', t < T_FORM ? 'driving in' : 'stopped: yields when unsure'];

@@ -21,7 +21,7 @@ Every car that yields in some way gets through without a take-over. The hand-sha
 - The pre-registration described a hand-shake **at the moment of meeting**. The 30 m column is the closer reading of that. The right-hand column is the run that was fixed in `PROTOCOL.md`; in it the cars are connected from the start.
 - Letting the hand-shake start only once one car can see the other gives nearly the same numbers as the 30 m column (`report_sight.txt`).
 - The large time gain at the blind junction therefore needs the cars to know about each other earlier than 30 m. With the 30 m radio that junction still sees less reversing (8.87 m against 11.57-13.01 m) but no median time gain.
-- Against a car that never yields (38.6% take-over), the hand-shake removes the take-overs. On the trials both finished it is a few seconds slower: median +1.2 s (no range limit), +11.6 s (30 m).
+- When neither car yields (38.6% take-overs), the hand-shake removes the take-overs. On the trials both finished it is a few seconds slower: median +1.2 s (no range limit), +11.6 s (30 m).
 
 ## Clearance sensitivity
 - 70 cm: nearly the same as 50 cm.

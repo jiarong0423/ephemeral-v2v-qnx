@@ -62,7 +62,6 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 | `0` differences, `5` harnesses, `100,000`, `5,000` | C vs Rust on target (`RC1`) | `rc1_qnx_nopol.serial.clean.log:99-117` |
 | `908,164`, `2,066` | `tracelogger` trace lines and `SEC` events | `e806_qnx_secpol.serial.clean.log:69`; commands `probes/scripts/e806_j24_cmds.txt:46-59` |
 | `138 B`, `106 B` | signed frame and vote sizes | `qnx_target/include/v2v_ephemeral.h:105,168` |
-| five reviewers, second round | AI review rounds | `KNOWN_LIMITATIONS.md:7,9` |
 | `procnto` `44f563a0` | QNX SDP 8.0.6 SDK `procnto-smp-instr` SHA-256 prefix | `probes/PROBE_RUN.sh:19,30`; `evidence/qnx_806/cpu_offline_20261201/PROBE_RUN_R.sh:23,34` |
 | `rustc 1.85.1-dev`, `[rust] backend active` | QNX Rust package compiler used for the 8.0.6 build & on-target Rust-variant server banner (3/3 boots) | `evidence/qnx_806/cpu_offline_20261201/compile_806.log:4`; `evidence/qnx_806/cpu_offline_20261201/m5_boot{1,2,3}_qnx_probe806.serial.clean.log:24` |
 | `cpu1=4/4 cpu0=4/4` (main), `cpu1=50/50 cpu0=50/50` (soak), `3 of 3` boots | Delegated offline/online cycles (`TimerDelegate` + `SchedCtl`), unmodified Rust-variant `/dev/v2v_ttl` | `evidence/qnx_806/cpu_offline_20261201/m5_boot{1,2,3}_qnx_probe806.serial.clean.log:52-59,62,87` |
