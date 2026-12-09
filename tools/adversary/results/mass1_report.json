@@ -1,0 +1,21 @@
+{
+ "applied": 36199027,
+ "chain_sha256": "04de39c694e3996d87231eb8ac17204a7d51437397e0e7b624487a523414185e",
+ "chunks": 500,
+ "entered": 46452915,
+ "expected_scenarios": 1000000,
+ "failed_chunks": [],
+ "families": "all",
+ "full": 401447,
+ "intensity": 1,
+ "kinds": {},
+ "messages": 224627348,
+ "per_family": 200,
+ "refused": 177772986,
+ "scenarios": 1000000,
+ "seconds": 3128.4,
+ "seed_base": 100000,
+ "tag": "mass1",
+ "violations": 0,
+ "workers": 3
+}

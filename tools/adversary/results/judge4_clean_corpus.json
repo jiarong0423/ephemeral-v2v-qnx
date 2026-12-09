@@ -1,0 +1,10 @@
+{
+ "counters": {
+  "messages": 224058,
+  "states": 3912
+ },
+ "disagreements": 0,
+ "examples": {},
+ "judge": "independent",
+ "scenarios": 551
+}

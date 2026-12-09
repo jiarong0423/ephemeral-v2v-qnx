@@ -1,0 +1,22 @@
+{
+ "corpus_files": 551,
+ "corpus_manifest_sha256": "84a81b444b35e7769597136fc1cd8a68d78636f6529df3d095f38ed507d503ae",
+ "corpus_replay": {
+  "chain_sha256": "5905c23b150398103be7cc9dd49407ea8ed535eaa71fc7fb432522da1e717e5a",
+  "messages": 224058,
+  "scenarios": 551,
+  "violations": 0
+ },
+ "receipt_sha256": "82d387d7b9b1f22da349eae013c970150cf39a85d9fb7010f7f8769344ab6833",
+ "repo_head": "",
+ "seeded_run": {
+  "chain_sha256": "d9ec21748915c1ebd28d42355a59bbbc972dba0a836afaba74c6ce730049c649",
+  "count": 20,
+  "intensity": 2,
+  "messages": 103738,
+  "scenarios": 200,
+  "seed": 1,
+  "violations": 0
+ },
+ "tool_manifest_sha256": "734755aef4161fc67df601034f7d50083e47df2ea1239f3664b060a10cb31043"
+}

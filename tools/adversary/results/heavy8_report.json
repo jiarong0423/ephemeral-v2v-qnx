@@ -1,0 +1,21 @@
+{
+ "applied": 1913527,
+ "chain_sha256": "74ed70623c188fbc9f5399d270dfc15f7378e450af4d44bc6affa6eb588a1304",
+ "chunks": 50,
+ "entered": 2500825,
+ "expected_scenarios": 20000,
+ "failed_chunks": [],
+ "families": "all",
+ "full": 9264,
+ "intensity": 8,
+ "kinds": {},
+ "messages": 76199901,
+ "per_family": 40,
+ "refused": 73689812,
+ "scenarios": 20000,
+ "seconds": 337.1,
+ "seed_base": 700000,
+ "tag": "heavy8",
+ "violations": 0,
+ "workers": 3
+}

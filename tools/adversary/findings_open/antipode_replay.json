@@ -1,0 +1,67 @@
+{
+ "family": "antipode_replay",
+ "note": "entry exactly 2^31 behind the new clock is expired, then the clock wraps back and the same bytes are in the window again",
+ "ctx": {
+  "self_id": 99,
+  "members": [
+   10,
+   11,
+   12
+  ],
+  "certs": [
+   {
+    "id": 10,
+    "digest": "0102030405060708"
+   },
+   {
+    "id": 11,
+    "digest": "1112131415161718"
+   },
+   {
+    "id": 12,
+    "digest": "2122232425262728"
+   }
+  ],
+  "n_seg": 1,
+  "n_tab": 1,
+  "neg": 0,
+  "round": 1000,
+  "table": [
+   {
+    "round": 0,
+    "pos": 0,
+    "neg": 0
+   }
+  ]
+ },
+ "steps": [
+  {
+   "op": "msg",
+   "f": {
+    "id": 10,
+    "round": 998,
+    "seg": 0,
+    "digest": "0102030405060708",
+    "seg_round": 0
+   }
+  },
+  {
+   "op": "tick",
+   "round": 2147484646
+  },
+  {
+   "op": "tick",
+   "round": 997
+  },
+  {
+   "op": "msg",
+   "f": {
+    "id": 10,
+    "round": 998,
+    "seg": 0,
+    "digest": "0102030405060708",
+    "seg_round": 0
+   }
+  }
+ ]
+}

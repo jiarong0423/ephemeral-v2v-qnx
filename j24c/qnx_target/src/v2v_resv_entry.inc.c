@@ -259,15 +259,16 @@ __attribute__((unused)) static int s2e_check(const s2e_ctx_t *x, const s2e_win_t
 }
 
 /* the receiver's round moves forward to r (0 < r - latest < 2^31): cache entries older than the new window, a floor below it and sender entries
- * no longer ahead of r are dropped */
+ * no longer ahead of r are dropped. Cache entries and floors are judged by their wrapped distance to r itself (not by a difference of two
+ * unwrapped distances, which wrongly drops an entry after a forward jump of 2^31-1 rounds and makes a later replay acceptable) */
 static void s2e_advance(s2e_win_t *w, uint32_t r) {
     int64_t a = s2e_sdist(r, w->latest);
     for (uint32_t i = 0; i < S2E_WM; ++i)
         if (w->mw[i].used && s2e_sdist(w->mw[i].latest, w->latest) - a <= 0) { w->mw[i].used = 0u; w->mw[i].id = 0u; w->mw[i].latest = 0u; }
     for (uint32_t i = 0; i < S2E_RC_N; ++i)
-        if (w->rc[i].used && s2e_sdist(w->rc[i].round, w->latest) - a < -(int64_t)S2E_W) w->rc[i].used = 0u;
+        if (w->rc[i].used && s2e_sdist(w->rc[i].round, r) < -(int64_t)S2E_W) w->rc[i].used = 0u;
     for (uint32_t i = 0; i < S2E_WM; ++i)
-        if (w->fl[i].used && s2e_sdist(w->fl[i].floor, w->latest) - a < -(int64_t)S2E_W) { w->fl[i].used = 0u; w->fl[i].id = 0u; w->fl[i].floor = 0u; }
+        if (w->fl[i].used && s2e_sdist(w->fl[i].floor, r) < -(int64_t)S2E_W) { w->fl[i].used = 0u; w->fl[i].id = 0u; w->fl[i].floor = 0u; }
     w->latest = r;
 }
 /* 2a. the receiver's own round clock: the window moves forward to round r when r is newer (returns 0, or S2E_E_ARG) */

@@ -1,0 +1,401 @@
+{
+ "chain_sha256": "e247ea721f385cc2aac20793415f5578fc0c5f7eb30a2d6eee342ff44687bf77",
+ "count_per_family": 20,
+ "families": {
+  "cache_expiry": {
+   "applied": 121117,
+   "entered": 121117,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 151175,
+   "pass_check": 121117,
+   "refused": {
+    "-17": 30058
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 0,
+   "scenarios": 1304,
+   "violations": 0
+  },
+  "cache_fill": {
+   "applied": 88962,
+   "entered": 88962,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 146947,
+   "pass_check": 88962,
+   "refused": {
+    "-17": 57940,
+    "-9": 45
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 0,
+   "scenarios": 1305,
+   "violations": 0
+  },
+  "cert_slots": {
+   "applied": 3935,
+   "entered": 5541,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 9805,
+   "pass_check": 5541,
+   "refused": {
+    "-10": 1,
+    "-12": 4263
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 0,
+   "scenarios": 1304,
+   "violations": 0
+  },
+  "check_order": {
+   "applied": 0,
+   "entered": 0,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 11757,
+   "pass_check": 0,
+   "refused": {
+    "-1": 1997,
+    "-10": 473,
+    "-11": 570,
+    "-12": 342,
+    "-2": 1759,
+    "-3": 1500,
+    "-4": 1275,
+    "-5": 1064,
+    "-6": 985,
+    "-7": 582,
+    "-8": 634,
+    "-9": 576
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 0,
+   "scenarios": 1304,
+   "violations": 0
+  },
+  "digest_flip": {
+   "applied": 3009,
+   "entered": 3009,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 11234,
+   "pass_check": 3009,
+   "refused": {
+    "-10": 1495,
+    "-12": 6730
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 0,
+   "scenarios": 1304,
+   "violations": 0
+  },
+  "dir_conflict": {
+   "applied": 8872,
+   "entered": 13815,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 750161,
+   "pass_check": 13815,
+   "refused": {
+    "-10": 4,
+    "-17": 736342
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 1140,
+   "scenarios": 1305,
+   "violations": 0
+  },
+  "flood_ahead": {
+   "applied": 72409,
+   "entered": 72409,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 1981821,
+   "pass_check": 72409,
+   "refused": {
+    "-17": 666180,
+    "-9": 1243232
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 0,
+   "scenarios": 1304,
+   "violations": 0
+  },
+  "flood_honest": {
+   "applied": 106283,
+   "entered": 106283,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 3248639,
+   "pass_check": 106283,
+   "refused": {
+    "-11": 153656,
+    "-12": 5636,
+    "-17": 2300641,
+    "-7": 198,
+    "-8": 367162,
+    "-9": 315063
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 0,
+   "scenarios": 1305,
+   "violations": 0
+  },
+  "floor_boundary": {
+   "applied": 104948,
+   "entered": 104948,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 222708,
+   "pass_check": 104948,
+   "refused": {
+    "-17": 102509,
+    "-9": 15251
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 0,
+   "scenarios": 1305,
+   "violations": 0
+  },
+  "floor_table_full": {
+   "applied": 91148,
+   "entered": 91148,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 91620,
+   "pass_check": 91148,
+   "refused": {
+    "-17": 472
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 0,
+   "scenarios": 1305,
+   "violations": 0
+  },
+  "hs_round_edges": {
+   "applied": 4125,
+   "entered": 5482,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 1505403,
+   "pass_check": 5482,
+   "refused": {
+    "-17": 781113,
+    "-9": 718808
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 644,
+   "scenarios": 1305,
+   "violations": 0
+  },
+  "len_edges": {
+   "applied": 1790,
+   "entered": 1790,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 11572,
+   "pass_check": 1790,
+   "refused": {
+    "-1": 8478,
+    "-17": 1304
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 0,
+   "scenarios": 1304,
+   "violations": 0
+  },
+  "ntab_gt_nseg": {
+   "applied": 1122,
+   "entered": 1721,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 13003,
+   "pass_check": 1721,
+   "refused": {
+    "-10": 1298,
+    "-6": 9984
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 30,
+   "scenarios": 1304,
+   "violations": 0
+  },
+  "refused_then_valid": {
+   "applied": 3552,
+   "entered": 4231,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 8501,
+   "pass_check": 4231,
+   "refused": {
+    "-10": 1052,
+    "-12": 1318,
+    "-17": 549,
+    "-9": 1351
+   },
+   "resync_after_other_traffic": 102,
+   "same_car_both": 0,
+   "scenarios": 1304,
+   "violations": 0
+  },
+  "relay_noise": {
+   "applied": 4120,
+   "entered": 6007,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 13191,
+   "pass_check": 6007,
+   "refused": {
+    "-11": 574,
+    "-3": 2437,
+    "-7": 1789,
+    "-8": 2384
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 129,
+   "scenarios": 1304,
+   "violations": 0
+  },
+  "release_nonholder": {
+   "applied": 5765,
+   "entered": 12954,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 14133,
+   "pass_check": 12954,
+   "refused": {
+    "-10": 64,
+    "-17": 1115
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 393,
+   "scenarios": 1305,
+   "violations": 0
+  },
+  "resigned_replay": {
+   "applied": 5346,
+   "entered": 5790,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 1392076,
+   "pass_check": 5790,
+   "refused": {
+    "-17": 1385452,
+    "-3": 413,
+    "-9": 421
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 1053,
+   "scenarios": 1304,
+   "violations": 0
+  },
+  "ring_wrap": {
+   "applied": 1899,
+   "entered": 2163,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 9793,
+   "pass_check": 2163,
+   "refused": {
+    "-10": 2428,
+    "-9": 5202
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 94,
+   "scenarios": 1304,
+   "violations": 0
+  },
+  "seg_round_walk": {
+   "applied": 7548,
+   "entered": 10654,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 15012,
+   "pass_check": 10654,
+   "refused": {
+    "-10": 4358
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 748,
+   "scenarios": 1304,
+   "violations": 0
+  },
+  "self_id": {
+   "applied": 2154,
+   "entered": 3023,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 13045,
+   "pass_check": 3023,
+   "refused": {
+    "-2": 1182,
+    "-3": 561,
+    "-5": 1118,
+    "-6": 1221,
+    "-7": 5339,
+    "-8": 601
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 0,
+   "scenarios": 1304,
+   "violations": 0
+  },
+  "sender_table_full": {
+   "applied": 16071,
+   "entered": 16071,
+   "expect_not_honest": 0,
+   "full": 2209,
+   "messages": 18366,
+   "pass_check": 18280,
+   "refused": {
+    "-9": 86
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 0,
+   "scenarios": 1305,
+   "violations": 0
+  },
+  "tick_games": {
+   "applied": 4994,
+   "entered": 4994,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 6765,
+   "pass_check": 4994,
+   "refused": {
+    "-9": 1771
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 0,
+   "scenarios": 1304,
+   "violations": 0
+  },
+  "window_walk": {
+   "applied": 8343,
+   "entered": 8343,
+   "expect_not_honest": 0,
+   "full": 0,
+   "messages": 13626,
+   "pass_check": 8343,
+   "refused": {
+    "-9": 5283
+   },
+   "resync_after_other_traffic": 0,
+   "same_car_both": 0,
+   "scenarios": 1304,
+   "violations": 0
+  }
+ },
+ "impl_eneg": 0,
+ "intensity": 1,
+ "messages": 9660353,
+ "ref_eneg": 0,
+ "rejected_by_schema": 0,
+ "repros": [],
+ "scenarios": 30000,
+ "seed": "1",
+ "violation_kinds": {},
+ "violations": 0
+}

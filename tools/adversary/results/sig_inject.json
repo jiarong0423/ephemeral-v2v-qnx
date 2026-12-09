@@ -1,0 +1,28 @@
+{
+ "checks": 14334,
+ "factors": {
+  "A_bitflip": {
+   "checks": 12294,
+   "failures": 0,
+   "runs": 2
+  },
+  "B_replay": {
+   "checks": 1620,
+   "failures": 0,
+   "runs": 20
+  },
+  "C_key_mismatch": {
+   "checks": 300,
+   "failures": 0,
+   "runs": 20
+  },
+  "D_order": {
+   "checks": 120,
+   "failures": 0,
+   "runs": 20
+  }
+ },
+ "failures": 0,
+ "first_failures": [],
+ "seed": 1
+}

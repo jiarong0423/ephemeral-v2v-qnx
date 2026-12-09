@@ -1,0 +1,21 @@
+{
+ "applied": 2572767,
+ "chain_sha256": "c58a3612f0db074d9fef03a2dd11a2986179d65b8e1a1d72fa804139c93215c2",
+ "chunks": 250,
+ "entered": 4287428,
+ "expected_scenarios": 100000,
+ "failed_chunks": [],
+ "families": "extra",
+ "full": 0,
+ "intensity": 2,
+ "kinds": {},
+ "messages": 14000000,
+ "per_family": 200,
+ "refused": 9712572,
+ "scenarios": 100000,
+ "seconds": 85.6,
+ "seed_base": 900000,
+ "tag": "extra1",
+ "violations": 0,
+ "workers": 3
+}

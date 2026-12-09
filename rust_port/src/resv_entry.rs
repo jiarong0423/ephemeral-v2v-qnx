@@ -341,12 +341,12 @@ fn advance(w: &mut Win, r: u32) {
         }
     }
     for e in w.rc.iter_mut() {
-        if e.used != 0 && sdist(e.round, latest) - a < -W {
+        if e.used != 0 && sdist(e.round, r) < -W {
             e.used = 0;
         }
     }
     for f in w.fl.iter_mut() {
-        if f.used != 0 && sdist(f.floor, latest) - a < -W {
+        if f.used != 0 && sdist(f.floor, r) < -W {
             *f = FlEntry { id: 0, floor: 0, used: 0, pad: f.pad };
         }
     }

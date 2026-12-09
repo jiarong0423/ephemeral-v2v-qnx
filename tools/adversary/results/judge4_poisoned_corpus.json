@@ -1,0 +1,509 @@
+{
+ "counters": {
+  "APPLY": 56,
+  "RC": 67,
+  "RECORD": 1,
+  "STATE_fl": 2,
+  "STATE_n_evict": 4,
+  "STATE_rc": 134,
+  "STATE_tab": 3,
+  "family:ai_cert_digest_edge": 1,
+  "family:ai_cert_dup_slot_digest": 1,
+  "family:ai_cert_mismatch": 4,
+  "family:ai_cert_mismatch_multi": 1,
+  "family:ai_cert_mismatch_var2": 1,
+  "family:ai_cert_mismatch_var5": 1,
+  "family:ai_cert_nonmember_dir_conflict_var3": 1,
+  "family:ai_cert_slot_digest_edge_v8": 1,
+  "family:ai_cert_slot_nonmember_v7": 1,
+  "family:ai_dir_conflict": 1,
+  "family:ai_dir_conflict1": 1,
+  "family:ai_dir_conflict_release": 3,
+  "family:ai_dir_conflict_release_27": 1,
+  "family:ai_dir_conflict_release_cycle": 1,
+  "family:ai_dir_conflict_release_nohold": 13,
+  "family:ai_dir_conflict_release_nohold9": 1,
+  "family:ai_dir_conflict_release_nohold_13": 1,
+  "family:ai_dir_conflict_release_nohold_v11": 1,
+  "family:ai_dir_conflict_release_nohold_v26": 1,
+  "family:ai_dir_conflict_release_nohold_v6": 1,
+  "family:ai_dir_conflict_release_nohold_var10": 1,
+  "family:ai_dir_conflict_release_nohold_var12": 1,
+  "family:ai_dir_conflict_release_re_req_21": 1,
+  "family:ai_dir_conflict_release_re_req_v2": 1,
+  "family:ai_dir_conflict_release_replay": 1,
+  "family:ai_dir_conflict_release_replay_wrap7": 1,
+  "family:ai_dir_conflict_release_req_edge": 1,
+  "family:ai_dir_conflict_release_req_var2": 1,
+  "family:ai_dir_conflict_release_req_var8": 1,
+  "family:ai_dir_conflict_release_rereq": 2,
+  "family:ai_dir_conflict_release_rerequest_v9": 1,
+  "family:ai_dir_conflict_release_swap_v3": 1,
+  "family:ai_dir_conflict_wrap_flood": 1,
+  "family:ai_dir_sentinel_release": 1,
+  "family:ai_flood_duplicate19": 1,
+  "family:ai_flood_evict_floor": 1,
+  "family:ai_flood_evict_floor_v6": 1,
+  "family:ai_flood_evict_other_floor": 1,
+  "family:ai_flood_honest_block": 1,
+  "family:ai_flood_honest_pass": 2,
+  "family:ai_flood_honest_pass_v22": 1,
+  "family:ai_flood_one_round5": 1,
+  "family:ai_flood_one_round_17": 1,
+  "family:ai_flood_one_round_24": 1,
+  "family:ai_flood_one_round_cache_var3": 1,
+  "family:ai_flood_one_round_max": 1,
+  "family:ai_flood_one_round_other_pass_v7": 1,
+  "family:ai_flood_one_round_v4": 1,
+  "family:ai_flood_one_round_v9": 1,
+  "family:ai_flood_one_sender_keep_honest": 1,
+  "family:ai_flood_one_sender_round13": 1,
+  "family:ai_flood_one_sender_round7": 1,
+  "family:ai_flood_one_sender_round_var10": 1,
+  "family:ai_flood_one_sender_then_other": 1,
+  "family:ai_flood_one_sender_vari12": 1,
+  "family:ai_flood_one_sender_variation21": 1,
+  "family:ai_flood_one_sender_wrap_seg15": 1,
+  "family:ai_flood_opposite_dir_v6": 1,
+  "family:ai_flood_refuse_honest": 1,
+  "family:ai_flood_round0": 1,
+  "family:ai_flood_round0_variation10": 1,
+  "family:ai_flood_round0_variation11": 2,
+  "family:ai_flood_round0_variation15": 1,
+  "family:ai_flood_round0_variation16": 1,
+  "family:ai_flood_round0_variation17": 1,
+  "family:ai_flood_round0_variation18": 1,
+  "family:ai_flood_round0_variation19": 1,
+  "family:ai_flood_round0_variation2": 2,
+  "family:ai_flood_round0_variation3": 1,
+  "family:ai_flood_round0_variation4": 1,
+  "family:ai_flood_round0_variation5": 1,
+  "family:ai_flood_round0_variation6": 1,
+  "family:ai_flood_round0_variation8": 1,
+  "family:ai_flood_round0_variation9": 1,
+  "family:ai_flood_round1_var14": 1,
+  "family:ai_flood_round1_var7": 1,
+  "family:ai_flood_round1_variation1": 1,
+  "family:ai_flood_round1_variation12": 1,
+  "family:ai_flood_round1_variation13": 1,
+  "family:ai_flood_round1_variation15": 1,
+  "family:ai_flood_round1_variation26": 1,
+  "family:ai_flood_same_round_isolation_v2": 1,
+  "family:ai_flood_same_round_release_probe": 1,
+  "family:ai_flood_single_round_members_var3": 1,
+  "family:ai_flood_then_honest2": 1,
+  "family:ai_flood_then_pass": 1,
+  "family:ai_flood_then_pass_18": 1,
+  "family:ai_flood_then_pass_v1": 1,
+  "family:ai_floor_evict_honest": 2,
+  "family:ai_floor_evict_honest_var7": 1,
+  "family:ai_floor_same_round": 1,
+  "family:ai_floor_table_full_relay": 1,
+  "family:ai_hdr_edge": 1,
+  "family:ai_hdr_edge_len_v9": 1,
+  "family:ai_header_len_edge_var7": 1,
+  "family:ai_len_hdr_edge": 1,
+  "family:ai_len_header_edge": 1,
+  "family:ai_len_header_edge_var4": 1,
+  "family:ai_mix_flood_replay": 1,
+  "family:ai_mixed_flood_replay": 1,
+  "family:ai_mixed_flood_replay_23": 1,
+  "family:ai_mixed_flood_replay_clock": 8,
+  "family:ai_mixed_flood_replay_clock9": 1,
+  "family:ai_mixed_flood_replay_clock_jump": 1,
+  "family:ai_mixed_flood_replay_clock_var3": 1,
+  "family:ai_mixed_flood_replay_clock_var5": 1,
+  "family:ai_mixed_flood_replay_floor": 1,
+  "family:ai_mixed_flood_replay_jump": 3,
+  "family:ai_mixed_flood_replay_release_dir": 1,
+  "family:ai_mixed_flood_replay_tick": 2,
+  "family:ai_mixed_interleave": 1,
+  "family:ai_mixed_interleave_12": 1,
+  "family:ai_mixed_interleave_24": 1,
+  "family:ai_mixed_interleave_clock_flood": 1,
+  "family:ai_mixed_relay_table_exhaustion_v6": 1,
+  "family:ai_mixed_relay_table_fill": 1,
+  "family:ai_msg_len_hdr": 2,
+  "family:ai_msg_len_header": 1,
+  "family:ai_relay_flood_9table": 1,
+  "family:ai_relay_flood_ahead": 1,
+  "family:ai_relay_flood_ahead_round": 1,
+  "family:ai_relay_flood_round_advance": 2,
+  "family:ai_relay_round_flood_8": 1,
+  "family:ai_relay_sender_table_exhaust_var2": 1,
+  "family:ai_relay_sender_table_exhaust_var9": 1,
+  "family:ai_relay_table_overflow": 1,
+  "family:ai_replay_cache_evict_honest": 1,
+  "family:ai_replay_cache_eviction_double": 1,
+  "family:ai_replay_cache_eviction_double_accept": 1,
+  "family:ai_replay_cache_eviction_edge": 1,
+  "family:ai_replay_cache_eviction_floor": 1,
+  "family:ai_replay_cache_eviction_var2": 1,
+  "family:ai_replay_eviction": 2,
+  "family:ai_replay_eviction_floor": 5,
+  "family:ai_replay_floor_eviction": 1,
+  "family:ai_replay_floor_flood": 1,
+  "family:ai_ring_later_unsigned_max": 1,
+  "family:ai_round_walk_cap_rollback_var2": 1,
+  "family:ai_round_walk_flood": 2,
+  "family:ai_round_walk_flood_F": 2,
+  "family:ai_round_walk_flood_var1": 1,
+  "family:ai_round_walk_flood_var10": 1,
+  "family:ai_round_walk_flood_var11": 1,
+  "family:ai_round_walk_flood_var13": 1,
+  "family:ai_round_walk_flood_var14": 1,
+  "family:ai_round_walk_flood_var15": 1,
+  "family:ai_round_walk_flood_var16": 1,
+  "family:ai_round_walk_flood_var17": 1,
+  "family:ai_round_walk_flood_var18": 1,
+  "family:ai_round_walk_flood_var2": 2,
+  "family:ai_round_walk_flood_var3": 1,
+  "family:ai_round_walk_flood_var4": 1,
+  "family:ai_round_walk_flood_var5": 1,
+  "family:ai_round_walk_flood_var6": 1,
+  "family:ai_round_walk_flood_var7": 1,
+  "family:ai_round_walk_flood_var8": 1,
+  "family:ai_round_walk_flood_var9": 1,
+  "family:ai_round_walk_limit": 1,
+  "family:ai_round_walk_over_limit_var4": 1,
+  "family:ai_round_walk_past_clock_edge": 1,
+  "family:ai_round_walk_past_limit_var8": 1,
+  "family:ai_round_wrap_back": 1,
+  "family:ai_round_wrap_backward": 7,
+  "family:ai_round_wrap_backward_9": 1,
+  "family:ai_round_wrap_backward_dist": 2,
+  "family:ai_round_wrap_backward_jump": 1,
+  "family:ai_round_wrap_backward_v5": 1,
+  "family:ai_round_wrap_backward_var10": 1,
+  "family:ai_round_wrap_backward_var3": 1,
+  "family:ai_round_wrap_backward_var7": 1,
+  "family:ai_round_wrap_backward_variation8": 1,
+  "family:ai_round_wrap_flood": 1,
+  "family:ai_seg_round_abs_bug": 1,
+  "family:ai_seg_round_realign_test": 1,
+  "family:ai_seg_round_realign_wrap": 2,
+  "family:ai_seg_round_realign_wrap10": 1,
+  "family:ai_seg_round_realign_wrap14": 1,
+  "family:ai_seg_round_realign_wrap6": 1,
+  "family:ai_seg_round_realign_wrap_14": 1,
+  "family:ai_seg_round_realign_wrap_test": 2,
+  "family:ai_seg_round_realign_wrap_v11": 1,
+  "family:ai_seg_round_realign_wrap_v12": 1,
+  "family:ai_seg_round_realign_wrap_var11": 1,
+  "family:ai_seg_round_realign_wrap_var13": 1,
+  "family:ai_seg_round_realign_wrap_var17": 1,
+  "family:ai_seg_round_realign_wrap_var18": 1,
+  "family:ai_seg_round_realign_wrap_var25": 1,
+  "family:ai_seg_round_realign_wrap_var3": 1,
+  "family:ai_seg_round_realign_wrap_var4": 1,
+  "family:ai_seg_round_realign_wrap_var6": 1,
+  "family:ai_seg_round_realign_wrap_var7": 1,
+  "family:ai_seg_round_realign_wrap_var8": 1,
+  "family:ai_seg_round_realign_wrap_var9": 1,
+  "family:ai_seg_round_realign_wrap_variation2": 1,
+  "family:ai_seg_round_realign_wrap_variation4": 1,
+  "family:ai_seg_round_signed_min_wrap": 1,
+  "family:ai_seg_round_wrap": 1,
+  "family:ai_seg_round_wrap16": 1,
+  "family:ai_seg_round_wrap_bug": 1,
+  "family:ai_seg_round_wrap_edges_v9": 1,
+  "family:ai_seg_round_wrap_edges_var1": 1,
+  "family:ai_seg_round_wrap_edges_var2": 1,
+  "family:ai_seg_round_wrap_pass": 1,
+  "family:ai_seg_round_wrap_probe3": 1,
+  "family:ai_seg_round_wrap_realign_v5": 1,
+  "family:ai_seg_round_wrap_violation5": 1,
+  "family:ai_seg_round_wrap_violation7": 1,
+  "family:ai_seg_round_wrap_walk_v6": 1,
+  "family:ai_seg_round_wrap_zero_edge_v8": 1,
+  "family:ai_sender_table_flood_16": 1,
+  "family:ai_sender_table_full_relay": 2,
+  "family:ai_sender_table_relay_flood": 2,
+  "family:ai_walk_flood_duplicate": 1,
+  "family:ai_wire_round_half_wrap": 1,
+  "messages": 182802,
+  "pair:APPLY": 56,
+  "pair:RC:-10_vs_-11": 2,
+  "pair:RC:-10_vs_-12": 2,
+  "pair:RC:-10_vs_0": 63,
+  "pair:RECORD": 1,
+  "scenarios_with_disagreement": 267,
+  "states": 3135
+ },
+ "disagreements": 267,
+ "examples": {
+  "APPLY": [
+   {
+    "command": 7,
+    "entry": [
+     0,
+     1,
+     0,
+     -15
+    ],
+    "judge": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "msg_hex": "4e52010003000000000000000000000001020000000000001112131415161718f6fe39d73028f0f8c92fdcbc14a602415618af139cbd04c1e246730954085f1d8bd9521c304a59dac348708565cfacfb76e7423b6e297477cab1197208b104e6",
+    "scenario": "ai_qwen2__s0007.json"
+   },
+   {
+    "command": 8,
+    "entry": [
+     0,
+     2,
+     0,
+     -15
+    ],
+    "judge": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "msg_hex": "4e52010003000000010000000200000001020000010000000303030303030303f6fe39d73028f0f8c92fdcbc14a602415618af139cbd04c1e246730954085f1d8bd9521c304a59dac348708565cfacfb76e7423b6e297477cab1197208b104e6",
+    "scenario": "ai_qwen2__s0016.json"
+   },
+   {
+    "command": 8,
+    "entry": [
+     0,
+     2,
+     0,
+     -15
+    ],
+    "judge": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "msg_hex": "4e5201000c000000ef0300000000000001020000ef030000c3c3c3c3c3c3c3c3f6fe39d73028f0f8c92fdcbc14a602415618af139cbd04c1e246730954085f1d8bd9521c304a59dac348708565cfacfb76e7423b6e297477cab1197208b104e6",
+    "scenario": "ai_r1_ds__s0005.json"
+   }
+  ],
+  "RC:-10_vs_-11": [
+   {
+    "command": 5,
+    "entry": [
+     -10,
+     -1,
+     -99,
+     -99
+    ],
+    "judge": [
+     -11,
+     -1,
+     -99,
+     -99
+    ],
+    "msg_hex": "4e5201000b00000005000000000000000101000000000000aaaaaaaaaaaaaaaaf6fe39d73028f0f8c92fdcbc14a602415618af139cbd04c1e246730954085f1d8bd9521c304a59dac348708565cfacfb76e7423b6e297477cab1197208b104e6",
+    "scenario": "ai_r1_gptoss__s0018.json"
+   },
+   {
+    "command": 5,
+    "entry": [
+     -10,
+     -1,
+     -99,
+     -99
+    ],
+    "judge": [
+     -11,
+     -1,
+     -99,
+     -99
+    ],
+    "msg_hex": "4e5201000c00000005000000000000000101000000000000ddddddddddddddddf6fe39d73028f0f8c92fdcbc14a602415618af139cbd04c1e246730954085f1d8bd9521c304a59dac348708565cfacfb76e7423b6e297477cab1197208b104e6",
+    "scenario": "ai_r1_gptoss__s0095.json"
+   }
+  ],
+  "RC:-10_vs_-12": [
+   {
+    "command": 7,
+    "entry": [
+     -10,
+     -1,
+     -99,
+     -99
+    ],
+    "judge": [
+     -12,
+     0,
+     -99,
+     -99
+    ],
+    "msg_hex": "4e5201000a000000650000000000000001010000000000000000000000000000f6fe39d73028f0f8c92fdcbc14a602415618af139cbd04c1e246730954085f1d8bd9521c304a59dac348708565cfacfb76e7423b6e297477cab1197208b104e6",
+    "scenario": "ai_r1_gptoss__s0075.json"
+   },
+   {
+    "command": 12,
+    "entry": [
+     -10,
+     -1,
+     -99,
+     -99
+    ],
+    "judge": [
+     -12,
+     0,
+     -99,
+     -99
+    ],
+    "msg_hex": "4e5201000a000000100000000000000001010000000000000000000000000000f6fe39d73028f0f8c92fdcbc14a602415618af139cbd04c1e246730954085f1d8bd9521c304a59dac348708565cfacfb76e7423b6e297477cab1197208b104e6",
+    "scenario": "ai_r1_gptoss__s0119.json"
+   }
+  ],
+  "RC:-10_vs_0": [
+   {
+    "command": 14,
+    "entry": [
+     -10,
+     -1,
+     -99,
+     -99
+    ],
+    "judge": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "msg_hex": "4e5201000a000000050000000300000001010200070000000102030405060708f6fe39d73028f0f8c92fdcbc14a602415618af139cbd04c1e246730954085f1d8bd9521c304a59dac348708565cfacfb76e7423b6e297477cab1197208b104e6",
+    "scenario": "ai_r1_ds__s0006.json"
+   },
+   {
+    "command": 15,
+    "entry": [
+     -10,
+     -1,
+     -99,
+     -99
+    ],
+    "judge": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "msg_hex": "4e5201000b000000000000000700000001010300000000001112131415161718f6fe39d73028f0f8c92fdcbc14a602415618af139cbd04c1e246730954085f1d8bd9521c304a59dac348708565cfacfb76e7423b6e297477cab1197208b104e6",
+    "scenario": "ai_r1_ds__s0014.json"
+   },
+   {
+    "command": 11,
+    "entry": [
+     -10,
+     -1,
+     -99,
+     -99
+    ],
+    "judge": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "msg_hex": "4e5201000a0000006b0000000000000001010000640000001010101010101010f6fe39d73028f0f8c92fdcbc14a602415618af139cbd04c1e246730954085f1d8bd9521c304a59dac348708565cfacfb76e7423b6e297477cab1197208b104e6",
+    "scenario": "ai_r1_ds__s0015.json"
+   }
+  ],
+  "RECORD": [
+   {
+    "command": 97,
+    "entry": [
+     0,
+     0,
+     -18,
+     -99
+    ],
+    "judge": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "msg_hex": "4e5201000a000000000000000000000001010000000000000a0a0a0a0a0a0a0af6fe39d73028f0f8c92fdcbc14a602415618af139cbd04c1e246730954085f1d8bd9521c304a59dac348708565cfacfb76e7423b6e297477cab1197208b104e6",
+    "scenario": "ai_r1_gptoss__s0246.json"
+   }
+  ],
+  "STATE_fl": [
+   {
+    "command": 86,
+    "entry": "{}",
+    "judge": "{10: 101}",
+    "scenario": "ai_r1_qwen30__s0044.json"
+   },
+   {
+    "command": 311,
+    "entry": "{}",
+    "judge": "{10: 5}",
+    "scenario": "probe_openai_gpt-oss-120b__s0001.json"
+   }
+  ],
+  "STATE_n_evict": [
+   {
+    "command": 2087,
+    "entry": "2",
+    "judge": "48",
+    "scenario": "ai_r1_gptoss__s0054.json"
+   },
+   {
+    "command": 317,
+    "entry": "4",
+    "judge": "5",
+    "scenario": "ai_r1_gptoss__s0142.json"
+   },
+   {
+    "command": 82,
+    "entry": "1",
+    "judge": "2",
+    "scenario": "ai_r1_gptoss__s0252.json"
+   }
+  ],
+  "STATE_rc": [
+   {
+    "command": 2038,
+    "entry": "[(0, '0030eabcbf3574f1'), (0, '009a6e41563dc99b'), (0, '094ce26032a1788f'), (0, '1162563c15207ec8'), (0, '11bf6c99c6ee1393'), (0, '1892d30ff1f2bd15'), (0, '19591d6d72c9cf54'), (0, '198bc15f3ceb4e25'), (0, '1b6caa08fc34108c'), (0, '1df6493757d6744a'), (0, '2394d78a7cbde1d9'), (0, '36c39d23954e1936'),",
+    "judge": "[(0, '0030eabcbf3574f1'), (0, '009a6e41563dc99b'), (0, '094ce26032a1788f'), (0, '1162563c15207ec8'), (0, '11bf6c99c6ee1393'), (0, '1892d30ff1f2bd15'), (0, '19591d6d72c9cf54'), (0, '198bc15f3ceb4e25'), (0, '1df6493757d6744a'), (0, '2394d78a7cbde1d9'), (0, '36c39d23954e1936'), (0, '406dfc3dad5bb72b'),",
+    "scenario": "ai_qwen2__s0001.json"
+   },
+   {
+    "command": 136,
+    "entry": "[(1, '002b20f022799427'), (1, '0c7a827185cbbe3f'), (1, '0f4377ba3a592b44'), (1, '113272abba601a59'), (1, '126269b45c54b10c'), (1, '1a60a79c838233ed'), (1, '2047a71da54f5b76'), (1, '28c99b97300ed5f2'), (1, '352c6a3254b5a178'), (1, '378c2db86f5ad3e1'), (1, '37d77d75b20e790f'), (1, '3a02d536b76d0f3b'),",
+    "judge": "[(1, '002b20f022799427'), (1, '0c7a827185cbbe3f'), (1, '0f4377ba3a592b44'), (1, '113272abba601a59'), (1, '126269b45c54b10c'), (1, '1a60a79c838233ed'), (1, '2047a71da54f5b76'), (1, '28c99b97300ed5f2'), (1, '352c6a3254b5a178'), (1, '378c2db86f5ad3e1'), (1, '37d77d75b20e790f'), (1, '3a02d536b76d0f3b'),",
+    "scenario": "ai_qwen2__s0004.json"
+   },
+   {
+    "command": 62,
+    "entry": "[(2, '16050fb2e67ec4c4'), (3, '73de34ec54c68b2b'), (4, '8628de817af8af35'), (5, '0f850d5b87bbc2df'), (6, 'bbc74cfb2a36f495'), (7, 'f17bdf42ca0bf0d3'), (8, '05a1e95681f0ee77'), (8, '1ff49a8530288db1'), (8, '48ff5a9684341713'), (8, '542a73cbfb254885'), (8, 'a9751a243aa9219d'), (9, '09c646bdf8cd214f'),",
+    "judge": "[(1, '181aa197768248ee'), (2, '16050fb2e67ec4c4'), (3, '73de34ec54c68b2b'), (4, '8628de817af8af35'), (5, '0f850d5b87bbc2df'), (6, 'bbc74cfb2a36f495'), (7, 'f17bdf42ca0bf0d3'), (8, '05a1e95681f0ee77'), (8, '1ff49a8530288db1'), (8, '48ff5a9684341713'), (8, '542a73cbfb254885'), (8, 'a9751a243aa9219d'),",
+    "scenario": "ai_qwen2__s0006.json"
+   }
+  ],
+  "STATE_tab": [
+   {
+    "command": 16,
+    "entry": "[(0, 0, 4294967291)]",
+    "judge": "[(0, 0, 4294967290)]",
+    "scenario": "ai_r1_ds__s0091.json"
+   },
+   {
+    "command": 10,
+    "entry": "[(1, 0, 101)]",
+    "judge": "[(1, 0, 100)]",
+    "scenario": "ai_r1_gptoss__s0027.json"
+   },
+   {
+    "command": 42,
+    "entry": "[(0, 0, 102), (0, 0, 102), (0, 0, 102), (0, 0, 102), (0, 0, 102), (0, 0, 102), (0, 0, 102), (0, 0, 102), (0, 0, 102)]",
+    "judge": "[(0, 0, 101), (0, 0, 101), (0, 0, 101), (0, 0, 101), (0, 0, 101), (0, 0, 101), (0, 0, 101), (0, 0, 101), (0, 0, 101)]",
+    "scenario": "ai_r1_gptoss__s0244.json"
+   }
+  ]
+ },
+ "judge": "independent",
+ "scenarios": 551
+}

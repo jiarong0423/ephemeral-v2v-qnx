@@ -1,0 +1,70 @@
+{
+ "family": "floor_two_jump",
+ "note": "sender floor forgotten after two half-ring clock jumps",
+ "ctx": {
+  "self_id": 99,
+  "members": [
+   10,
+   11,
+   12
+  ],
+  "certs": [
+   {
+    "id": 10,
+    "digest": "0102030405060708"
+   },
+   {
+    "id": 11,
+    "digest": "1112131415161718"
+   },
+   {
+    "id": 12,
+    "digest": "2122232425262728"
+   }
+  ],
+  "n_seg": 1,
+  "n_tab": 1,
+  "neg": 0,
+  "round": 1000,
+  "table": [
+   {
+    "round": 0,
+    "pos": 0,
+    "neg": 0
+   }
+  ]
+ },
+ "steps": [
+  {
+   "op": "burst",
+   "f": {
+    "id": 10,
+    "round": 998,
+    "seg": 0,
+    "digest": "0102030405060708",
+    "seg_round": 0
+   },
+   "count": 65,
+   "vary": "plan"
+  },
+  {
+   "op": "tick",
+   "round": 2147484647
+  },
+  {
+   "op": "tick",
+   "round": 998
+  },
+  {
+   "op": "msg",
+   "f": {
+    "id": 10,
+    "round": 998,
+    "seg": 0,
+    "digest": "0102030405060708",
+    "seg_round": 0,
+    "plan": 999999
+   }
+  }
+ ]
+}
