@@ -7,6 +7,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      full:
+        description: 'Also run the large host reruns (adversary replay, two-AV runs, Row 7 headline; about 12 minutes)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,7 +24,7 @@ jobs:
   host-checks:
     name: host-checks (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -38,4 +43,4 @@ jobs:
           brew list openssl@3 >/dev/null 2>&1 || brew install openssl@3
           echo "OPENSSL_PREFIX=$(brew --prefix openssl@3)" >> "$GITHUB_ENV"
       - name: Host checks (same script as on a laptop)
-        run: bash scripts/host_checks.sh
+        run: bash scripts/host_checks.sh ${{ inputs.full && '--full' || '' }}

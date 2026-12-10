@@ -33,9 +33,12 @@ jobs:
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.language == 'c-cpp' && 'manual' || 'none' }}
-      - name: Host C build (the QNX target code needs the QNX SDP and is not built here)
+      - name: Host C build of qnx_target (the QNX target build itself needs the QNX SDP and is not run here)
         if: matrix.language == 'c-cpp'
-        run: make -C qnx_target build
+        run: |
+          make -C qnx_target test
+          mkdir -p "$RUNNER_TEMP/obj"
+          cc -Wall -O1 -Iqnx_target/include -c qnx_target/src/v2v_ttl_resmgr.c -o "$RUNNER_TEMP/obj/v2v_ttl_resmgr.o"
       - uses: github/codeql-action/analyze@v4
         with:
           category: "/language:${{ matrix.language }}"
