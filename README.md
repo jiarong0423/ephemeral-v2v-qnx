@@ -11,7 +11,7 @@
 > **Category:** Automotive & Mobility · **Bonus Track:** Best Use of QNX-Specific Technologies  
 > **License:** MIT (see [`LICENSE`](LICENSE))  
 > **Stack:** QNX Neutrino RTOS 8.0.6 (`aarch64le` QEMU TCG, `qcc`, `mkqnximage`, `secpolcompile`, `slm`, `TimerDelegate`), C + `no_std` Rust `staticlib` (`rustc 1.85.1-dev`)  
-> **Scope:** Low-speed simulation prototype (`<= 0.3 m/s` conflict zone, up to 3 vehicles), not certified; QEMU timings are relative, not hardware real-time bounds ([limits](KNOWN_LIMITATIONS.md)). Built in the submission period; work started Nov 3, 2026.
+> **Scope:** Low-speed simulation prototype (`<= 0.3 m/s` conflict zone, up to 3 vehicles), not certified; QEMU timings are relative, not hardware real-time bounds ([limits](KNOWN_LIMITATIONS.md)). Built in the submission period; work started Nov 3, 2026. Public history begins 2026-11-26 as a redacted export of a private repository started 2026-11-03.
 
 | Judging Criterion | Direct Proof |
 |---|---|

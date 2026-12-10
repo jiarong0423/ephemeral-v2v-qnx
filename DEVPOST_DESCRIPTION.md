@@ -10,7 +10,7 @@
 
 **Hackathon Category:** Automotive & Mobility · **Bonus Track:** Best Use of QNX-Specific Technologies  
 **Target & Toolchain:** QNX Neutrino RTOS 8.0.6 (`aarch64le` QEMU TCG) · QNX SDP 8.0.6 (`qcc`, `mkqnximage`, `secpolcompile`, `slm`, `TimerDelegate`), C + `no_std` Rust `staticlib` (`rustc 1.85.1-dev`)  
-**Scope:** Low-speed simulation prototype (`<= 0.3 m/s` conflict zone, up to 3 vehicles), not certified; QEMU timings are relative, not hardware real-time bounds. Built in the submission period; work started Nov 3, 2026.
+**Scope:** Low-speed simulation prototype (`<= 0.3 m/s` conflict zone, up to 3 vehicles), not certified; QEMU timings are relative, not hardware real-time bounds. Built in the submission period; work started Nov 3, 2026. Public history begins 2026-11-26 as a redacted export of a private repository started 2026-11-03.
 
 ---
 
