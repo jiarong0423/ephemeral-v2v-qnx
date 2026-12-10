@@ -1,0 +1,713 @@
+FOUND GICv3 ITS
+** CPU 0 PE is not awake
+** CPU 1 PE is not awake
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - 
+ target=0 lun=0     Direct-Access(0) - VIRTIO  Rev: 
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+[rev] source revision brake-e752769454e14fe0 (content hash of qnx_target/src, tests, include, Makefile)
+[variant] c
+=== V2V MINI START ===
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le
+[BRAKE] programs: 2 trials=50
+[BRAKE] /dev/v2v_ttl present after 1s
+=== [QNXRUN] gate_kill ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/gk tag gk mode nopol trials 50 timing 0 root 1 on 0 policy_model 0 neg 0x0
+[PROC] gate_kill             X/-       trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 9 detect->safe 300 onset->safe 309 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 26 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 9 pos entries/mismatch/wo 0/0/0 kin 211
+[PROC] gate_kill             X/-       trial 1 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 1 detect->safe 299 onset->safe 300 detect->refuge 1320 accepted 34 genuine 35 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1360 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 22 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 1 pos entries/mismatch/wo 1/0/0 kin 482
+[PROC] gate_kill             X/-       trial 2 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 1 fallback 1 (gate_dead) onset->brake 6 detect->safe 290 onset->safe 296 detect->refuge 2610 accepted 22 genuine 22 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -65 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 29 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 6 pos entries/mismatch/wo 1/0/0 kin 481
+[PROC] gate_kill             X/-       trial 3 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 10 detect->safe 292 onset->safe 301 detect->refuge 890 accepted 38 genuine 38 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1761 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 25 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 9 pos entries/mismatch/wo 1/0/0 kin 479
+[PROC] gate_kill             X/-       trial 4 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 5 detect->safe 290 onset->safe 295 detect->refuge 2210 accepted 26 genuine 26 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -465 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 28 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 5 pos entries/mismatch/wo 1/0/0 kin 481
+[PROC] gate_kill             X/-       trial 5 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 1 detect->safe 289 onset->safe 289 detect->refuge 740 accepted 42 genuine 42 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -2161 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 25 loop_p99_ms 12 prio gate/act/tick 66/65/66 death esrch death_ms 0 pos entries/mismatch/wo 1/0/0 kin 503
+[PROC] gate_kill             X/-       trial 6 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 7 detect->safe 300 onset->safe 307 detect->refuge 1819 accepted 29 genuine 29 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -863 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 31 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 7 pos entries/mismatch/wo 1/0/0 kin 481
+[PROC] gate_kill             X/-       trial 7 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 2 detect->safe 290 onset->safe 291 detect->refuge 1221 accepted 46 genuine 46 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -2568 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 27 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 1 pos entries/mismatch/wo 1/0/0 kin 592
+[PROC] gate_kill             X/-       trial 8 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 3 detect->safe 289 onset->safe 292 detect->refuge 1400 accepted 33 genuine 33 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1278 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 26 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 3 pos entries/mismatch/wo 1/0/0 kin 481
+[PROC] gate_kill             X/-       trial 9 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 5 detect->safe 291 onset->safe 296 detect->refuge 1631 accepted 50 genuine 50 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -2964 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 23 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 5 pos entries/mismatch/wo 1/0/0 kin 673
+[PROC] gate_kill             X/-       trial 10 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 0 detect->safe 291 onset->safe 291 detect->refuge 1020 accepted 37 genuine 38 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1660 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death esrch death_ms 0 pos entries/mismatch/wo 1/0/0 kin 481
+[PROC] gate_kill             X/-       trial 11 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 10 detect->safe 299 onset->safe 309 detect->refuge 2039 accepted 53 genuine 53 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -3361 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 25 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 10 pos entries/mismatch/wo 1/0/0 kin 754
+[PROC] gate_kill             X/-       trial 12 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 6 detect->safe 300 onset->safe 306 detect->refuge 560 accepted 41 genuine 41 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -2063 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 6 pos entries/mismatch/wo 1/0/0 kin 476
+[PROC] gate_kill             X/-       trial 13 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 3 detect->safe 302 onset->safe 305 detect->refuge -1 accepted 58 genuine 58 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -3766 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 3 pos entries/mismatch/wo 1/0/0 kin 814
+[PROC] gate_kill             X/-       trial 14 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 3 detect->safe 300 onset->safe 300 detect->refuge 1130 accepted 45 genuine 45 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -2461 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 145 loop_p99_ms 13 prio gate/act/tick 66/65/66 death esrch death_ms 0 pos entries/mismatch/wo 1/0/0 kin 572
+[DIAG] gate_kill 14 [gate] t=125099 START pid=1536020 sid=1536020 epoch=125099 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 14 [gate] t=125482 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 14 [act] t=125179 START pid=1540117 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 14 [act] t=127770 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=127618 x=1.6 v=300.0
+[DIAG] gate_kill 14 [act] t=130081 GATE_LOST errno=3
+[DIAG] gate_kill 14 [act] t=130082 FALLBACK at=130082 detect=130079 reason=gate_dead inside=1 x=695.1 v=287.0
+[DIAG] gate_kill 14 [act] t=130179 GATE_OPEN failed errno=2
+[DIAG] gate_kill 14 [act] t=130289 GATE_OPEN failed errno=2
+[DIAG] gate_kill 14 [act] t=130379 STOPPED at=130379 x=734.8 mode=retreat target=600
+[DIAG] gate_kill 14 [act] t=130398 GATE_OPEN failed errno=2
+[DIAG] gate_kill 14 [act] t=131209 REFUGE at=131209 x=600.0
+[DIAG] gate_kill 14 [act] t=133630 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=1 refuges=1 accepted=45 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=488 poll_fail=1 x=600.0
+[DIAG] gate_kill 14 [perc] t=125179 START pid=1540118 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 14 [perc] t=130256 GATE_OPEN failed errno=2
+[DIAG] gate_kill 14 [perc] t=130358 GATE_OPEN failed errno=2
+[DIAG] gate_kill 14 [perc] t=130459 GATE_OPEN failed errno=2
+[DIAG] gate_kill 14 [perc] t=133515 STATS reports=49
+[PROC] gate_kill             X/-       trial 15 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 6 detect->safe 300 onset->safe 305 detect->refuge -1 accepted 61 genuine 61 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -4155 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 31 loop_p99_ms 13 prio gate/act/tick 66/65/66 death coiddeath death_ms 5 pos entries/mismatch/wo 1/0/0 kin 813
+[PROC] gate_kill             X/-       trial 16 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 3 detect->safe 292 onset->safe 294 detect->refuge 1541 accepted 49 genuine 49 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -2867 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 30 loop_p99_ms 13 prio gate/act/tick 66/65/66 death coiddeath death_ms 2 pos entries/mismatch/wo 1/0/0 kin 654
+[PROC] gate_kill             X/-       trial 17 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 8 detect->safe 302 onset->safe 310 detect->refuge -1 accepted 66 genuine 66 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -4562 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 25 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 8 pos entries/mismatch/wo 1/0/0 kin 813
+[PROC] gate_kill             X/-       trial 18 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 8 detect->safe 299 onset->safe 307 detect->refuge 1929 accepted 52 genuine 52 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -3262 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 8 pos entries/mismatch/wo 1/0/0 kin 733
+[PROC] gate_kill             X/-       trial 19 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 3 detect->safe 290 onset->safe 293 detect->refuge -1 accepted 69 genuine 69 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -4956 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 3 pos entries/mismatch/wo 1/0/0 kin 814
+[PROC] gate_kill             X/-       trial 20 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 6 detect->safe 299 onset->safe 305 detect->refuge -1 accepted 57 genuine 57 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -3665 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 6 pos entries/mismatch/wo 1/0/0 kin 813
+[PROC] gate_kill             X/-       trial 21 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 73 genuine 73 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -5363 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 23 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 8 pos entries/mismatch/wo 1/0/0 kin 800
+[DIAG] gate_kill 21 [gate] t=185447 START pid=1994772 sid=1994772 epoch=185447 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 21 [gate] t=185819 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 21 [act] t=185515 START pid=1998869 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 21 [act] t=188101 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=187951 x=0.1 v=300.0
+[DIAG] gate_kill 21 [act] t=193102 EXIT x=1500.4
+[DIAG] gate_kill 21 [act] t=193422 GATE_OPEN failed errno=2
+[DIAG] gate_kill 21 [act] t=193533 GATE_OPEN failed errno=2
+[DIAG] gate_kill 21 [act] t=193642 GATE_OPEN failed errno=2
+[DIAG] gate_kill 21 [act] t=193967 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=73 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=778 poll_fail=0 x=1669.6
+[DIAG] gate_kill 21 [perc] t=185516 START pid=1998870 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 21 [perc] t=193432 GATE_OPEN failed errno=2
+[DIAG] gate_kill 21 [perc] t=193534 GATE_OPEN failed errno=2
+[DIAG] gate_kill 21 [perc] t=193635 GATE_OPEN failed errno=2
+[DIAG] gate_kill 21 [perc] t=193854 STATS reports=77
+[PROC] gate_kill             X/-       trial 22 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 8 detect->safe 300 onset->safe 308 detect->refuge -1 accepted 60 genuine 60 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -4052 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 8 pos entries/mismatch/wo 1/0/0 kin 814
+[PROC] gate_kill             X/-       trial 23 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 77 genuine 77 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -5760 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death esrch death_ms 0 pos entries/mismatch/wo 1/0/0 kin 813
+[DIAG] gate_kill 23 [gate] t=202649 START pid=2125844 sid=2125844 epoch=202649 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 23 [gate] t=203021 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 23 [act] t=202717 START pid=2129941 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 23 [act] t=205304 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=205154 x=0.1 v=300.0
+[DIAG] gate_kill 23 [act] t=210314 EXIT x=1502.8
+[DIAG] gate_kill 23 [act] t=210914 GATE_LOST errno=3
+[DIAG] gate_kill 23 [act] t=211023 GATE_OPEN failed errno=2
+[DIAG] gate_kill 23 [act] t=211124 GATE_OPEN failed errno=2
+[DIAG] gate_kill 23 [act] t=211162 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=77 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=818 poll_fail=1 x=1754.8
+[DIAG] gate_kill 23 [perc] t=202716 START pid=2129942 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 23 [perc] t=211043 GATE_OPEN failed errno=2
+[DIAG] gate_kill 23 [perc] t=211049 STATS reports=81
+[PROC] gate_kill             X/-       trial 24 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 4 detect->safe 300 onset->safe 304 detect->refuge -1 accepted 65 genuine 65 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -4465 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 4 pos entries/mismatch/wo 1/0/0 kin 823
+[PROC] gate_kill             X/-       trial 25 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 80 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 26 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 25 [gate] t=219918 START pid=2256916 sid=2256916 epoch=219917 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 25 [gate] t=220289 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 25 [gate] t=228449 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1245 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 25 [act] t=219987 START pid=2261013 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 25 [act] t=222578 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=222427 x=1.0 v=300.0
+[DIAG] gate_kill 25 [act] t=227577 EXIT x=1500.7
+[DIAG] gate_kill 25 [act] t=228437 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=80 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=843 poll_fail=0 x=1759.0
+[DIAG] gate_kill 25 [perc] t=219987 START pid=2261014 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 25 [perc] t=228324 STATS reports=82
+[PROC] gate_kill             X/-       trial 26 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 3 detect->safe 299 onset->safe 301 detect->refuge -1 accepted 68 genuine 68 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -4859 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 23 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 2 pos entries/mismatch/wo 1/0/0 kin 814
+[PROC] gate_kill             X/-       trial 27 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 164/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 25 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 27 [gate] t=237154 START pid=2387988 sid=2387988 epoch=237153 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 27 [gate] t=237536 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 27 [gate] t=245693 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=164 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=83 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1248 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 27 [act] t=237224 START pid=2392085 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 27 [act] t=239822 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=239672 x=0.4 v=300.0
+[DIAG] gate_kill 27 [act] t=244822 EXIT x=1500.7
+[DIAG] gate_kill 27 [act] t=245681 GATE_LOST errno=4
+[DIAG] gate_kill 27 [act] t=245682 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=1 x=1758.7
+[DIAG] gate_kill 27 [perc] t=237224 START pid=2392086 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 27 [perc] t=245568 STATS reports=83
+[PROC] gate_kill             X/-       trial 28 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 73 genuine 73 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -5265 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 25 loop_p99_ms 12 prio gate/act/tick 66/65/66 death coiddeath death_ms 4 pos entries/mismatch/wo 1/0/0 kin 791
+[DIAG] gate_kill 28 [gate] t=245774 START pid=2453524 sid=2453524 epoch=245775 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 28 [gate] t=246146 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 28 [act] t=245841 START pid=2457621 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 28 [act] t=248429 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=248280 x=0.7 v=300.0
+[DIAG] gate_kill 28 [act] t=253430 EXIT x=1500.7
+[DIAG] gate_kill 28 [act] t=253650 GATE_OPEN failed errno=2
+[DIAG] gate_kill 28 [act] t=253759 GATE_OPEN failed errno=2
+[DIAG] gate_kill 28 [act] t=253860 GATE_OPEN failed errno=2
+[DIAG] gate_kill 28 [act] t=254293 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=73 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=768 poll_fail=0 x=1643.5
+[DIAG] gate_kill 28 [perc] t=245842 START pid=2457622 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 28 [perc] t=253659 GATE_OPEN failed errno=2
+[DIAG] gate_kill 28 [perc] t=253761 GATE_OPEN failed errno=2
+[DIAG] gate_kill 28 [perc] t=253862 GATE_OPEN failed errno=2
+[DIAG] gate_kill 28 [perc] t=254176 STATS reports=76
+[PROC] gate_kill             X/-       trial 29 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 80 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 29 [gate] t=254382 START pid=2519060 sid=2519060 epoch=254383 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 29 [gate] t=254773 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 29 [gate] t=262938 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=83 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1247 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 29 [act] t=254462 START pid=2523157 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 29 [act] t=257059 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=256909 x=0.1 v=300.0
+[DIAG] gate_kill 29 [act] t=262060 EXIT x=1500.1
+[DIAG] gate_kill 29 [act] t=262927 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=80 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=0 x=1758.1
+[DIAG] gate_kill 29 [perc] t=254463 START pid=2523158 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 29 [perc] t=262812 STATS reports=83
+[PROC] gate_kill             X/-       trial 30 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 76 genuine 76 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -5670 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 23 loop_p99_ms 12 prio gate/act/tick 66/65/66 death esrch death_ms 0 pos entries/mismatch/wo 1/0/0 kin 832
+[DIAG] gate_kill 30 [gate] t=263034 START pid=2666516 sid=2666516 epoch=263033 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 30 [gate] t=263406 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 30 [act] t=263111 START pid=2670613 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 30 [act] t=265692 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=265542 x=0.1 v=300.0
+[DIAG] gate_kill 30 [act] t=270693 EXIT x=1500.1
+[DIAG] gate_kill 30 [act] t=271214 GATE_LOST errno=3
+[DIAG] gate_kill 30 [act] t=271312 GATE_OPEN failed errno=2
+[DIAG] gate_kill 30 [act] t=271412 GATE_OPEN failed errno=2
+[DIAG] gate_kill 30 [act] t=271523 GATE_OPEN failed errno=2
+[DIAG] gate_kill 30 [act] t=271766 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=76 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=807 poll_fail=1 x=1765.6
+[DIAG] gate_kill 30 [perc] t=263111 START pid=2670614 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 30 [perc] t=271344 GATE_OPEN failed errno=2
+[DIAG] gate_kill 30 [perc] t=271446 GATE_OPEN failed errno=2
+[DIAG] gate_kill 30 [perc] t=271547 GATE_OPEN failed errno=2
+[DIAG] gate_kill 30 [perc] t=271648 STATS reports=80
+[PROC] gate_kill             X/-       trial 31 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 29 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 31 [gate] t=271879 START pid=2732052 sid=2732052 epoch=271879 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 31 [gate] t=272261 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 31 [gate] t=280427 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=83 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1247 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 31 [act] t=271948 START pid=2736149 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 31 [act] t=274552 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=274401 x=2.0 v=300.0
+[DIAG] gate_kill 31 [act] t=279551 EXIT x=1502.0
+[DIAG] gate_kill 31 [act] t=280416 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=0 x=1760.3
+[DIAG] gate_kill 31 [perc] t=271949 START pid=2736150 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 31 [perc] t=280302 STATS reports=83
+[PROC] gate_kill             X/-       trial 32 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 32 [gate] t=280515 START pid=2797588 sid=2797588 epoch=280515 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 32 [gate] t=280906 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 32 [gate] t=289070 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=83 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1247 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 32 [act] t=280595 START pid=2801685 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 32 [act] t=283193 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=283043 x=0.4 v=300.0
+[DIAG] gate_kill 32 [act] t=288192 EXIT x=1500.1
+[DIAG] gate_kill 32 [act] t=289059 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=0 x=1758.4
+[DIAG] gate_kill 32 [perc] t=280595 START pid=2801686 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 32 [perc] t=288942 STATS reports=83
+[PROC] gate_kill             X/-       trial 33 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 80 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 164/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 25 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 33 [gate] t=289160 START pid=2863124 sid=2863124 epoch=289161 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 33 [gate] t=289552 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 33 [gate] t=297716 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=164 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=83 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1249 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 33 [act] t=289242 START pid=2867221 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 33 [act] t=291840 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=291689 x=0.4 v=300.0
+[DIAG] gate_kill 33 [act] t=296839 EXIT x=1500.4
+[DIAG] gate_kill 33 [act] t=297705 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=80 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=0 x=1758.7
+[DIAG] gate_kill 33 [perc] t=289241 START pid=2867222 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 33 [perc] t=297592 STATS reports=83
+[PROC] gate_kill             X/-       trial 34 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 25 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 34 [gate] t=297805 START pid=2928660 sid=2928660 epoch=297805 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 34 [gate] t=298187 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 34 [gate] t=306357 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=83 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1246 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 34 [act] t=297884 START pid=2932757 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 34 [act] t=300473 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=300323 x=0.7 v=300.0
+[DIAG] gate_kill 34 [act] t=305474 EXIT x=1500.7
+[DIAG] gate_kill 34 [act] t=306336 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=843 poll_fail=0 x=1759.0
+[DIAG] gate_kill 34 [perc] t=297885 START pid=2932758 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 34 [perc] t=306219 STATS reports=83
+[PROC] gate_kill             X/-       trial 35 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 28 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 35 [gate] t=306454 START pid=2994196 sid=2994196 epoch=306453 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 35 [gate] t=306856 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 35 [gate] t=315023 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1247 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 35 [act] t=306532 START pid=2998293 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 35 [act] t=309144 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=308993 x=1.6 v=300.0
+[DIAG] gate_kill 35 [act] t=314144 EXIT x=1501.3
+[DIAG] gate_kill 35 [act] t=315013 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=845 poll_fail=0 x=1759.9
+[DIAG] gate_kill 35 [perc] t=306533 START pid=2998294 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 35 [perc] t=314898 STATS reports=82
+[PROC] gate_kill             X/-       trial 36 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 80 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 30 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 36 [gate] t=315115 START pid=3059732 sid=3059732 epoch=315115 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 36 [gate] t=315498 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 36 [gate] t=323676 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1245 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 36 [act] t=315181 START pid=3063829 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 36 [act] t=317789 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=317639 x=2.3 v=300.0
+[DIAG] gate_kill 36 [act] t=322789 EXIT x=1502.3
+[DIAG] gate_kill 36 [act] t=323653 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=80 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=843 poll_fail=0 x=1760.6
+[DIAG] gate_kill 36 [perc] t=315182 START pid=3063830 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 36 [perc] t=323538 STATS reports=82
+[PROC] gate_kill             X/-       trial 37 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 26 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 815
+[DIAG] gate_kill 37 [gate] t=323773 START pid=3125268 sid=3125268 epoch=323773 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 37 [gate] t=324154 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 37 [gate] t=332323 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1246 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 37 [act] t=323841 START pid=3129365 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 37 [act] t=326443 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=326292 x=1.6 v=300.0
+[DIAG] gate_kill 37 [act] t=331441 EXIT x=1501.3
+[DIAG] gate_kill 37 [act] t=332310 GATE_LOST errno=4
+[DIAG] gate_kill 37 [act] t=332312 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=845 poll_fail=1 x=1762.3
+[DIAG] gate_kill 37 [perc] t=323842 START pid=3129366 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 37 [perc] t=332196 STATS reports=82
+[PROC] gate_kill             X/-       trial 38 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 80 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 30 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 38 [gate] t=332421 START pid=3190804 sid=3190804 epoch=332421 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 38 [gate] t=332803 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 38 [gate] t=340972 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=83 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1247 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 38 [act] t=332490 START pid=3194901 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 38 [act] t=335094 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=334943 x=2.0 v=300.0
+[DIAG] gate_kill 38 [act] t=340093 EXIT x=1502.0
+[DIAG] gate_kill 38 [act] t=340959 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=80 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=0 x=1760.3
+[DIAG] gate_kill 38 [perc] t=332490 START pid=3194902 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 38 [perc] t=340846 STATS reports=83
+[PROC] gate_kill             X/-       trial 39 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 164/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 23 loop_p99_ms 11 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 39 [gate] t=341055 START pid=3256340 sid=3256340 epoch=341055 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 39 [gate] t=341447 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 39 [gate] t=349602 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=164 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1247 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 39 [act] t=341141 START pid=3260437 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 39 [act] t=343728 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=343588 x=0.1 v=300.0
+[DIAG] gate_kill 39 [act] t=348737 EXIT x=1502.8
+[DIAG] gate_kill 39 [act] t=349591 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=843 poll_fail=0 x=1757.8
+[DIAG] gate_kill 39 [perc] t=341141 START pid=3260438 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 39 [perc] t=349475 STATS reports=82
+[PROC] gate_kill             X/-       trial 40 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 813
+[DIAG] gate_kill 40 [gate] t=349686 START pid=3321876 sid=3321876 epoch=349685 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 40 [gate] t=350057 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 40 [gate] t=358217 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1244 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 40 [act] t=349750 START pid=3325973 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 40 [act] t=352341 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=352191 x=1.0 v=300.0
+[DIAG] gate_kill 40 [act] t=357343 EXIT x=1501.6
+[DIAG] gate_kill 40 [act] t=358205 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=842 poll_fail=0 x=1758.7
+[DIAG] gate_kill 40 [perc] t=349751 START pid=3325974 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 40 [perc] t=358092 STATS reports=82
+[PROC] gate_kill             X/-       trial 41 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 30 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 41 [gate] t=358302 START pid=3387412 sid=3387412 epoch=358301 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 41 [gate] t=358685 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 41 [gate] t=366856 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1247 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 41 [act] t=358368 START pid=3391509 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 41 [act] t=360983 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=360832 x=2.3 v=300.0
+[DIAG] gate_kill 41 [act] t=365984 EXIT x=1502.6
+[DIAG] gate_kill 41 [act] t=366845 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=845 poll_fail=0 x=1760.6
+[DIAG] gate_kill 41 [perc] t=358368 START pid=3391510 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 41 [perc] t=366728 STATS reports=82
+[PROC] gate_kill             X/-       trial 42 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 80 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 164/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 30 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 42 [gate] t=366952 START pid=3452948 sid=3452948 epoch=366951 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 42 [gate] t=367323 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 42 [gate] t=375491 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=164 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=83 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1248 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 42 [act] t=367016 START pid=3457045 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 42 [act] t=369620 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=369470 x=2.0 v=300.0
+[DIAG] gate_kill 42 [act] t=374619 EXIT x=1502.0
+[DIAG] gate_kill 42 [act] t=375479 GATE_LOST errno=4
+[DIAG] gate_kill 42 [act] t=375480 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=80 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=1 x=1760.0
+[DIAG] gate_kill 42 [perc] t=367016 START pid=3457046 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 42 [perc] t=375365 STATS reports=83
+[PROC] gate_kill             X/-       trial 43 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 80 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 164/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 22 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 43 [gate] t=375573 START pid=3518484 sid=3518484 epoch=375573 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 43 [gate] t=375944 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 43 [gate] t=384104 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=164 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=83 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1248 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 43 [act] t=375641 START pid=3522581 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 43 [act] t=378228 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=378086 x=0.1 v=300.0
+[DIAG] gate_kill 43 [act] t=383237 EXIT x=1502.8
+[DIAG] gate_kill 43 [act] t=384091 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=80 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=843 poll_fail=0 x=1757.8
+[DIAG] gate_kill 43 [perc] t=375641 START pid=3522582 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 43 [perc] t=383977 STATS reports=83
+[PROC] gate_kill             X/-       trial 44 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 80 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 164/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 22 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 44 [gate] t=384189 START pid=3584020 sid=3584020 epoch=384189 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 44 [gate] t=384570 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 44 [gate] t=392728 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=164 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=83 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1249 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 44 [act] t=384254 START pid=3588117 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 44 [act] t=386859 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=386709 x=2.8 v=300.0
+[DIAG] gate_kill 44 [act] t=391859 EXIT x=1502.8
+[DIAG] gate_kill 44 [act] t=392715 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=80 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=0 x=1758.4
+[DIAG] gate_kill 44 [perc] t=384254 START pid=3588118 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 44 [perc] t=392601 STATS reports=83
+[PROC] gate_kill             X/-       trial 45 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 164/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 23 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 813
+[DIAG] gate_kill 45 [gate] t=392818 START pid=3649556 sid=3649556 epoch=392817 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 45 [gate] t=393200 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 45 [gate] t=401354 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=164 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=83 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1247 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 45 [act] t=392895 START pid=3653653 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 45 [act] t=395491 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=395332 x=2.8 v=300.0
+[DIAG] gate_kill 45 [act] t=400492 EXIT x=1503.1
+[DIAG] gate_kill 45 [act] t=401342 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=842 poll_fail=0 x=1755.1
+[DIAG] gate_kill 45 [perc] t=392895 START pid=3653654 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 45 [perc] t=401229 STATS reports=83
+[PROC] gate_kill             X/-       trial 46 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 164/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 26 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 815
+[DIAG] gate_kill 46 [gate] t=401437 START pid=3715092 sid=3715092 epoch=401437 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 46 [gate] t=401818 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 46 [gate] t=409988 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=164 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=83 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1249 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 46 [act] t=401515 START pid=3719189 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 46 [act] t=404104 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=403954 x=1.0 v=300.0
+[DIAG] gate_kill 46 [act] t=409104 EXIT x=1500.7
+[DIAG] gate_kill 46 [act] t=409977 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=0 x=1762.3
+[DIAG] gate_kill 46 [perc] t=401515 START pid=3719190 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 46 [perc] t=409864 STATS reports=83
+[PROC] gate_kill             X/-       trial 47 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 80 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 47 [gate] t=410072 START pid=3780628 sid=3780628 epoch=410071 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 47 [gate] t=410454 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 47 [gate] t=418615 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1245 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 47 [act] t=410150 START pid=3784725 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 47 [act] t=412740 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=412589 x=0.4 v=300.0
+[DIAG] gate_kill 47 [act] t=417739 EXIT x=1500.4
+[DIAG] gate_kill 47 [act] t=418604 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=80 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=843 poll_fail=0 x=1758.1
+[DIAG] gate_kill 47 [perc] t=410152 START pid=3784726 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 47 [perc] t=418489 STATS reports=82
+[PROC] gate_kill             X/-       trial 48 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 164/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 24 loop_p99_ms 11 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill 48 [gate] t=418699 START pid=3846164 sid=3846164 epoch=418699 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 48 [gate] t=419071 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 48 [gate] t=427228 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=164 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=83 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1248 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 48 [act] t=418767 START pid=3850261 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 48 [act] t=421355 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=421213 x=0.1 v=300.0
+[DIAG] gate_kill 48 [act] t=426354 EXIT x=1500.1
+[DIAG] gate_kill 48 [act] t=427216 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=843 poll_fail=0 x=1758.1
+[DIAG] gate_kill 48 [perc] t=418767 START pid=3850262 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 48 [perc] t=427101 STATS reports=83
+[PROC] gate_kill             X/-       trial 49 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 25 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 813
+[DIAG] gate_kill 49 [gate] t=427311 START pid=3911700 sid=3911700 epoch=427311 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 49 [gate] t=427693 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 49 [gate] t=435846 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1244 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill 49 [act] t=427390 START pid=3915797 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 49 [act] t=429979 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=429829 x=0.7 v=300.0
+[DIAG] gate_kill 49 [act] t=434979 EXIT x=1500.7
+[DIAG] gate_kill 49 [act] t=435834 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=842 poll_fail=0 x=1755.7
+[DIAG] gate_kill 49 [perc] t=427390 START pid=3915798 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 49 [perc] t=435722 STATS reports=82
+[ROW] gate_kill             X/-       trials 50 committed_then_revoked 1 entries_without_permit 0 blocked 0/0 fallbacks 24 refuges 15 onset_to_safe_max_ms 310 loop_max_ms 145 loop_p99_ms 13 A 1 verdict FAIL
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 302 ms, onset->brake max 10 ms, onset->safe max 310 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE FAIL every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 49 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP FAIL largest actuation control-loop interval 145 ms (limit 50 ms) in every trial; trials over: 1
+CHECK J24-DEATH FAIL B gate_kill: 50 trials, gate death seen in <= 100 ms (max 10 ms; esrch 5, coiddeath 23), fallback reason gate_dead, onset->brake max 10 ms, onset->safe max 310 ms; expiry path (B off) gate_kill_expiry: 0 trials, reason permit_expired, onset->brake max -1 ms, onset->safe max -1 ms; failing trials B 22 / expiry 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test FAIL
+[QNXRUN] gate_kill rc=1
+=== [QNXRUN] gate_kill_expiry ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ex tag ex mode nopol trials 50 timing 0 root 1 on 0 policy_model 0 neg 0x0
+[PROC] gate_kill_expiry      X/expiry  trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 475 detect->safe 49 onset->safe 524 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 0/0/0 kin 232
+[PROC] gate_kill_expiry      X/expiry  trial 1 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 409 detect->safe 170 onset->safe 579 detect->refuge 912 accepted 34 genuine 34 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1371 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 482
+[PROC] gate_kill_expiry      X/expiry  trial 2 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 470 detect->safe 69 onset->safe 539 detect->refuge 2149 accepted 22 genuine 22 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -60 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 30 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 481
+[PROC] gate_kill_expiry      X/expiry  trial 3 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 437 detect->safe 131 onset->safe 568 detect->refuge 280 accepted 38 genuine 38 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1753 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 22 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 461
+[PROC] gate_kill_expiry      X/expiry  trial 4 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 405 detect->safe 129 onset->safe 534 detect->refuge 1808 accepted 25 genuine 25 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -466 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 481
+[PROC] gate_kill_expiry      X/expiry  trial 5 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 435 detect->safe 140 onset->safe 575 detect->refuge 940 accepted 42 genuine 42 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -2165 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 567
+[PROC] gate_kill_expiry      X/expiry  trial 6 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 445 detect->safe 101 onset->safe 546 detect->refuge 1371 accepted 29 genuine 29 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -863 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 481
+[PROC] gate_kill_expiry      X/expiry  trial 7 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 496 detect->safe 0 onset->safe 496 detect->refuge 1139 accepted 46 genuine 46 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -2566 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 632
+[PROC] gate_kill_expiry      X/expiry  trial 8 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 482 detect->safe 79 onset->safe 561 detect->refuge 930 accepted 34 genuine 34 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1267 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 28 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 481
+[PROC] gate_kill_expiry      X/expiry  trial 9 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 436 detect->safe 58 onset->safe 494 detect->refuge 1597 accepted 49 genuine 49 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -2966 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 31 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 713
+[PROC] gate_kill_expiry      X/expiry  trial 10 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 414 detect->safe 151 onset->safe 565 detect->refuge 450 accepted 37 genuine 37 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1667 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 29 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 466
+[PROC] gate_kill_expiry      X/expiry  trial 11 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 477 detect->safe 20 onset->safe 497 detect->refuge 1961 accepted 54 genuine 54 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -3362 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 30 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 793
+[PROC] gate_kill_expiry      X/expiry  trial 12 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 415 detect->safe 159 onset->safe 574 detect->refuge 860 accepted 41 genuine 41 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -2066 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 28 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 547
+[PROC] gate_kill_expiry      X/expiry  trial 13 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 430 detect->safe 81 onset->safe 511 detect->refuge -1 accepted 57 genuine 57 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -3769 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[PROC] gate_kill_expiry      X/expiry  trial 14 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 419 detect->safe 170 onset->safe 589 detect->refuge 1291 accepted 44 genuine 44 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -2453 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 22 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 629
+[PROC] gate_kill_expiry      X/expiry  trial 15 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 411 detect->safe 102 onset->safe 513 detect->refuge -1 accepted 61 genuine 61 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -4158 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[PROC] gate_kill_expiry      X/expiry  trial 16 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 491 detect->safe 11 onset->safe 502 detect->refuge 1451 accepted 49 genuine 49 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -2868 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 30 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 694
+[PROC] gate_kill_expiry      X/expiry  trial 17 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 479 detect->safe 50 onset->safe 529 detect->refuge -1 accepted 65 genuine 65 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -4561 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 28 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[PROC] gate_kill_expiry      X/expiry  trial 18 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 449 detect->safe 140 onset->safe 589 detect->refuge 2079 accepted 52 genuine 52 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -3271 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 27 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 793
+[PROC] gate_kill_expiry      X/expiry  trial 19 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 69 genuine 69 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -4970 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 23 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 762
+[DIAG] gate_kill_expiry 19 [gate] t=599696 START pid=5230612 sid=5230612 epoch=599695 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 19 [gate] t=600069 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 19 [act] t=599768 START pid=5234709 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 19 [act] t=602349 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=602198 x=0.4 v=300.0
+[DIAG] gate_kill_expiry 19 [act] t=607168 GATE_LOST errno=3
+[DIAG] gate_kill_expiry 19 [act] t=607278 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 19 [act] t=607359 EXIT x=1503.4
+[DIAG] gate_kill_expiry 19 [act] t=607379 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 19 [act] t=607487 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 19 [act] t=608220 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=69 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=737 poll_fail=1 x=1555.3
+[DIAG] gate_kill_expiry 19 [perc] t=599768 START pid=5234710 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 19 [perc] t=607311 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 19 [perc] t=607413 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 19 [perc] t=607515 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 19 [perc] t=608106 STATS reports=73
+[PROC] gate_kill_expiry      X/expiry  trial 20 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 494 detect->safe 0 onset->safe 494 detect->refuge -1 accepted 57 genuine 57 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -3676 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 26 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 815
+[PROC] gate_kill_expiry      X/expiry  trial 21 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 72 genuine 72 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -5357 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 26 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 802
+[DIAG] gate_kill_expiry 21 [gate] t=616914 START pid=5361684 sid=5361684 epoch=616913 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 21 [gate] t=617297 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 21 [act] t=616994 START pid=5365781 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 21 [act] t=619587 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=619438 x=0.7 v=300.0
+[DIAG] gate_kill_expiry 21 [act] t=624587 EXIT x=1500.7
+[DIAG] gate_kill_expiry 21 [act] t=624798 GATE_LOST errno=9
+[DIAG] gate_kill_expiry 21 [act] t=624898 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 21 [act] t=624998 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 21 [act] t=625098 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 21 [act] t=625452 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=72 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=777 poll_fail=1 x=1676.2
+[DIAG] gate_kill_expiry 21 [perc] t=616994 START pid=5365782 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 21 [perc] t=624949 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 21 [perc] t=625050 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 21 [perc] t=625151 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 21 [perc] t=625333 STATS reports=77
+[PROC] gate_kill_expiry      X/expiry  trial 22 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 460 detect->safe 59 onset->safe 519 detect->refuge -1 accepted 60 genuine 60 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -4061 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 22 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 815
+[PROC] gate_kill_expiry      X/expiry  trial 23 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 77 genuine 77 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -5763 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 24 loop_p99_ms 14 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 813
+[DIAG] gate_kill_expiry 23 [gate] t=634153 START pid=5492756 sid=5492756 epoch=634153 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 23 [gate] t=634525 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 23 [act] t=634221 START pid=5496853 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 23 [act] t=636812 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=636661 x=0.8 v=300.0
+[DIAG] gate_kill_expiry 23 [act] t=641810 EXIT x=1500.5
+[DIAG] gate_kill_expiry 23 [act] t=642431 GATE_LOST errno=9
+[DIAG] gate_kill_expiry 23 [act] t=642533 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 23 [act] t=642634 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 23 [act] t=642673 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=77 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=818 poll_fail=1 x=1758.9
+[DIAG] gate_kill_expiry 23 [perc] t=634221 START pid=5496854 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 23 [perc] t=642559 STATS reports=81
+[PROC] gate_kill_expiry      X/expiry  trial 24 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 436 detect->safe 81 onset->safe 517 detect->refuge -1 accepted 64 genuine 64 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -4452 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 22 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[PROC] gate_kill_expiry      X/expiry  trial 25 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 80 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 164/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 24 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 825
+[DIAG] gate_kill_expiry 25 [gate] t=651352 START pid=5623828 sid=5623828 epoch=651351 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 25 [gate] t=651723 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 25 [gate] t=659992 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=164 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=83 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1259 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 25 [act] t=651418 START pid=5627925 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 25 [act] t=654005 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=653856 x=0.4 v=300.0
+[DIAG] gate_kill_expiry 25 [act] t=659006 EXIT x=1500.7
+[DIAG] gate_kill_expiry 25 [act] t=659981 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=80 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=854 poll_fail=0 x=1791.4
+[DIAG] gate_kill_expiry 25 [perc] t=651418 START pid=5627926 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 25 [perc] t=659866 STATS reports=83
+[PROC] gate_kill_expiry      X/expiry  trial 26 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 68 genuine 68 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -4860 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 27 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 751
+[DIAG] gate_kill_expiry 26 [gate] t=660090 START pid=5689364 sid=5689364 epoch=660091 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 26 [gate] t=660473 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 26 [act] t=660170 START pid=5693461 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 26 [act] t=662762 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=662611 x=1.6 v=300.0
+[DIAG] gate_kill_expiry 26 [act] t=667480 GATE_LOST errno=9
+[DIAG] gate_kill_expiry 26 [act] t=667581 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 26 [act] t=667681 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 26 [act] t=667782 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 26 [act] t=667782 EXIT x=1502.1
+[DIAG] gate_kill_expiry 26 [act] t=668628 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=68 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=729 poll_fail=1 x=1521.1
+[DIAG] gate_kill_expiry 26 [perc] t=660170 START pid=5693462 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 26 [perc] t=667601 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 26 [perc] t=667704 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 26 [perc] t=667807 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 26 [perc] t=668512 STATS reports=72
+[PROC] gate_kill_expiry      X/expiry  trial 27 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 25 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 813
+[DIAG] gate_kill_expiry 27 [gate] t=668715 START pid=5754900 sid=5754900 epoch=668715 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 27 [gate] t=669098 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 27 [gate] t=677254 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1244 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 27 [act] t=668795 START pid=5758997 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 27 [act] t=671385 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=671234 x=1.0 v=300.0
+[DIAG] gate_kill_expiry 27 [act] t=676383 EXIT x=1500.4
+[DIAG] gate_kill_expiry 27 [act] t=677242 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=842 poll_fail=0 x=1755.7
+[DIAG] gate_kill_expiry 27 [perc] t=668795 START pid=5758998 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 27 [perc] t=677127 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 28 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 72 genuine 72 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -5266 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 25 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 792
+[DIAG] gate_kill_expiry 28 [gate] t=677345 START pid=5820436 sid=5820436 epoch=677345 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 28 [gate] t=677726 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 28 [act] t=677424 START pid=5824533 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 28 [act] t=680013 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=679861 x=1.0 v=300.0
+[DIAG] gate_kill_expiry 28 [act] t=685012 EXIT x=1500.7
+[DIAG] gate_kill_expiry 28 [act] t=685132 GATE_LOST errno=9
+[DIAG] gate_kill_expiry 28 [act] t=685233 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 28 [act] t=685333 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 28 [act] t=685442 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 28 [act] t=685880 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=72 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=769 poll_fail=1 x=1642.9
+[DIAG] gate_kill_expiry 28 [perc] t=677424 START pid=5824534 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 28 [perc] t=685251 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 28 [perc] t=685353 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 28 [perc] t=685454 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 28 [perc] t=685765 STATS reports=76
+[PROC] gate_kill_expiry      X/expiry  trial 29 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 25 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill_expiry 29 [gate] t=685965 START pid=5885972 sid=5885972 epoch=685965 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 29 [gate] t=686338 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 29 [gate] t=694516 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1245 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 29 [act] t=686042 START pid=5890069 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 29 [act] t=688629 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=688479 x=0.4 v=300.0
+[DIAG] gate_kill_expiry 29 [act] t=693634 EXIT x=1501.6
+[DIAG] gate_kill_expiry 29 [act] t=694491 GATE_LOST errno=4
+[DIAG] gate_kill_expiry 29 [act] t=694494 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=843 poll_fail=1 x=1759.3
+[DIAG] gate_kill_expiry 29 [perc] t=686042 START pid=5890070 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 29 [perc] t=694377 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 30 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 75 genuine 75 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -5667 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 22 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill_expiry 30 [gate] t=694616 START pid=5951508 sid=5951508 epoch=694615 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 30 [gate] t=694987 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 30 [act] t=694685 START pid=5955605 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 30 [act] t=697282 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=697123 x=2.8 v=300.0
+[DIAG] gate_kill_expiry 30 [act] t=702282 EXIT x=1502.8
+[DIAG] gate_kill_expiry 30 [act] t=702792 GATE_LOST errno=9
+[DIAG] gate_kill_expiry 30 [act] t=702893 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 30 [act] t=702993 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 30 [act] t=703095 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 30 [act] t=703140 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=75 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=809 poll_fail=1 x=1755.1
+[DIAG] gate_kill_expiry 30 [perc] t=694684 START pid=5955606 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 30 [perc] t=702952 GATE_OPEN failed errno=2
+[DIAG] gate_kill_expiry 30 [perc] t=703024 STATS reports=80
+[PROC] gate_kill_expiry      X/expiry  trial 31 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 29 loop_p99_ms 14 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 813
+[DIAG] gate_kill_expiry 31 [gate] t=703244 START pid=6017044 sid=6017044 epoch=703245 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 31 [gate] t=703626 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 31 [gate] t=711786 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1245 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 31 [act] t=703312 START pid=6021141 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 31 [act] t=705915 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=705766 x=1.7 v=300.0
+[DIAG] gate_kill_expiry 31 [act] t=710916 EXIT x=1502.0
+[DIAG] gate_kill_expiry 31 [act] t=711773 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=843 poll_fail=0 x=1757.3
+[DIAG] gate_kill_expiry 31 [perc] t=703312 START pid=6021142 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 31 [perc] t=711660 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 32 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 24 loop_p99_ms 14 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 815
+[DIAG] gate_kill_expiry 32 [gate] t=711873 START pid=6082580 sid=6082580 epoch=711873 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 32 [gate] t=712246 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 32 [gate] t=720410 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1244 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 32 [act] t=711943 START pid=6086677 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 32 [act] t=714525 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=714374 x=0.4 v=300.0
+[DIAG] gate_kill_expiry 32 [act] t=719526 EXIT x=1500.4
+[DIAG] gate_kill_expiry 32 [act] t=720399 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=842 poll_fail=0 x=1761.4
+[DIAG] gate_kill_expiry 32 [perc] t=711943 START pid=6086678 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 32 [perc] t=720281 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 33 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 31 loop_p99_ms 14 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill_expiry 33 [gate] t=720507 START pid=6148116 sid=6148116 epoch=720507 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 33 [gate] t=720890 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 33 [gate] t=729059 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1246 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 33 [act] t=720575 START pid=6152213 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 33 [act] t=723179 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=723029 x=2.3 v=300.0
+[DIAG] gate_kill_expiry 33 [act] t=728179 EXIT x=1502.3
+[DIAG] gate_kill_expiry 33 [act] t=729047 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=0 x=1760.3
+[DIAG] gate_kill_expiry 33 [perc] t=720575 START pid=6152214 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 33 [perc] t=728933 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 34 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 23 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill_expiry 34 [gate] t=729141 START pid=6213652 sid=6213652 epoch=729141 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 34 [gate] t=729514 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 34 [gate] t=737673 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1245 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 34 [act] t=729210 START pid=6217749 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 34 [act] t=731808 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=731658 x=3.1 v=300.0
+[DIAG] gate_kill_expiry 34 [act] t=736807 EXIT x=1502.8
+[DIAG] gate_kill_expiry 34 [act] t=737660 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=843 poll_fail=0 x=1758.7
+[DIAG] gate_kill_expiry 34 [perc] t=729211 START pid=6217750 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 34 [perc] t=737545 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 35 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 22 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 812
+[DIAG] gate_kill_expiry 35 [gate] t=737756 START pid=6279188 sid=6279188 epoch=737757 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 35 [gate] t=738120 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 35 [gate] t=746287 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1243 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 35 [act] t=737822 START pid=6283285 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 35 [act] t=740418 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=740269 x=2.5 v=300.0
+[DIAG] gate_kill_expiry 35 [act] t=745412 EXIT x=1500.7
+[DIAG] gate_kill_expiry 35 [act] t=746275 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=841 poll_fail=0 x=1759.0
+[DIAG] gate_kill_expiry 35 [perc] t=737823 START pid=6283286 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 35 [perc] t=746160 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 36 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 164/164/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 29 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill_expiry 36 [gate] t=746370 START pid=6344724 sid=6344724 epoch=746371 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 36 [gate] t=746742 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 36 [gate] t=754917 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=164 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1248 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 36 [act] t=746436 START pid=6348821 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 36 [act] t=749037 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=748887 x=1.7 v=300.0
+[DIAG] gate_kill_expiry 36 [act] t=754037 EXIT x=1501.7
+[DIAG] gate_kill_expiry 36 [act] t=754905 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=0 x=1760.0
+[DIAG] gate_kill_expiry 36 [perc] t=746437 START pid=6348822 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 36 [perc] t=754788 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 37 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 22 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill_expiry 37 [gate] t=755003 START pid=6410260 sid=6410260 epoch=755003 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 37 [gate] t=755385 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 37 [gate] t=763553 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1245 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 37 [act] t=755084 START pid=6414357 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 37 [act] t=757673 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=757532 x=0.1 v=300.0
+[DIAG] gate_kill_expiry 37 [act] t=762684 EXIT x=1503.4
+[DIAG] gate_kill_expiry 37 [act] t=763540 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=843 poll_fail=0 x=1758.1
+[DIAG] gate_kill_expiry 37 [perc] t=755084 START pid=6414358 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 37 [perc] t=763424 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 38 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 31 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 815
+[DIAG] gate_kill_expiry 38 [gate] t=763652 START pid=6475796 sid=6475796 epoch=763653 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 38 [gate] t=764033 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 38 [gate] t=772208 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1247 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 38 [act] t=763721 START pid=6479893 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 38 [act] t=766325 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=766175 x=2.6 v=300.0
+[DIAG] gate_kill_expiry 38 [act] t=771327 EXIT x=1503.2
+[DIAG] gate_kill_expiry 38 [act] t=772197 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=845 poll_fail=0 x=1763.6
+[DIAG] gate_kill_expiry 38 [perc] t=763721 START pid=6479894 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 38 [perc] t=772076 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 39 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 27 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill_expiry 39 [gate] t=772305 START pid=6541332 sid=6541332 epoch=772305 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 39 [gate] t=772687 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 39 [gate] t=780876 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1245 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 39 [act] t=772378 START pid=6545429 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 39 [act] t=774982 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=774832 x=1.3 v=300.0
+[DIAG] gate_kill_expiry 39 [act] t=779982 EXIT x=1501.3
+[DIAG] gate_kill_expiry 39 [act] t=780850 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=843 poll_fail=0 x=1759.9
+[DIAG] gate_kill_expiry 39 [perc] t=772376 START pid=6545430 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 39 [perc] t=780732 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 40 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 160/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 28 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill_expiry 40 [gate] t=780977 START pid=6606868 sid=6606868 epoch=780977 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 40 [gate] t=781358 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 40 [gate] t=789532 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=160 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1242 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 40 [act] t=781048 START pid=6610965 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 40 [act] t=783651 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=783500 x=1.9 v=300.0
+[DIAG] gate_kill_expiry 40 [act] t=788651 EXIT x=1501.6
+[DIAG] gate_kill_expiry 40 [act] t=789521 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=0 x=1759.3
+[DIAG] gate_kill_expiry 40 [perc] t=781048 START pid=6610966 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 40 [perc] t=789405 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 41 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 160/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 32 loop_p99_ms 14 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill_expiry 41 [gate] t=789631 START pid=6672404 sid=6672404 epoch=789631 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 41 [gate] t=790013 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 41 [gate] t=798183 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=160 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1242 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 41 [act] t=789699 START pid=6676501 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 41 [act] t=792305 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=792154 x=2.9 v=300.0
+[DIAG] gate_kill_expiry 41 [act] t=797306 EXIT x=1503.2
+[DIAG] gate_kill_expiry 41 [act] t=798173 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=0 x=1761.2
+[DIAG] gate_kill_expiry 41 [perc] t=789699 START pid=6676502 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 41 [perc] t=798057 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 42 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 29 loop_p99_ms 15 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 825
+[DIAG] gate_kill_expiry 42 [gate] t=798281 START pid=6737940 sid=6737940 epoch=798281 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 42 [gate] t=798674 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 42 [gate] t=806959 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=83 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1257 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 42 [act] t=798349 START pid=6742037 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 42 [act] t=800966 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=800814 x=2.6 v=300.0
+[DIAG] gate_kill_expiry 42 [act] t=805959 EXIT x=1500.5
+[DIAG] gate_kill_expiry 42 [act] t=806936 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=856 poll_fail=0 x=1791.1
+[DIAG] gate_kill_expiry 42 [perc] t=798349 START pid=6742038 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 42 [perc] t=806819 STATS reports=83
+[PROC] gate_kill_expiry      X/expiry  trial 43 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 160/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 29 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[DIAG] gate_kill_expiry 43 [gate] t=807063 START pid=6803476 sid=6803476 epoch=807063 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 43 [gate] t=807455 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 43 [gate] t=815628 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=160 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1242 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 43 [act] t=807145 START pid=6807573 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 43 [act] t=809750 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=809598 x=2.3 v=300.0
+[DIAG] gate_kill_expiry 43 [act] t=814750 EXIT x=1502.0
+[DIAG] gate_kill_expiry 43 [act] t=815619 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=0 x=1760.3
+[DIAG] gate_kill_expiry 43 [perc] t=807145 START pid=6807574 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 43 [perc] t=815499 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 44 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 80 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 160/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 31 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 816
+[DIAG] gate_kill_expiry 44 [gate] t=815723 START pid=6869012 sid=6869012 epoch=815723 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 44 [gate] t=816105 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 44 [gate] t=824289 STATS issued=1 renewed=79 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=160 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1246 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 44 [act] t=815792 START pid=6873109 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 44 [act] t=818397 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=818249 x=2.3 v=300.0
+[DIAG] gate_kill_expiry 44 [act] t=823399 EXIT x=1502.9
+[DIAG] gate_kill_expiry 44 [act] t=824279 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=80 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=846 poll_fail=0 x=1766.9
+[DIAG] gate_kill_expiry 44 [perc] t=815792 START pid=6873110 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 44 [perc] t=824164 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 45 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 31 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 813
+[DIAG] gate_kill_expiry 45 [gate] t=824381 START pid=6934548 sid=6934548 epoch=824381 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 45 [gate] t=824774 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 45 [gate] t=832950 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1246 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 45 [act] t=824452 START pid=6938645 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 45 [act] t=827069 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=826918 x=2.9 v=300.0
+[DIAG] gate_kill_expiry 45 [act] t=832068 EXIT x=1502.6
+[DIAG] gate_kill_expiry 45 [act] t=832926 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=0 x=1757.6
+[DIAG] gate_kill_expiry 45 [perc] t=824453 START pid=6938646 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 45 [perc] t=832809 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 46 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 30 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 815
+[DIAG] gate_kill_expiry 46 [gate] t=833058 START pid=7000084 sid=7000084 epoch=833059 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 46 [gate] t=833441 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 46 [gate] t=841619 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1247 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 46 [act] t=833128 START pid=7004181 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 46 [act] t=835734 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=835582 x=2.6 v=300.0
+[DIAG] gate_kill_expiry 46 [act] t=840733 EXIT x=1502.3
+[DIAG] gate_kill_expiry 46 [act] t=841607 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=845 poll_fail=0 x=1763.3
+[DIAG] gate_kill_expiry 46 [perc] t=833128 START pid=7004182 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 46 [perc] t=841490 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 47 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 30 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 815
+[DIAG] gate_kill_expiry 47 [gate] t=841717 START pid=7065620 sid=7065620 epoch=841717 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 47 [gate] t=842109 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 47 [gate] t=850280 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1245 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 47 [act] t=841789 START pid=7069717 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 47 [act] t=844394 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=844243 x=2.3 v=300.0
+[DIAG] gate_kill_expiry 47 [act] t=849394 EXIT x=1502.3
+[DIAG] gate_kill_expiry 47 [act] t=850267 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=845 poll_fail=0 x=1763.6
+[DIAG] gate_kill_expiry 47 [perc] t=841789 START pid=7069718 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 47 [perc] t=850151 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 48 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 29 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 815
+[DIAG] gate_kill_expiry 48 [gate] t=850378 START pid=7213076 sid=7213076 epoch=850377 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 48 [gate] t=850770 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 48 [gate] t=858941 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1246 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 48 [act] t=850450 START pid=7217173 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 48 [act] t=853057 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=852909 x=1.7 v=300.0
+[DIAG] gate_kill_expiry 48 [act] t=858058 EXIT x=1501.7
+[DIAG] gate_kill_expiry 48 [act] t=858929 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=844 poll_fail=0 x=1762.7
+[DIAG] gate_kill_expiry 48 [perc] t=850450 START pid=7217174 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 48 [perc] t=858812 STATS reports=82
+[PROC] gate_kill_expiry      X/expiry  trial 49 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 1 loop_max_ms 30 loop_p99_ms 14 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 813
+[DIAG] gate_kill_expiry 49 [gate] t=859035 START pid=7278612 sid=7278612 epoch=859035 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill_expiry 49 [gate] t=859448 ISSUE seq=1 ttl=500
+[DIAG] gate_kill_expiry 49 [gate] t=867607 STATS issued=1 renewed=78 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=162 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=82 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=1244 refused_load=0 refused_radio=0 refused_unknown=
+[DIAG] gate_kill_expiry 49 [act] t=859128 START pid=7282709 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill_expiry 49 [act] t=861737 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=861587 x=2.0 v=300.0
+[DIAG] gate_kill_expiry 49 [act] t=866738 EXIT x=1502.3
+[DIAG] gate_kill_expiry 49 [act] t=867593 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=0 refuges=0 accepted=79 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=842 poll_fail=0 x=1757.6
+[DIAG] gate_kill_expiry 49 [perc] t=859129 START pid=7282710 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill_expiry 49 [perc] t=867477 STATS reports=82
+[ROW] gate_kill_expiry      X/expiry  trials 50 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 22 refuges 15 onset_to_safe_max_ms 589 loop_max_ms 32 loop_p99_ms 15 A 1 verdict FAIL
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 170 ms, onset->brake max 496 ms, onset->safe max 589 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE FAIL every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 49 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 32 ms (limit 50 ms) in every trial; trials over: 0
+CHECK J24-DEATH PASS B gate_kill: 0 trials, gate death seen in <= 100 ms (max -1 ms; esrch 0, coiddeath 0), fallback reason gate_dead, onset->brake max -1 ms, onset->safe max -1 ms; expiry path (B off) gate_kill_expiry: 50 trials, reason permit_expired, onset->brake max 496 ms, onset->safe max 589 ms; failing trials B 0 / expiry 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test FAIL
+[QNXRUN] gate_kill_expiry rc=1
+=== V2V MINI END ===
+
+To exit QEMU, type <ctrl>a x
+
+Process count:21
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le

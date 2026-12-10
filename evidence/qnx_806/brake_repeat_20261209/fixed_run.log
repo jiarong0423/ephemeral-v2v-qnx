@@ -1,0 +1,20 @@
+2026-12-09 10:08:04,130 INFO compiling (source fingerprint e0e03ea98525205a)
+2026-12-09 10:08:43,529 INFO building the boot image
+2026-12-09 10:09:56,664 INFO boot 1 running 60 s, 6 trial lines, memory free 77%
+2026-12-09 10:10:56,911 INFO boot 1 running 120 s, 13 trial lines, memory free 78%
+2026-12-09 10:11:57,131 INFO boot 1 running 181 s, 20 trial lines, memory free 78%
+2026-12-09 10:12:57,377 INFO boot 1 running 241 s, 27 trial lines, memory free 78%
+2026-12-09 10:13:57,610 INFO boot 1 running 301 s, 34 trial lines, memory free 77%
+2026-12-09 10:14:57,860 INFO boot 1 running 361 s, 41 trial lines, memory free 80%
+2026-12-09 10:15:58,112 INFO boot 1 running 422 s, 48 trial lines, memory free 80%
+2026-12-09 10:16:18,220 INFO boot 1 done in 442 s, QEMU peak 305 MB: {"gate_kill": {"n": 25, "braked": 25, "median_ms": 5, "p99_ms": 10, "max_ms": 10, "over_10ms": 0, "reasons": ["gate_dead"]}, "gate_kill_expiry": {"n": 25, "braked": 25, "median_ms": 451, "p99_ms": 488, "max_ms": 488, "over_10ms": 25, "reasons": ["permit_expired"]}}
+2026-12-09 10:17:18,467 INFO boot 2 running 60 s, 6 trial lines, memory free 80%
+2026-12-09 10:18:18,711 INFO boot 2 running 120 s, 13 trial lines, memory free 80%
+2026-12-09 10:19:18,965 INFO boot 2 running 181 s, 20 trial lines, memory free 80%
+2026-12-09 10:20:19,203 INFO boot 2 running 241 s, 27 trial lines, memory free 80%
+2026-12-09 10:21:19,450 INFO boot 2 running 301 s, 34 trial lines, memory free 80%
+2026-12-09 10:22:19,682 INFO boot 2 running 361 s, 41 trial lines, memory free 80%
+2026-12-09 10:23:19,926 INFO boot 2 running 422 s, 47 trial lines, memory free 80%
+2026-12-09 10:23:40,023 INFO boot 2 done in 442 s, QEMU peak 306 MB: {"gate_kill": {"n": 25, "braked": 25, "median_ms": 4, "p99_ms": 12, "max_ms": 12, "over_10ms": 1, "reasons": ["gate_dead"]}, "gate_kill_expiry": {"n": 25, "braked": 25, "median_ms": 460, "p99_ms": 497, "max_ms": 497, "over_10ms": 25, "reasons": ["permit_expired"]}}
+2026-12-09 10:23:40,024 INFO DONE 2 boot(s): {"gate_kill": {"n": 50, "braked": 50, "median_ms": 4.0, "p99_ms": 12, "max_ms": 12, "over_10ms": 1, "reasons": ["gate_dead"]}, "gate_kill_expiry": {"n": 50, "braked": 50, "median_ms": 453.0, "p99_ms": 497, "max_ms": 497, "over_10ms": 50, "reasons": ["permit_expired"]}}
+RESOURCE_RELEASED 2026-12-09T10:24:25 task=qnx_brake_fixed workers=0 processes=none

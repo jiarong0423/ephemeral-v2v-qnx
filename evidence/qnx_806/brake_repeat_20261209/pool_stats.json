@@ -1,0 +1,87 @@
+{
+ "boots": 6,
+ "classes": {
+  "braked": 285,
+  "after_exit": 32,
+  "left_before_act": 7,
+  "not_killed": 176
+ },
+ "gate_kill": {
+  "n": 146,
+  "min": 0,
+  "median": 4.5,
+  "p95": 9,
+  "p99": 11,
+  "max": 12,
+  "over_10ms": 2,
+  "per_boot_max": {
+   "fixed_boot1": 10,
+   "fixed_boot2": 12,
+   "full_boot1": 10,
+   "full_boot2": 11,
+   "full_boot3": 9,
+   "full_boot4": 10
+  },
+  "travel_mm_median": 1.4,
+  "travel_mm_max": 3.6,
+  "safe_min": 288,
+  "safe_median": 302.0,
+  "safe_max": 311,
+  "by_path": {
+   "coiddeath": {
+    "n": 114,
+    "min": 1,
+    "median": 6.0,
+    "p95": 10,
+    "p99": 11,
+    "max": 12,
+    "over_10ms": 2
+   },
+   "esrch": {
+    "n": 32,
+    "min": 0,
+    "median": 2.0,
+    "p95": 3,
+    "p99": 4,
+    "max": 4,
+    "over_10ms": 0
+   }
+  }
+ },
+ "gate_kill_expiry": {
+  "n": 139,
+  "min": 390,
+  "median": 448,
+  "p95": 492,
+  "p99": 498,
+  "max": 499,
+  "over_10ms": 139,
+  "per_boot_max": {
+   "fixed_boot1": 488,
+   "fixed_boot2": 497,
+   "full_boot1": 496,
+   "full_boot2": 498,
+   "full_boot3": 492,
+   "full_boot4": 499
+  },
+  "travel_mm_median": 134.4,
+  "travel_mm_max": 149.7,
+  "safe_min": 489,
+  "safe_median": 542,
+  "safe_max": 604,
+  "by_path": {
+   "none": {
+    "n": 139,
+    "min": 390,
+    "median": 448,
+    "p95": 492,
+    "p99": 498,
+    "max": 499,
+    "over_10ms": 139
+   }
+  }
+ },
+ "ratio_median": 99.6,
+ "ratio_worst_over_best": 32.5,
+ "entries_without_permit": 0
+}

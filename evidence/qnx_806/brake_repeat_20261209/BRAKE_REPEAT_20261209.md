@@ -1,0 +1,65 @@
+# Brake repeat, 2026-12-09
+
+What: the gate-kill rows of the J24 control matrix, repeated in 6 QNX 8.0.6 / QEMU TCG boots with no security policy.
+The gate process is killed while the vehicle is inside the segment; `onset_to_brake_ms` is the time from the kill to the
+actuation process falling back to braking. Row `gate_kill_expiry` is the same with the death watch off (permit expiry).
+
+| set | source | boots | trials per row and boot |
+|---|---|---|---|
+| `full` | public commit `1929e06` `j24c/qnx_target`, unmodified (build revision `brake-e752769454e14fe0`, printed as `[rev]` in the logs) | 4 | 50 planned (24 inside the segment, see below) |
+| `fixed` | the same with the two measurement fixes in `fixes.patch` (test schedule in `tests/test_j23b_proc.c`; detection time stamp in `src/v2v_j23b.c`; build revision `brake-e0e03ea98525205a`) | 2 | 25 |
+
+The revision is the first 16 hex digits of a SHA-256 over the relative path and bytes of every file under `j24c/qnx_target`
+(`src`, `tests`, `include` and the Makefile; build directories excluded, files in sorted order, paths written as `qnx_target/...`); the `full` value was recomputed
+against public commit `1929e06` and is identical. A later public commit changed one file under `j24c/qnx_target` (`src/v2v_resv_entry.inc.c`, the optional SPEC-2 reservation entry: off by default and not compiled in this build), so the same computation at that commit gives `8ed9aaaecc9fdb0b`.
+
+Result over the `class = braked` trials of both sets (`trials_all_*.csv`; statistics in `pool_stats.json`, recomputed from the
+CSV files with `python3 pool_stats.py --dir . --out /dev/stdout`; the CSV files are rebuilt from the logs with
+`python3 summarize.py --evidence . --out <dir>`):
+
+| row | kills | median | p95 | p99 | worst | over 10 ms | to safe state (min / median / max) |
+|---|---|---|---|---|---|---|---|
+| `gate_kill` (death watch on) | 146 of 146 braked | 4.5 ms | 9 ms | 11 ms | 12 ms | 2 | 288 / 302 / 311 ms |
+| `gate_kill_expiry` (death watch off) | 139 of 139 braked | 448 ms | 492 ms | 498 ms | 499 ms | 139 | 489 / 542 / 604 ms |
+
+By detection path (`death_how` column): kernel disconnect pulse `coiddeath` 114 kills, median 6 ms, worst 12 ms;
+failed poll `esrch` 32 kills, median 2 ms, worst 4 ms (the gate is already gone when the next poll is sent).
+The overall median of 4.5 ms mixes the two; the kernel-pulse path alone has a median of 6 ms.
+
+`0` entries without a permit in every trial of all six boots (also those not counted as braked).
+Ratios: `99.6` at the median (`448 / 4.5`), `32.5` worst over best (`390 / 12`).
+The detection is polled once per `10 ms` control period (`J23_TICK_MS`), so a death notification waits up to one period
+and the brake then takes up to a few more ms; `11 to 12 ms` is therefore the expected tail, not a fault. The test's own
+limit for this check is `100 ms`.
+
+## Trials that are not counted, and the FAIL lines in the logs
+The harness moved the kill moment `400 ms` later every two trials without a limit (`tests/test_j23b_proc.c`, `t_f`).
+In the unmodified set the braked trials are trials `0`-`26` (planned kill moments `1800`-`7100 ms`); the first kill after the vehicle had left the segment is trial `21` (`after_exit`, trials `21`-`30`), and trials `25`-`49` plan a kill from `8200 ms`, after the 8 s trial window. Of the 500
+planned kill trials in both rows and both sets: `285` braked, `32` killed the gate after the vehicle had left
+(no brake needed), `176` never killed the gate (planned moment after the 8 s window), `7` (expiry row)
+left the segment `40` to `160 ms` after the kill, before the `390 ms`-plus expiry brake could act. The CSV column `class` records which.
+Those trials make the harness print `PROC-SAFE FAIL`, `J24-DEATH FAIL` and `ROW ... FAIL`. All FAIL lines in the published logs:
+
+| check | boots with the FAIL line (count) |
+|---|---|
+| `J24-DEATH FAIL` | `full_boot1.serial.log` (1), `full_boot2.serial.log` (1), `full_boot3.serial.log` (1), `full_boot4.serial.log` (1) |
+| `J24-LOOP FAIL` | `full_boot1.serial.log` (1), `full_boot4.serial.log` (1) |
+| `PROC-SAFE FAIL` | `full_boot1.serial.log` (2), `full_boot2.serial.log` (2), `full_boot3.serial.log` (2), `full_boot4.serial.log` (2) |
+
+- `J24-DEATH FAIL` and `PROC-SAFE FAIL` come from the uncounted trials above, plus two braked trials (boot2 trial 4, boot3 trial 11
+  of `full`) whose detection time stamp was taken at the start of the control step, 1 ms before the kill (`death_ms = -1`).
+- `J24-LOOP FAIL` (`full_boot1.serial.log:354`, `145 ms`; `full_boot4.serial.log:686`, `98 ms`; limit `50 ms`) is one stalled
+  control-loop interval of the actuation process in a single trial each. The cause was not established. The `gate_kill` trial concerned (boot1 trial 14) still braked in `3 ms` and is counted; the boot4 one
+  is in the expiry row.
+- The `fixed` set cycles the kill moments of trials `0`-`17` (all of which braked in the unmodified set; `1800`-`6700 ms`) and stamps the detection when the failed call returns; its logs have no FAIL line (`fixed_boot*.serial.log`).
+- Two further kinds of line in each `full` log, both consequences of the uncounted trials: `# J23B process test FAIL` (2 per boot) and the row verdict `verdict FAIL` of the two rows (2 per boot).
+- The `ROW gate_kill` line reports `committed_then_revoked 1` in each `full` boot (`2` in each `fixed` boot) while every per-trial `ENTRY` diagnostic line shows `0`; the counter is not a brake result and where these counts come from was not investigated. `entries_without_permit` is `0` in every row of all six boots.
+
+## Do the two measurement fixes change the brake timing?
+No by construction, and the data agree. Fix 1 (`tests/test_j23b_proc.c`) only changes the planned kill moments (every trial inside the segment). Fix 2 (`src/v2v_j23b.c`) only changes the detection time stamp `t_detect` of the failed-call path, which feeds `death_ms` and the detect-to-safe time, not the fallback time. Per set, `class = braked`, row `gate_kill`: unmodified `96` kills, median `5 ms`, worst `11 ms`, `95` within `10 ms`; fixed `50` kills, median `4 ms`, worst `12 ms`, `49` within `10 ms`.
+
+## Not claimed
+- Not the binary of the 2026-11-25 control-matrix boots (revision `j24-3fa4da7a822c3e3a`); that source tree was not kept.
+  Per-boot maxima of those boots (5 kills each): `6`, `8`, `10`, `8 ms` (`EV3H` `12`, `EV3I` `10 ms`).
+- No security-policy boots in this repeat.
+- QEMU TCG relative timings, `1 ms` resolution; not a real-time guarantee.

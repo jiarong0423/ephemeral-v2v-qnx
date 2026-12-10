@@ -49,11 +49,15 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 | `29,986–35,974 µs` (`30.0–36.0 ms`) | decision-to-actuation `p99` under load, priority guarantee off | `a1_nopol_qnx_nopol.serial.clean.log:928`, `a2_nopol_qnx_nopol.serial.clean.log:928`, `as1_qnx_secpol.serial.clean.log:929`, `as2_qnx_secpol.serial.clean.log:929`; `evidence/qnx_806/DATA806_KEY_METRICS_20261125.csv:20-27` |
 | `11,882–12,010 µs` (`11.9–12.0 ms`) | the same with the priority guarantee on | same logs, lines `934` (`a1`, `a2`) and `935` (`as1`, `as2`) |
 | `5–10 ms` (`12 ms` in separate `EV3H`) | gate death seen, max per boot (`5`, `7`, `10`, `8` in `J24A`; `12 ms` in `EV3H`) | `a1_nopol_qnx_nopol.serial.clean.log:911`, `a2_nopol_qnx_nopol.serial.clean.log:911`, `as1_qnx_secpol.serial.clean.log:912`, `as2_qnx_secpol.serial.clean.log:912`, `ev3h_qnx_secpol.serial.clean.log:912` |
-| `6–10 ms` | onset-to-brake, same four boots | same four lines |
+| `6–10 ms` | onset-to-brake, same four boots (5 kills each; per-boot maximum) | same four lines |
+| `146 / 146` braked; median `4.5 ms`, p95 `9 ms`, worst observed `12 ms` | onset-to-brake of the gate kills made inside the segment (146 of 250 planned), 6 boots, 2026-12-09 repeat, no security policy (4 boots on public commit `1929e06`: `96 / 96`, median `5 ms`, worst `11 ms`; 2 with two measurement fixes: `50 / 50`, median `4 ms`, worst `12 ms`) | `evidence/qnx_806/brake_repeat_20261209/trials_all_full.csv`, `evidence/qnx_806/brake_repeat_20261209/trials_all_fixed.csv` (`class` = `braked`, `row` = `gate_kill`); `evidence/qnx_806/brake_repeat_20261209/pool_stats.json` |
+| median `6 ms` / worst `12 ms` (`114` kills); median `2 ms` / worst `4 ms` (`32` kills) | the same kills split by detection path: kernel disconnect pulse (`death_how` = `coiddeath`) vs failed poll (`esrch`) | same two files, column `death_how`; `evidence/qnx_806/brake_repeat_20261209/pool_stats.json` `by_path` |
+| `448 ms` median (`390–499 ms`); `489–604 ms` to safe state | permit-expiry path onset-to-brake and onset-to-safe, `139` kills, same repeat (gate-death path: `288–311 ms` to safe state) | same two files (`row` = `gate_kill_expiry`, column `onset_to_safe_ms`) |
+| `≥32×`; `~100×` | fastest expiry brake ÷ slowest gate-death brake (`390 / 12`); median expiry ÷ median gate-death brake (`448 / 4.5`) | `evidence/qnx_806/brake_repeat_20261209/pool_stats.json` `ratio_worst_over_best`, `ratio_median` |
 | `304–306 ms` | onset-to-safe, same four boots | same four lines |
 | `476–494 ms`; `572–593 ms` | permit-expiry path, onset-to-brake and onset-to-safe, four control-matrix boots (`0.3 m/s` × `476–494 ms` = `14.3–14.8 cm`) | `a1_nopol_qnx_nopol.serial.clean.log:911`, `a2_nopol_qnx_nopol.serial.clean.log:911`, `as1_qnx_secpol.serial.clean.log:912`, `as2_qnx_secpol.serial.clean.log:912` |
 | `10 ms` → `3 mm`; `477 ms` → `14.3 cm` | gate-death braking vs expiry path with the death watch off, at `0.3 m/s` (`0.3 × 0.010 = 0.003 m`; `0.3 × 0.477 = 0.1431 m`) | `as1_qnx_secpol.serial.clean.log:912` |
-| `135` trials/boot | `27` fault rows × `5` trials | `docs/QNX_EVIDENCE_TABLE.md:14`; per-check trial counts in the logs above |
+| `135` trials/boot | `27` fault rows × `5` trials | `docs/QNX_EVIDENCE_TABLE.md:15`; per-check trial counts in the logs above |
 | `45`, `48`, `44 ms` (pass); `97 ms` (miss) | largest actuation-loop interval of the four `secpol` boots `EV3H`, `AS1`, `AS2`, `EV3I`; limit `50 ms` | `ev3h_qnx_secpol.serial.clean.log:911`, `as1_qnx_secpol.serial.clean.log:911`, `as2_qnx_secpol.serial.clean.log:911`, `ev3i_qnx_secpol.serial.clean.log:930` |
 | `1` of `135` | trials over the limit in `EV3I` | `ev3i_qnx_secpol.serial.clean.log:930` (`trials over: 1`) |
 | `4.58` | host load peak during `EV3I` | `ev3i_host_load.log` (last line) |
@@ -93,7 +97,7 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 
 | Number | How it is derived | Source |
 |---|---|---|
-| `48–80×` | expiry-path brake max ÷ gate-death brake max, per boot: `478/6`, `476/8`, `477/10`, `494/8` | `a1_nopol_qnx_nopol.serial.clean.log:911`, `a2_nopol_qnx_nopol.serial.clean.log:911`, `as1_qnx_secpol.serial.clean.log:912`, `as2_qnx_secpol.serial.clean.log:912` |
+| `48–80×` (control-matrix boots only; 2026-12-09 repeat: `≥32×` worst-over-best, `~100×` at the median) | expiry-path brake max ÷ gate-death brake max, per boot: `478/6`, `476/8`, `477/10`, `494/8` | `a1_nopol_qnx_nopol.serial.clean.log:911`, `a2_nopol_qnx_nopol.serial.clean.log:911`, `as1_qnx_secpol.serial.clean.log:912`, `as2_qnx_secpol.serial.clean.log:912` |
 | `~2.5–3×` | `p99` without ÷ with the priority guarantee: `29,986/12,010` to `35,974/11,882` | the two `p99` rows above |
 | `0 / 4,224` | `6` refused as started + `4,218` refused after the uid drop | `g23s_qnx_summary.txt:13` |
 | `320,000` cases | `3 × 100,000` (CRC, frame check, agreement) + `4 × 5,000` (state, gateway, votes, silent) | `rc1_qnx_nopol.serial.clean.log:99-117` |

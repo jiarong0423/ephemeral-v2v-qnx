@@ -1,0 +1,22 @@
+--- a/j24c/qnx_target/tests/test_j23b_proc.c
++++ b/j24c/qnx_target/tests/test_j23b_proc.c
+@@ -374,7 +374,7 @@
+     snprintf(R->dir, sizeof(R->dir), "%s", D);
+     make_rundir(D);
+     const int arg = (rw->kind == K_PEER && !strcmp(rw->peer_fault, "skew") && (k % 2)) ? -rw->arg : rw->arg;
+-    uint64_t t_f = (k % 2 == 0 ? 1800U : 3500U) + (uint64_t)(k / 2) * 400U;
++    uint64_t t_f = (k % 2 == 0 ? 1800U : 3500U) + (uint64_t)((k % 18) / 2) * 400U;   /* brake run F1: cycle the 18 in-segment kill moments */
+     if (rw->kind == K_INTRUDER) t_f = rw->early ? 300U : 6000U;   /* inside (J23C): ENTRY commit + 500 / 1400 ms below; T0 + 6 s only if no entry */
+     const int inside_rel = rw->kind == K_INTRUDER && !rw->early;
+     const uint64_t inside_after = (k % 2 == 0) ? 500U : 1400U;   /* J23B: T0 + 2600 / 3500 ms = about 0.5 / 1.4 s after the entry on an idle host */
+--- a/j24c/qnx_target/src/v2v_j23b.c
++++ b/j24c/qnx_target/src/v2v_j23b.c
+@@ -480,7 +480,7 @@
+             if (j23b_cli_send(coid, &rq, &rp, 20) != 0) {
+                 poll_fail++;
+ #ifdef V2V_J24
+-                if (j24b && errno == ESRCH) { j24_esrch++; j24_gate_dead(&a, now, J24_DEATH_ESRCH, &j24_dead); }
++                if (j24b && errno == ESRCH) { j24_esrch++; j24_gate_dead(&a, j23_now_ms(), J24_DEATH_ESRCH, &j24_dead);   /* brake run F2: stamp when ESRCH returns */ }
+ #endif
+                 if (errno != ETIMEDOUT) { if (poll_fail <= 3) lg("GATE_LOST errno=%d", errno); j23b_cli_close(coid); coid = -1; next_open = now + 100; }
+             } else {

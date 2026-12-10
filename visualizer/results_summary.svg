@@ -34,9 +34,9 @@
 
   <rect x="632" y="182" width="524" height="84" rx="8" fill="#0f172a" stroke="#1e293b"/>
   <text x="650" y="206" fill="#f8fafc" font-size="13" font-weight="700">Gate process dies: onset-to-brake latency</text>
-  <text x="650" y="236" fill="#34d399" font-size="24" font-weight="800">6-10 ms</text>
-  <text x="764" y="234" fill="#e2e8f0" font-size="13" font-weight="600">(48-80x faster than 476-494 ms expiry)</text>
-  <text x="650" y="256" fill="#94a3b8" font-size="11.5">At 0.3 m/s: ~3 mm travel before brake vs. 14.3-14.8 cm waiting for permit expiry</text>
+  <text x="650" y="236" fill="#34d399" font-size="24" font-weight="800">median 4.5 ms</text>
+  <text x="832" y="234" fill="#e2e8f0" font-size="13" font-weight="600">(worst 12 ms; ~100x faster than 448 ms expiry)</text>
+  <text x="650" y="256" fill="#94a3b8" font-size="11.5">At 0.3 m/s: 1.4-3.6 mm before brake vs. ~13 cm at permit expiry (146 kills)</text>
 
   <text x="632" y="294" fill="#e2e8f0" font-size="12.5" font-weight="600">Decision-to-actuation p99 under competing load (p99 only)</text>
   <rect x="632" y="304" width="320" height="18" rx="3" fill="#fb7185"/>

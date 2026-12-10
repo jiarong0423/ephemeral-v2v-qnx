@@ -1,0 +1,64 @@
+2026-12-09 08:55:59,306 INFO compiling (source fingerprint e752769454e14fe0)
+2026-12-09 08:56:43,254 INFO building the boot image
+2026-12-09 08:57:57,565 INFO boot 1 running 60 s, 6 trial lines, memory free 41%
+2026-12-09 08:58:57,674 INFO boot 1 running 120 s, 13 trial lines, memory free 47%
+2026-12-09 08:59:57,803 INFO boot 1 running 180 s, 20 trial lines, memory free 53%
+2026-12-09 09:00:57,925 INFO boot 1 running 240 s, 27 trial lines, memory free 53%
+2026-12-09 09:01:58,033 INFO boot 1 running 301 s, 34 trial lines, memory free 51%
+2026-12-09 09:02:58,192 INFO boot 1 running 361 s, 41 trial lines, memory free 78%
+2026-12-09 09:03:58,314 INFO boot 1 running 421 s, 48 trial lines, memory free 78%
+2026-12-09 09:04:58,454 INFO boot 1 running 481 s, 55 trial lines, memory free 78%
+2026-12-09 09:05:58,603 INFO boot 1 running 541 s, 62 trial lines, memory free 79%
+2026-12-09 09:06:58,747 INFO boot 1 running 601 s, 69 trial lines, memory free 79%
+2026-12-09 09:07:58,883 INFO boot 1 running 661 s, 76 trial lines, memory free 79%
+2026-12-09 09:08:59,079 INFO boot 1 running 722 s, 83 trial lines, memory free 79%
+2026-12-09 09:09:59,260 INFO boot 1 running 782 s, 90 trial lines, memory free 79%
+2026-12-09 09:10:59,491 INFO boot 1 running 842 s, 97 trial lines, memory free 79%
+2026-12-09 09:11:29,634 INFO boot 1 done in 872 s, QEMU peak 292 MB: {"gate_kill": {"n": 50, "braked": 24, "median_ms": 5.0, "p99_ms": 10, "max_ms": 10, "over_10ms": 0, "reasons": ["-", "gate_dead"]}, "gate_kill_expiry": {"n": 50, "braked": 22, "median_ms": 441.0, "p99_ms": 496, "max_ms": 496, "over_10ms": 22, "reasons": ["-", "permit_expired"]}}
+2026-12-09 09:12:29,892 INFO boot 2 running 60 s, 6 trial lines, memory free 79%
+2026-12-09 09:13:30,128 INFO boot 2 running 120 s, 13 trial lines, memory free 80%
+2026-12-09 09:14:30,358 INFO boot 2 running 181 s, 20 trial lines, memory free 80%
+2026-12-09 09:15:30,594 INFO boot 2 running 241 s, 27 trial lines, memory free 80%
+2026-12-09 09:16:30,819 INFO boot 2 running 301 s, 34 trial lines, memory free 80%
+2026-12-09 09:17:31,067 INFO boot 2 running 361 s, 41 trial lines, memory free 80%
+2026-12-09 09:18:31,314 INFO boot 2 running 422 s, 48 trial lines, memory free 81%
+2026-12-09 09:19:31,567 INFO boot 2 running 482 s, 55 trial lines, memory free 81%
+2026-12-09 09:20:31,794 INFO boot 2 running 542 s, 62 trial lines, memory free 81%
+2026-12-09 09:21:32,036 INFO boot 2 running 602 s, 69 trial lines, memory free 81%
+2026-12-09 09:22:32,277 INFO boot 2 running 663 s, 75 trial lines, memory free 81%
+2026-12-09 09:23:32,530 INFO boot 2 running 723 s, 82 trial lines, memory free 81%
+2026-12-09 09:24:32,759 INFO boot 2 running 783 s, 89 trial lines, memory free 81%
+2026-12-09 09:25:33,011 INFO boot 2 running 843 s, 96 trial lines, memory free 81%
+2026-12-09 09:26:03,156 INFO boot 2 done in 873 s, QEMU peak 302 MB: {"gate_kill": {"n": 50, "braked": 24, "median_ms": 4.0, "p99_ms": 11, "max_ms": 11, "over_10ms": 1, "reasons": ["-", "gate_dead"]}, "gate_kill_expiry": {"n": 50, "braked": 22, "median_ms": 442.5, "p99_ms": 498, "max_ms": 498, "over_10ms": 22, "reasons": ["-", "permit_expired"]}}
+2026-12-09 09:27:03,409 INFO boot 3 running 60 s, 6 trial lines, memory free 81%
+2026-12-09 09:28:03,644 INFO boot 3 running 120 s, 13 trial lines, memory free 81%
+2026-12-09 09:29:03,878 INFO boot 3 running 181 s, 20 trial lines, memory free 81%
+2026-12-09 09:30:04,083 INFO boot 3 running 241 s, 27 trial lines, memory free 81%
+2026-12-09 09:31:04,325 INFO boot 3 running 301 s, 34 trial lines, memory free 81%
+2026-12-09 09:32:04,570 INFO boot 3 running 361 s, 41 trial lines, memory free 81%
+2026-12-09 09:33:04,806 INFO boot 3 running 422 s, 48 trial lines, memory free 81%
+2026-12-09 09:34:05,067 INFO boot 3 running 482 s, 54 trial lines, memory free 80%
+2026-12-09 09:35:05,306 INFO boot 3 running 542 s, 61 trial lines, memory free 80%
+2026-12-09 09:36:05,549 INFO boot 3 running 602 s, 68 trial lines, memory free 81%
+2026-12-09 09:37:05,806 INFO boot 3 running 663 s, 75 trial lines, memory free 80%
+2026-12-09 09:38:06,037 INFO boot 3 running 723 s, 82 trial lines, memory free 80%
+2026-12-09 09:39:06,281 INFO boot 3 running 783 s, 89 trial lines, memory free 81%
+2026-12-09 09:40:06,517 INFO boot 3 running 843 s, 96 trial lines, memory free 81%
+2026-12-09 09:40:36,646 INFO boot 3 done in 873 s, QEMU peak 308 MB: {"gate_kill": {"n": 50, "braked": 24, "median_ms": 6.0, "p99_ms": 9, "max_ms": 9, "over_10ms": 0, "reasons": ["-", "gate_dead"]}, "gate_kill_expiry": {"n": 50, "braked": 22, "median_ms": 451.0, "p99_ms": 492, "max_ms": 492, "over_10ms": 22, "reasons": ["-", "permit_expired"]}}
+2026-12-09 09:41:36,924 INFO boot 4 running 60 s, 6 trial lines, memory free 80%
+2026-12-09 09:42:37,166 INFO boot 4 running 120 s, 13 trial lines, memory free 81%
+2026-12-09 09:43:37,398 INFO boot 4 running 181 s, 20 trial lines, memory free 81%
+2026-12-09 09:44:37,653 INFO boot 4 running 241 s, 27 trial lines, memory free 80%
+2026-12-09 09:45:37,893 INFO boot 4 running 301 s, 34 trial lines, memory free 81%
+2026-12-09 09:46:38,139 INFO boot 4 running 361 s, 41 trial lines, memory free 80%
+2026-12-09 09:47:38,388 INFO boot 4 running 422 s, 48 trial lines, memory free 81%
+2026-12-09 09:48:38,631 INFO boot 4 running 482 s, 55 trial lines, memory free 81%
+2026-12-09 09:49:38,888 INFO boot 4 running 542 s, 61 trial lines, memory free 80%
+2026-12-09 09:50:39,116 INFO boot 4 running 602 s, 68 trial lines, memory free 81%
+2026-12-09 09:51:39,370 INFO boot 4 running 663 s, 75 trial lines, memory free 81%
+2026-12-09 09:52:39,611 INFO boot 4 running 723 s, 82 trial lines, memory free 81%
+2026-12-09 09:53:39,849 INFO boot 4 running 783 s, 89 trial lines, memory free 81%
+2026-12-09 09:54:40,100 INFO boot 4 running 843 s, 96 trial lines, memory free 81%
+2026-12-09 09:55:10,236 INFO boot 4 done in 874 s, QEMU peak 304 MB: {"gate_kill": {"n": 50, "braked": 24, "median_ms": 5.0, "p99_ms": 10, "max_ms": 10, "over_10ms": 0, "reasons": ["-", "gate_dead"]}, "gate_kill_expiry": {"n": 50, "braked": 23, "median_ms": 438, "p99_ms": 499, "max_ms": 499, "over_10ms": 23, "reasons": ["-", "permit_expired"]}}
+2026-12-09 09:55:10,239 INFO DONE 4 boot(s): {"gate_kill": {"n": 200, "braked": 96, "median_ms": 5.0, "p99_ms": 11, "max_ms": 11, "over_10ms": 1, "reasons": ["-", "gate_dead"]}, "gate_kill_expiry": {"n": 200, "braked": 89, "median_ms": 445, "p99_ms": 499, "max_ms": 499, "over_10ms": 89, "reasons": ["-", "permit_expired"]}}
+RESOURCE_RELEASED 2026-12-09T09:57:39 task=qnx_brake_injection workers=0 processes=none
