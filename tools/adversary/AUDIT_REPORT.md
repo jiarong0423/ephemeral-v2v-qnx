@@ -1,6 +1,6 @@
 # Adversarial scenario audit (host reservation entry) - generated report
 
-Code under test: the reservation entry of the public j24c gate (`s2e_check`, `s2e_record`, `s2e_apply`, `s2e_win_tick`), public repository HEAD ``, working tree clean, **source unchanged** (the harness includes the repository's own C source and the Rust port `libv2v_core.a`).
+Code under test: the reservation entry of the public j24c gate (`s2e_check`, `s2e_record`, `s2e_apply`, `s2e_win_tick`), public repository HEAD `9879a9e77737eee4b09246d63b5ad987effb3953` (receipt verified on a clean clone of this commit: RECEIPT OK), working tree clean, **source unchanged** (the harness includes the repository's own C source and the Rust port `libv2v_core.a`).
 
 ## 1. Method
 Scenarios (JSON, validated by a hard schema) are replayed in lockstep against the real C code, the Rust port and a Python reference model. A message that makes any two disagree, or that breaks a rule judged by the invariants, is a violation; it is shrunk to a minimal repro and written to disk. No model runs at test time and none is part of the safety path: model-written scenarios are replayed by fixed oracles.
