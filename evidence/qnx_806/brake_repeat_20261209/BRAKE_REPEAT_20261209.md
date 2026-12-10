@@ -1,7 +1,7 @@
 # Brake repeat, 2026-12-09
 
 What: the gate-kill rows of the J24 control matrix, repeated in 6 QNX 8.0.6 / QEMU TCG boots with no security policy.
-The gate process is killed while the vehicle is inside the segment; `onset_to_brake_ms` is the time from the kill to the
+The gate process is killed at a planned moment inside the segment window (for `8` of the `146` counted trials the vehicle had not yet made its first entry, see the end of this file); `onset_to_brake_ms` is the time from the kill to the
 actuation process falling back to braking. Row `gate_kill_expiry` is the same with the death watch off (permit expiry).
 
 | set | source | boots | trials per row and boot |
@@ -63,3 +63,18 @@ No by construction, and the data agree. Fix 1 (`tests/test_j23b_proc.c`) only ch
   Per-boot maxima of those boots (5 kills each): `6`, `8`, `10`, `8 ms` (`EV3H` `12`, `EV3I` `10 ms`).
 - No security-policy boots in this repeat.
 - QEMU TCG relative timings, `1 ms` resolution; not a real-time guarantee.
+
+
+## Kills made before the vehicle's first entry
+
+Of the `146` gate kills counted as braked, `138` were made after the vehicle had entered the segment at least once in that
+trial (`entries` >= 1 in the `[PROC] gate_kill` line) and `8` before its first entry (`entries` 0: the first trial of each
+`full` boot, trials `0` and `18` of each `fixed` boot). All `146` braked through the death watch.
+
+| set | trials | median | p95 | worst | over 10 ms |
+|---|---|---|---|---|---|
+| `entries` >= 1 | 138 | 4.0 ms | 9 ms | 12 ms | 2 |
+| `entries` 0 | 8 | 6.0 ms | | 10 ms | 0 |
+
+The `1`-ms resolution and the fixed kill schedule apply to both rows. `entries_without_permit` is `0` in all `500` trials of
+the six boots (`250` of them in the expiry row, `139` of those with a kill).

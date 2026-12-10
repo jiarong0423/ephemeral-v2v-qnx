@@ -36,7 +36,7 @@
   <text x="650" y="206" fill="#f8fafc" font-size="12.5" font-weight="700">Gate process dies: onset-to-brake (pulse med 6 ms, poll med 2 ms)</text>
   <text x="650" y="236" fill="#34d399" font-size="24" font-weight="800">median 4.5 ms</text>
   <text x="832" y="234" fill="#e2e8f0" font-size="12" font-weight="600">(max 12 ms; &gt;=32x vs 390 ms, ~100x median)</text>
-  <text x="650" y="256" fill="#94a3b8" font-size="11">At 0.3 m/s: 1.4 mm med, 3.6 mm worst vs. ~13 cm expiry (146/146 in-segment of 250)</text>
+  <text x="650" y="256" fill="#94a3b8" font-size="11">At 0.3 m/s: 1.4 mm med, 3.6 mm worst vs. ~13 cm expiry (146/146 of 250 planned)</text>
 
   <text x="632" y="294" fill="#e2e8f0" font-size="12.5" font-weight="600">Decision-to-actuation p99 under competing load (p99 only)</text>
   <rect x="632" y="304" width="320" height="18" rx="3" fill="#fb7185"/>
@@ -69,7 +69,7 @@
   <rect x="632" y="472" width="524" height="72" rx="8" fill="#0f172a" stroke="#1e293b"/>
   <text x="650" y="496" fill="#f8fafc" font-size="13" font-weight="700">420 mode-switch episodes/boot (secpol) · 0 unpermitted moves</text>
   <text x="650" y="524" fill="#38bdf8" font-size="20" font-weight="800">p99 12 ms</text>
-  <text x="764" y="523" fill="#cbd5e1" font-size="12.5">max 14 / 20 ms vs. 120 ms budget (10x headroom)</text>
+  <text x="764" y="523" fill="#cbd5e1" font-size="12.5">max 14 / 20 ms vs. 120 ms budget (&gt;=6x headroom)</text>
 
   <rect x="632" y="554" width="524" height="68" rx="8" fill="#0f172a" stroke="#1e293b"/>
   <text x="650" y="580" fill="#34d399" font-size="15" font-weight="800">C vs. no_std Rust: 0 differences in 320,000 cases</text>
