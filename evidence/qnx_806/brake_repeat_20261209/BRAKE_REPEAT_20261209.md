@@ -1,7 +1,7 @@
 # Brake repeat, 2026-12-09
 
 What: the gate-kill rows of the J24 control matrix, repeated in 6 QNX 8.0.6 / QEMU TCG boots with no security policy.
-The gate process is killed at a planned moment inside the segment window (for `8` of the `146` counted trials the vehicle had not yet made its first entry, see the end of this file); `onset_to_brake_ms` is the time from the kill to the
+The gate process is killed at a planned moment inside the segment window (for `16` of the `146` counted trials the vehicle had not yet crossed the entry line when the gate was killed, see the end of this file); `onset_to_brake_ms` is the time from the kill to the
 actuation process falling back to braking. Row `gate_kill_expiry` is the same with the death watch off (permit expiry).
 
 | set | source | boots | trials per row and boot |
@@ -53,7 +53,7 @@ Those trials make the harness print `PROC-SAFE FAIL`, `J24-DEATH FAIL` and `ROW 
   is in the expiry row.
 - The `fixed` set cycles the kill moments of trials `0`-`17` (all of which braked in the unmodified set; `1800`-`6700 ms`) and stamps the detection when the failed call returns; its logs have no FAIL line (`fixed_boot*.serial.log`).
 - Two further kinds of line in each `full` log, both consequences of the uncounted trials: `# J23B process test FAIL` (2 per boot) and the row verdict `verdict FAIL` of the two rows (2 per boot).
-- The `ROW gate_kill` line reports `committed_then_revoked 1` in each `full` boot (`2` in each `fixed` boot) while every per-trial `ENTRY` diagnostic line shows `0`; the counter is not a brake result and where these counts come from was not investigated. `entries_without_permit` is `0` in every row of all six boots.
+- The `ROW gate_kill` line reports `committed_then_revoked 1` in each `full` boot (`2` in each `fixed` boot) while every per-trial `ENTRY` diagnostic line shows `0`; `committed_then_revoked` counts a vehicle that passed its last point to stop before the entry line while the permit was valid and crossed the line after the permit was gone. It is `1` trial per `full` boot (trial 2) and `2` per `fixed` boot (trials 2 and 20): the `8` kills made after that point but before the crossing (`entry_ms` -56 to -69 ms, `ctr 1`); the vehicle braked and crossed the line while braking. The counter is not a brake result. `entries_without_permit` is `0` in every row of all six boots.
 
 ## Do the two measurement fixes change the brake timing?
 No by construction, and the data agree. Fix 1 (`tests/test_j23b_proc.c`) only changes the planned kill moments (every trial inside the segment). Fix 2 (`src/v2v_j23b.c`) only changes the detection time stamp `t_detect` of the failed-call path, which feeds `death_ms` and the detect-to-safe time, not the fallback time. Per set, `class = braked`, row `gate_kill`: unmodified `96` kills, median `5 ms`, worst `11 ms`, `95` within `10 ms`; fixed `50` kills, median `4 ms`, worst `12 ms`, `49` within `10 ms`.
@@ -65,16 +65,20 @@ No by construction, and the data agree. Fix 1 (`tests/test_j23b_proc.c`) only ch
 - QEMU TCG relative timings, `1 ms` resolution; not a real-time guarantee.
 
 
-## Kills made before the vehicle's first entry
+## Kills made before the vehicle crossed the entry line
 
-Of the `146` gate kills counted as braked, `138` were made after the vehicle had entered the segment at least once in that
-trial (`entries` >= 1 in the `[PROC] gate_kill` line) and `8` before its first entry (`entries` 0: the first trial of each
-`full` boot, trials `0` and `18` of each `fixed` boot). All `146` braked through the death watch.
+Of the `146` gate kills counted as braked, `130` were made after the vehicle had crossed the entry line (`entries` >= 1 and
+`committed_then_revoked` 0 in the `[PROC] gate_kill` line) and `16` before it crossed: `8` with `entries` 0 (the first trial of each
+`full` boot, trials `0` and `18` of each `fixed` boot; the vehicle stopped short of the line) and `8` with `entries` 1 and `ctr` 1
+(trial `2` of each `full` boot, trials `2` and `20` of each `fixed` boot: the permit was lost after the vehicle had passed its last
+point to stop before the line, and it crossed the line while braking). All `146` braked through the death watch.
 
 | set | trials | median | p95 | worst | over 10 ms |
 |---|---|---|---|---|---|
-| `entries` >= 1 | 138 | 4.0 ms | 9 ms | 12 ms | 2 |
-| `entries` 0 | 8 | 6.0 ms | | 10 ms | 0 |
+| crossed before the kill | 130 | 4.0 ms | 9 ms | 12 ms | 2 |
+| not yet crossed, all | 16 | 6.0 ms | 10 ms | 10 ms | 0 |
+| of which stopped short (`entries` 0) | 8 | 6.0 ms | 10 ms | 10 ms | 0 |
+| of which crossed while braking (`ctr` 1) | 8 | 4.5 ms | 10 ms | 10 ms | 0 |
 
 The `1`-ms resolution and the fixed kill schedule apply to both rows. `entries_without_permit` is `0` in all `500` trials of
 the six boots (`250` of them in the expiry row, `139` of those with a kill).
