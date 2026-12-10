@@ -33,12 +33,13 @@ jobs:
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.language == 'c-cpp' && 'manual' || 'none' }}
-      - name: Host C build of qnx_target (the QNX target build itself needs the QNX SDP and is not run here)
+      - name: Host C build of qnx_target (compile only; the tests are run by host-checks, and the QNX target build needs the QNX SDP)
         if: matrix.language == 'c-cpp'
         run: |
-          make -C qnx_target test
           mkdir -p "$RUNNER_TEMP/obj"
-          cc -Wall -O1 -Iqnx_target/include -c qnx_target/src/v2v_ttl_resmgr.c -o "$RUNNER_TEMP/obj/v2v_ttl_resmgr.o"
+          for f in src/v2v_ttl_resmgr.c tests/test_hardening.c tests/test_secmem_host.c; do
+            cc -Wall -Wextra -O1 -Iqnx_target/include -c "qnx_target/$f" -o "$RUNNER_TEMP/obj/$(basename "$f").o"
+          done
       - uses: github/codeql-action/analyze@v4
         with:
           category: "/language:${{ matrix.language }}"
