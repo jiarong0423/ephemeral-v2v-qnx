@@ -46,20 +46,22 @@
   <rect x="824" y="114" width="352" height="234" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
   <rect x="824" y="114" width="352" height="36" rx="10" fill="#ccfbf1"/>
   <text x="840" y="137" fill="#134e4a" font-size="15" font-weight="700">Layer 3 · QNX gate &amp; fault containment</text>
-  <text x="840" y="172" fill="#115e59" font-size="13" font-weight="600">Real-Time Priority &amp; Security Policy</text>
-  <text x="840" y="196" fill="#334155" font-size="12">• gate: SCHED_FIFO 66, actuation: SCHED_FIFO 65</text>
-  <text x="840" y="218" fill="#334155" font-size="12">• _PULSE_CODE_COIDDEATH on gate death</text>
-  <text x="840" y="240" fill="#334155" font-size="12">• slm restarts a killed planner and traffic resumes</text>
-  <text x="840" y="264" fill="#b91c1c" font-size="12" font-weight="600">• Security policy: unauthorised opens refused (EPERM);</text>
-  <text x="850" y="284" fill="#b91c1c" font-size="12" font-weight="600">planner cannot signal the gate even as root</text>
-  <text x="840" y="320" fill="#115e59" font-size="12" font-weight="600">Commit-point invariant: 0 entries without a permit</text>
+  <text x="840" y="170" fill="#115e59" font-size="12.5" font-weight="600">Priority, Security, TimerDelegate &amp; Rust Core</text>
+  <text x="840" y="192" fill="#334155" font-size="11.5">• gate: SCHED_FIFO 66, actuation: SCHED_FIFO 65</text>
+  <text x="840" y="211" fill="#334155" font-size="11.5">• _PULSE_CODE_COIDDEATH + failed-poll (esrch) brake</text>
+  <text x="840" y="230" fill="#334155" font-size="11.5">• TimerDelegate + SchedCtl: ~50/s sweeps (CPU offline)</text>
+  <text x="840" y="249" fill="#334155" font-size="11.5">• slm restarts a killed planner and traffic resumes</text>
+  <text x="840" y="269" fill="#b91c1c" font-size="11.5" font-weight="600">• Security policy: unauthorised opens refused (EPERM);</text>
+  <text x="850" y="286" fill="#b91c1c" font-size="11.5" font-weight="600">planner cannot signal the gate even as root</text>
+  <text x="840" y="308" fill="#1e40af" font-size="11.5" font-weight="600">• C shell + no_std Rust staticlib (0/320,000 diff)</text>
+  <text x="840" y="329" fill="#115e59" font-size="12" font-weight="600">Commit-point invariant: 0 entries without a permit</text>
 
   <line x1="376" y1="226" x2="420" y2="226" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
   <line x1="776" y1="226" x2="820" y2="226" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowBlue)"/>
 
   <!-- Bottom Runtime Flow Panel -->
   <rect x="24" y="366" width="1152" height="276" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="44" y="386" fill="#0f172a" font-size="16" font-weight="700">QNX 8.0.6 Isolated Process Topology &amp; Commitment Boundary</text>
+  <text x="44" y="386" fill="#0f172a" font-size="15.5" font-weight="700">QNX 8.0.6 Isolated Process Topology &amp; Commitment Boundary (separate recorded QNX boots)</text>
 
   <rect x="44" y="434" width="210" height="84" rx="8" fill="#f1f5f9" stroke="#64748b"/>
   <text x="149" y="460" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">planner</text>
@@ -84,12 +86,12 @@
 
   <rect x="524" y="554" width="240" height="68" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
   <text x="644" y="580" text-anchor="middle" fill="#92400e" font-size="13.5" font-weight="700">/dev/v2v_ttl</text>
-  <text x="644" y="600" text-anchor="middle" fill="#78350f" font-size="12">devctl · bounded leases · pulse wake</text>
+  <text x="644" y="600" text-anchor="middle" fill="#78350f" font-size="11.5">devctl · leases · TimerDelegate · Rust core</text>
 
   <rect x="816" y="428" width="336" height="96" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
   <text x="984" y="454" text-anchor="middle" fill="#134e4a" font-size="14.5" font-weight="700">actuation &amp; Commitment Line</text>
   <text x="984" y="474" text-anchor="middle" fill="#115e59" font-size="12.5">SCHED_FIFO 65 · Private COIDDEATH channel</text>
-  <text x="984" y="494" text-anchor="middle" fill="#334155" font-size="11.5">Gate death -&gt; kernel pulse -&gt; fallback brake</text>
+  <text x="984" y="494" text-anchor="middle" fill="#334155" font-size="11">Gate death (pulse/poll): 146/146 braked (med 4.5, worst 12 ms)</text>
   <text x="984" y="512" text-anchor="middle" fill="#b91c1c" font-size="11.5" font-weight="700">No valid permit -&gt; REVOKE -&gt; safe state</text>
 
   <rect x="816" y="554" width="336" height="68" rx="8" fill="#f1f5f9" stroke="#64748b"/>
@@ -107,5 +109,5 @@
   <path d="M 294 588 L 520 588" fill="none" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowRed)"/>
   <text x="407" y="579" text-anchor="middle" fill="#b91c1c" font-size="11.5" font-weight="600">open refused (EPERM)</text>
 
-  <text x="24" y="672" fill="#0f172a" font-size="13.5" font-weight="600">Deterministic decision logic - no AI model in the give-way decision</text>
+  <text x="24" y="672" fill="#0f172a" font-size="12.5" font-weight="600">Deterministic C + no_std Rust (0% AI at runtime). Separate boots: J24C exercises /dev/v2v_ttl + gate + act; AS1/J24B/repeat test gate + act directly; G23S/M5 test /dev/v2v_ttl.</text>
 </svg>

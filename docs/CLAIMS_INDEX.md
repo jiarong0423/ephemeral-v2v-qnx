@@ -85,6 +85,18 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 | `>= 50 cm` | `node visualizer/legal_gap_report.mjs` | `RESULT: PASS` |
 | `210` | `python3 -I j24c/scripts/j24c_gt_analyzer.py selftest` | `CHECK GT ALL PASS total_episodes=210` |
 
+## Attack-corpus replay (host only; optional SPEC-2 reservation-entry module)
+
+| Number | Meaning | Source |
+|---|---|---|
+| `551` scenarios, `224058` messages, `0` violations | external AI corpus (round 1, six external models) | `tools/adversary/RECEIPT.json:2,6-8` (`corpus_files`, `corpus_replay`); `tools/adversary/AUDIT_REPORT.md:16` (Section 2) |
+| `30000` / `30,000` scenarios | independent attacker (`23` themes, seeded generator) | `tools/adversary/AUDIT_REPORT.md:123` (Section 3c(ii)) |
+| `9660353` messages | total messages in the `30000` independent-attacker scenarios (`9.66M` in `README.md:104`) | `tools/adversary/AUDIT_REPORT.md:123` (Section 3c(ii)) |
+| `14334` checks, `0` failures | P-256 ECDSA fault-injection checks (`768` bit positions, replay, key mismatch, order; `14,334` in `README.md:104`) | `tools/adversary/AUDIT_REPORT.md:125` (Section 3c(iii)) |
+| `1000000` + `20000` + `100000` (`1.12M`), `0` violations | own seeded regression (`mass1` `224627348`, `heavy8` `76199901`, `extra1` `14000000` msgs) | `tools/adversary/AUDIT_REPORT.md:13-15` (Section 2) |
+| `all 14` (`14/14`); `12 of 14` | planted bugs caught: broken code vs intact model (`14`); shared bug in C, Rust & model (`12`, misses `0x200`, `0x800`) | `tools/adversary/AUDIT_REPORT.md:78,97,109,111` (Section 3a–b) |
+| `95 of 551` → `0 disagreements`; `267 of the 551`; `146` → `0` | independent judge on `551` external scenarios (after clarifying four points; poisoned copy `267`); `30,000` attacker state diffs before/after F1 fix | `tools/adversary/AUDIT_REPORT.md:121,123` (Section 3c(i)–(ii)) |
+
 ## External public records (cited inline, no copy in this repository)
 
 | Number | Source as cited |

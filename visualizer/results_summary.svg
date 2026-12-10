@@ -30,13 +30,13 @@
   <!-- Panel 2: QNX 8.0.6 Fault Braking & Priorities -->
   <rect x="612" y="112" width="564" height="270" rx="10" fill="#141b2d" stroke="#34d399" stroke-width="1.5"/>
   <text x="632" y="142" fill="#34d399" font-size="16" font-weight="700">2. QNX 8.0.6 Fault Braking &amp; Real-Time Priorities</text>
-  <text x="632" y="164" fill="#94a3b8" font-size="12.5">_PULSE_CODE_COIDDEATH disconnect watchdog + SCHED_FIFO 66/65 (4 boots)</text>
+  <text x="632" y="164" fill="#94a3b8" font-size="12.5">_PULSE_CODE_COIDDEATH watchdog (6 boots) + SCHED_FIFO 66/65 (4 boots)</text>
 
   <rect x="632" y="182" width="524" height="84" rx="8" fill="#0f172a" stroke="#1e293b"/>
-  <text x="650" y="206" fill="#f8fafc" font-size="13" font-weight="700">Gate process dies: onset-to-brake latency</text>
+  <text x="650" y="206" fill="#f8fafc" font-size="12.5" font-weight="700">Gate process dies: onset-to-brake (pulse med 6 ms, poll med 2 ms)</text>
   <text x="650" y="236" fill="#34d399" font-size="24" font-weight="800">median 4.5 ms</text>
-  <text x="832" y="234" fill="#e2e8f0" font-size="13" font-weight="600">(worst 12 ms; 75-100x faster than 448 ms expiry)</text>
-  <text x="650" y="256" fill="#94a3b8" font-size="11.5">At 0.3 m/s: 1.4-3.6 mm before brake vs. ~13 cm at permit expiry (146 kills)</text>
+  <text x="832" y="234" fill="#e2e8f0" font-size="12" font-weight="600">(max 12 ms; &gt;=32x vs 390 ms, ~100x median)</text>
+  <text x="650" y="256" fill="#94a3b8" font-size="11">At 0.3 m/s: 1.4 mm med, 3.6 mm worst vs. ~13 cm expiry (146/146 in-segment of 250)</text>
 
   <text x="632" y="294" fill="#e2e8f0" font-size="12.5" font-weight="600">Decision-to-actuation p99 under competing load (p99 only)</text>
   <rect x="632" y="304" width="320" height="18" rx="3" fill="#fb7185"/>
@@ -76,5 +76,5 @@
   <text x="650" y="602" fill="#cbd5e1" font-size="11.5">5 differential harnesses on QNX 8.0.6 (RC1) + slm restarts killed planner (J24B)</text>
 
   <!-- Footnote -->
-  <text x="24" y="672" fill="#94a3b8" font-size="12">QEMU TCG relative timings (not certified; crawl speed &lt;= 0.3 m/s). In 4 secpol boots, boot 4 (EV3I) missed 50 ms at 97 ms (1/135) at host load 4.58. Full index: docs/CLAIMS_INDEX.md</text>
+  <text x="24" y="672" fill="#94a3b8" font-size="11">QEMU TCG relative timings (not certified; &lt;= 0.3 m/s). 50 ms loop limit: EV3I missed at 97 ms (1/135, load 4.58); 12-09 repeat (nopol) had 2 stalls (145, 98 ms). Index: docs/CLAIMS_INDEX.md</text>
 </svg>
