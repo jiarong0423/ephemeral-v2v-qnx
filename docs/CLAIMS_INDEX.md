@@ -118,7 +118,7 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 | `≥32×` worst-over-best, `~100×` at the median (2026-12-09 repeat); `48–80×` (earlier control-matrix boots only) | expiry-path brake max ÷ gate-death brake max, per boot: `478/6`, `476/8`, `477/10`, `494/8` | `a1_nopol_qnx_nopol.serial.clean.log:911`, `a2_nopol_qnx_nopol.serial.clean.log:911`, `as1_qnx_secpol.serial.clean.log:912`, `as2_qnx_secpol.serial.clean.log:912` |
 | `~2.5–3×` | `p99` without ÷ with the priority guarantee: `29,986/12,010` to `35,974/11,882` | the two `p99` rows above |
 | `0 / 4,224` | `6` refused as started + `4,218` refused after the uid drop | `g23s_qnx_summary.txt:13` |
-| `320,000` cases | `3 × 100,000` (CRC, frame check, agreement) + `4 × 5,000` (state, gateway, votes, silent) | `rc1_qnx_nopol.serial.clean.log:99-117` |
+| `320,000` case comparisons | `3 × 100,000` (CRC, frame check, agreement) + `4 × 5,000` (state, gateway, votes, silent) | `rc1_qnx_nopol.serial.clean.log:99-117` |
 | `117,431` | messages through `gw_admit` | `rc1_qnx_nopol.serial.clean.log:108` |
 | `38.6% → 0%` | take-over, neither car gives way vs. hand-shake; same under all three radio assumptions | `evidence/twoav_20261208/report_main.txt`, `report_radio30.txt`, `report_sight.txt` |
 | `40–52%` less reversing | `541.4 cm` against `908.5–1116.8 cm`, radio within `30 m` | `evidence/twoav_20261208/report_radio30.txt` |

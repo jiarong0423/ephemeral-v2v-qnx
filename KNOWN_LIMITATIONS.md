@@ -80,7 +80,7 @@ These notes record ideas for a production system. They were written by the proje
    - *Limitation*: The protocol computes cooperative maneuvers over the air; a pure V2V agreement must never override a vehicle's own local collision avoidance. This prototype has no onboard perception or braking stack to arbitrate with, so local sensor veto remains a design intent only, not implemented or tested here.
 
 3. **Gateway Penalty Decoupling Against Sniff-and-Race Attacks**
-   - *Limitation*: A malicious adversary sniffing a broadcast frame can race the gateway with the same valid hash-chain token and a corrupted signature, inducing 4 verification failures and causing the gateway to block the victim vehicle's Pseudo-ID for 1 second.
+   - *Limitation*: A malicious adversary sniffing a broadcast frame can race the gateway with the same valid hash-chain token and a corrupted signature, inducing verification failures. Since 2026-11-09 the refusal is charged to the chain value, so one fake per value no longer blocks the victim's Pseudo-ID (before that change, four refusals blocked it for 1 second; see above).
    - *Production Mitigation*: Decouple rate-limiting and penalty counters from business Pseudo-IDs. Penalties must target the physical radio source (RF PHY signal strength, MAC layer link index, or antenna arrival angle), preventing an external attacker from weaponizing bad signatures against another vehicle.
 
 4. **SOTIF Perception Gap & Collective Perception Service (CPS)**

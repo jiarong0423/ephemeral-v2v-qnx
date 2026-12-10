@@ -34,7 +34,7 @@ limit for this check is `100 ms`.
 
 ## Trials that are not counted, and the FAIL lines in the logs
 The harness moved the kill moment `400 ms` later every two trials without a limit (`tests/test_j23b_proc.c`, `t_f`).
-In the unmodified set the braked trials are trials `0`-`26` (planned kill moments `1800`-`7100 ms`); the first kill after the vehicle had left the segment is trial `21` (`after_exit`, trials `21`-`30`), and trials `25`-`49` plan a kill from `8200 ms`, after the 8 s trial window. Of the 500
+In the unmodified set (24 braked per boot) the braked trials are `0`-`20`, `22`, `24` and `26` (planned kill moments `1800`-`7100 ms`); the kill came after the vehicle had left the segment (`after_exit`) in trials `21`, `23`, `28` and `30`; and trials `25`, `27`, `29` and `31`-`49` plan a kill from `8300 ms`, after the 8 s trial window. Of the 500
 planned kill trials in both rows and both sets: `285` braked, `32` killed the gate after the vehicle had left
 (no brake needed), `176` never killed the gate (planned moment after the 8 s window), `7` (expiry row)
 left the segment `40` to `160 ms` after the kill, before the `390 ms`-plus expiry brake could act. The CSV column `class` records which.
