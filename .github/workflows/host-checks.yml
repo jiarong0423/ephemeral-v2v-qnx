@@ -17,14 +17,23 @@ defaults:
 
 jobs:
   host-checks:
-    runs-on: macos-latest   # README says verified on macOS arm64
+    name: host-checks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: OpenSSL 3 (the Makefile looks for it under Homebrew)
+      - name: OpenSSL 3 headers (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev
+      - name: OpenSSL 3 (macOS; the Makefile looks for it under Homebrew)
+        if: runner.os == 'macOS'
         run: |
           brew list openssl@3 >/dev/null 2>&1 || brew install openssl@3
           echo "OPENSSL_PREFIX=$(brew --prefix openssl@3)" >> "$GITHUB_ENV"
