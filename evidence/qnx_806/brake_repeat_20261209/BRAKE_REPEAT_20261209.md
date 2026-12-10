@@ -17,7 +17,7 @@ Result over the `class = braked` trials of both sets (`trials_all_*.csv`; statis
 CSV files with `python3 pool_stats.py --dir . --out /dev/stdout`; the CSV files are rebuilt from the logs with
 `python3 summarize.py --evidence . --out <dir>`):
 
-| row | kills | median | p95 | p99 | worst | over 10 ms | to safe state (min / median / max) |
+| row | kills | median | p95 | p99 | worst observed | over 10 ms | to safe state (min / median / max) |
 |---|---|---|---|---|---|---|---|
 | `gate_kill` (death watch on) | 146 of 146 braked | 4.5 ms | 9 ms | 11 ms | 12 ms | 2 | 288 / 302 / 311 ms |
 | `gate_kill_expiry` (death watch off) | 139 of 139 braked | 448 ms | 492 ms | 498 ms | 499 ms | 139 | 489 / 542 / 604 ms |
@@ -26,15 +26,15 @@ By detection path (`death_how` column): kernel disconnect pulse `coiddeath` 114 
 failed poll `esrch` 32 kills, median 2 ms, worst 4 ms (the gate is already gone when the next poll is sent).
 The overall median of 4.5 ms mixes the two; the kernel-pulse path alone has a median of 6 ms.
 
-`0` entries without a permit in every trial of all six boots (also those not counted as braked).
-Ratios: `99.6` at the median (`448 / 4.5`), `32.5` worst over best (`390 / 12`).
+`0` entries without a permit in every trial of all six boots (also those not counted as braked). `entries_without_permit` counts a vehicle that enters the segment without a valid permit at the last point where it could still stop before the line (the actuation process's own counter and an independent oracle in `j24c/qnx_target/tests/j23b_world.h`); a vehicle that passed that point with a valid permit and crossed the line after the permit was revoked is counted as `committed_then_revoked` instead (`8` of the `146`).
+Ratios: `99.6` at the median (`448 / 4.5`), `32.5` fastest expiry brake over slowest gate-death brake (`390 / 12`).
 The detection is polled once per `10 ms` control period (`J23_TICK_MS`), so a death notification waits up to one period
-and the brake then takes up to a few more ms; `11 to 12 ms` is therefore the expected tail, not a fault. The test's own
+and the brake then takes up to a few more ms; `11 to 12 ms` is therefore the expected tail when the loop runs on time, not a fault; it is not an upper bound (stalled loop intervals of `145 ms` and `98 ms` occurred in `full_boot1` and `full_boot4`). The test's own
 limit for this check is `100 ms`.
 
 ## Trials that are not counted, and the FAIL lines in the logs
 The harness moved the kill moment `400 ms` later every two trials without a limit (`tests/test_j23b_proc.c`, `t_f`).
-In the unmodified set (24 braked per boot) the braked trials are `0`-`20`, `22`, `24` and `26` (planned kill moments `1800`-`7100 ms`); the kill came after the vehicle had left the segment (`after_exit`) in trials `21`, `23`, `28` and `30`; and trials `25`, `27`, `29` and `31`-`49` plan a kill from `8300 ms`, after the 8 s trial window. Of the 500
+In the unmodified set (24 braked per boot) the braked trials are `0`-`20`, `22`, `24` and `26` (planned kill moments `1800`-`7100 ms`); the kill came after the vehicle had left the segment (`after_exit`) in trials `21`, `23`, `28` and `30`; and trials `25`, `27`, `29` and `31`-`49` plan a kill from `8200 ms` on (trial `32`: `8200 ms`, the others `8300 ms` and later), after the 8 s trial window. Of the 500
 planned kill trials in both rows and both sets: `285` braked, `32` killed the gate after the vehicle had left
 (no brake needed), `176` never killed the gate (planned moment after the 8 s window), `7` (expiry row)
 left the segment `40` to `160 ms` after the kill, before the `390 ms`-plus expiry brake could act. The CSV column `class` records which.
@@ -73,7 +73,7 @@ Of the `146` gate kills counted as braked, `130` were made after the vehicle had
 (trial `2` of each `full` boot, trials `2` and `20` of each `fixed` boot: the permit was lost after the vehicle had passed its last
 point to stop before the line, and it crossed the line while braking). All `146` braked through the death watch.
 
-| set | trials | median | p95 | worst | over 10 ms |
+| set | trials | median | p95 | worst observed | over 10 ms |
 |---|---|---|---|---|---|
 | crossed before the kill | 130 | 4.0 ms | 9 ms | 12 ms | 2 |
 | not yet crossed, all | 16 | 6.0 ms | 10 ms | 10 ms | 0 |
@@ -81,4 +81,4 @@ point to stop before the line, and it crossed the line while braking). All `146`
 | of which crossed while braking (`ctr` 1) | 8 | 4.5 ms | 10 ms | 10 ms | 0 |
 
 The `1`-ms resolution and the fixed kill schedule apply to both rows. `entries_without_permit` is `0` in all `500` trials of
-the six boots (`250` of them in the expiry row, `139` of those with a kill).
+the six boots (`250` of them in the expiry row, `139` of those counted as braked, `162` with a kill made).

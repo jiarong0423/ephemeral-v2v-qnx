@@ -59,7 +59,7 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 | `~75×` | median expiry ÷ median brake on the kernel-pulse path (`448 / 6`) | `evidence/qnx_806/brake_repeat_20261209/pool_stats.json` |
 | `250 − 146 = 104` | `88` planned kills after the 8 s window (never made), `16` after the vehicle had left (`after_exit`) | `evidence/qnx_806/brake_repeat_20261209/trials_all_full.csv`, `trials_all_fixed.csv`, column `class` |
 | `130` and `16` of the `146` | gate kills made after the vehicle had crossed the entry line, and before it crossed (`8` stopped short, `8` crossed it while braking; all `146` braked) | `[PROC] gate_kill` lines of the six `*.serial.log` files, fields `entries`, `ctr`, `entry_ms`; table at the end of `BRAKE_REPEAT_20261209.md` |
-| `0` entries without a permit in all `500` trials | sum of `entries_without_permit` over both CSV files (includes the `250` expiry-row trials, `139` of them with a kill) | `evidence/qnx_806/brake_repeat_20261209/trials_all_full.csv`, `trials_all_fixed.csv` |
+| `0` entries without a permit in all `500` trials | sum of `entries_without_permit` over both CSV files (includes the `250` expiry-row trials, `139` of them counted as braked and `162` with a kill made; the counter is defined in `BRAKE_REPEAT_20261209.md`) | `evidence/qnx_806/brake_repeat_20261209/trials_all_full.csv`, `trials_all_fixed.csv` |
 | `304–306 ms` | onset-to-safe, same four boots | same four lines |
 | `476–494 ms`; `572–593 ms` | permit-expiry path, onset-to-brake and onset-to-safe, four control-matrix boots (`0.3 m/s` × `476–494 ms` = `14.3–14.8 cm`) | `a1_nopol_qnx_nopol.serial.clean.log:911`, `a2_nopol_qnx_nopol.serial.clean.log:911`, `as1_qnx_secpol.serial.clean.log:912`, `as2_qnx_secpol.serial.clean.log:912` |
 | `10 ms` → `3 mm`; `477 ms` → `14.3 cm` | gate-death braking vs expiry path with the death watch off, at `0.3 m/s` (`0.3 × 0.010 = 0.003 m`; `0.3 × 0.477 = 0.1431 m`) | `as1_qnx_secpol.serial.clean.log:912` |
@@ -97,8 +97,8 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 |---|---|---|
 | `551` scenarios, `224058` messages, `0` violations | external AI corpus (round 1, six external models) | `tools/adversary/RECEIPT.json:2,6-8` (`corpus_files`, `corpus_replay`); `tools/adversary/AUDIT_REPORT.md:16` (Section 2) |
 | `30000` / `30,000` scenarios | independent attacker (`23` themes, seeded generator) | `tools/adversary/AUDIT_REPORT.md:123` (Section 3c(ii)) |
-| `9660353` messages | total messages in the `30000` independent-attacker scenarios (`9.66M` in `README.md:104`) | `tools/adversary/AUDIT_REPORT.md:123` (Section 3c(ii)) |
-| `14334` checks, `0` failures | P-256 ECDSA fault-injection checks (`768` bit positions, replay, key mismatch, order; `14,334` in `README.md:104`) | `tools/adversary/AUDIT_REPORT.md:125` (Section 3c(iii)) |
+| `9660353` messages | total messages in the `30000` independent-attacker scenarios (`9.66M` in `README.md:105`) | `tools/adversary/AUDIT_REPORT.md:123` (Section 3c(ii)) |
+| `14334` checks, `0` failures | P-256 ECDSA fault-injection checks (`768` bit positions, replay, key mismatch, order; `14,334` in `README.md:105`) | `tools/adversary/AUDIT_REPORT.md:125` (Section 3c(iii)) |
 | `1000000` + `20000` + `100000` (`1.12M`), `0` violations | own seeded regression (`mass1` `224627348`, `heavy8` `76199901`, `extra1` `14000000` msgs) | `tools/adversary/AUDIT_REPORT.md:13-15` (Section 2) |
 | `all 14` (`14/14`); `12 of 14` | planted bugs caught: broken code vs intact model (`14`); shared bug in C, Rust & model (`12`, misses `0x200`, `0x800`) | `tools/adversary/AUDIT_REPORT.md:78,97,109,111` (Section 3a–b) |
 | `95 of 551` → `0 disagreements`; `267 of the 551`; `146` → `0` | independent judge on `551` external scenarios (after clarifying four points; poisoned copy `267`); `30,000` attacker state diffs before/after F1 fix | `tools/adversary/AUDIT_REPORT.md:121,123` (Section 3c(i)–(ii)) |
@@ -115,7 +115,7 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 
 | Number | How it is derived | Source |
 |---|---|---|
-| `≥32×` worst-over-best, `~100×` at the median (2026-12-09 repeat); `48–80×` (earlier control-matrix boots only) | expiry-path brake max ÷ gate-death brake max, per boot: `478/6`, `476/8`, `477/10`, `494/8` | `a1_nopol_qnx_nopol.serial.clean.log:911`, `a2_nopol_qnx_nopol.serial.clean.log:911`, `as1_qnx_secpol.serial.clean.log:912`, `as2_qnx_secpol.serial.clean.log:912` |
+| `48–80×` (earlier control-matrix boots only) | expiry-path brake max ÷ gate-death brake max, per boot: `478/6`, `476/8`, `477/10`, `494/8` | `a1_nopol_qnx_nopol.serial.clean.log:911`, `a2_nopol_qnx_nopol.serial.clean.log:911`, `as1_qnx_secpol.serial.clean.log:912`, `as2_qnx_secpol.serial.clean.log:912` |
 | `~2.5–3×` | `p99` without ÷ with the priority guarantee: `29,986/12,010` to `35,974/11,882` | the two `p99` rows above |
 | `0 / 4,224` | `6` refused as started + `4,218` refused after the uid drop | `g23s_qnx_summary.txt:13` |
 | `320,000` case comparisons | `3 × 100,000` (CRC, frame check, agreement) + `4 × 5,000` (state, gateway, votes, silent) | `rc1_qnx_nopol.serial.clean.log:99-117` |
