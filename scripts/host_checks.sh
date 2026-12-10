@@ -12,6 +12,7 @@
 # file under evidence/ and qnx_reg_20261118/, taken at commit c0533a2). If you change published evidence on purpose, regenerate the
 # manifest in the same commit:  git ls-files evidence qnx_reg_20261118 | grep -v MANIFEST_SHA256 | sort | xargs shasum -a 256 > evidence/MANIFEST_SHA256.txt
 # The manifest detects later changes; it does not prove how the original files were produced.
+# scripts/check_claims.py recomputes the brake numbers from the published CSVs and checks that README.md and DEVPOST_DESCRIPTION.md quote them.
 #
 # What passing means: the C and Rust host tests, the clearance report, the audit of the RECORDED QNX secpol serial log
 # and the ground-truth analyzer self-test all behave as the README says. It does not boot QNX and does not re-measure
@@ -70,6 +71,7 @@ step() { # step "name" "bash commands; $L is this step's log file"
 
 step "C host tests" 'make -C qnx_target test; grep -F "ALL PASS (0 failed)" "$L" | grep -vF "SECMEM" >/dev/null; grep -F "SECMEM ALL PASS (0 failed)" "$L" >/dev/null'
 step "Published evidence files unchanged (SHA-256, baseline = this repository state at c0533a2)" 'S="shasum -a 256"; command -v shasum >/dev/null 2>&1 || S=sha256sum; $S -c evidence/MANIFEST_SHA256.txt; (cd evidence/qnx_806/cpu_offline_20261201 && $S -c SHA256SUMS)'
+step "README and Devpost numbers match the published brake CSVs" 'python3 -I scripts/check_claims.py; grep -F "check_claims: ALL GATES PASS" "$L" >/dev/null'
 step "Rust host tests" '(cd rust_port && cargo test); grep -F "16 passed; 0 failed" "$L" >/dev/null'
 step "Clearance report" 'node visualizer/legal_gap_report.mjs; grep -F "RESULT: PASS" "$L" >/dev/null'
 step "Recorded QNX secpol log audit (no QNX)" 'bash scripts/g23_qnx_check.sh evidence/qnx_806/logs/g23s_qnx_secpol.serial.clean.log secpol secure; grep -F "CHECK secpol ALL PASS" "$L" >/dev/null'
