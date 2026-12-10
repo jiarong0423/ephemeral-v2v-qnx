@@ -8,7 +8,7 @@ For claim-by-claim file:line pointers, see [`CLAIMS_INDEX.md`](CLAIMS_INDEX.md) 
 
 ## 1. Per-Scene Simulation Breakdown (`50 cm` Preregistered Clearance)
 
-Host C simulator: our car meeting one simulated human driver (literature model, not calibrated on narrow alleys; preliminary; no hand-shake, no QNX; rerun with `bash b4m4_sim/reproduce.sh headline`). Figures: (`qnx_reg_20261118/effects_by_clr.txt:4,10,13,16,19`, `2026-11-18`; `198,000` runs per arm; `594,000` = three arms × `198,000` at `50 cm`, `qnx_reg_20261118/NOTES_594000.md`; `1,782,000` runs across `50`, `70`, and `100 cm`). Baseline (`A00`): car waits in place, never yields on its own, and requests a take-over after `45 s` (`b4m4_sim/qnx_target/src/v2v_spec2_sim.inc.c:5163`). Rule + borrow-cell map (`A11`): `0.077%`.
+Host C simulator: our car meeting one simulated human driver (assumption informed by published studies, see `docs/RELATED_WORK.md`; not calibrated on narrow alleys; preliminary; no hand-shake, no QNX; rerun with `bash b4m4_sim/reproduce.sh headline`). Figures: (`qnx_reg_20261118/effects_by_clr.txt:4,10,13,16,19`, `2026-11-18`; `198,000` runs per arm; `594,000` = three arms × `198,000` at `50 cm`, `qnx_reg_20261118/NOTES_594000.md`; `1,782,000` runs across `50`, `70`, and `100 cm`). Baseline (`A00`): car waits in place, never yields on its own, and requests a take-over after `45 s` (`b4m4_sim/qnx_target/src/v2v_spec2_sim.inc.c:5163`). Rule + borrow-cell map (`A11`): `0.077%`.
 
 | Scene | Take-Overs: Waiting Baseline → Give-Way Rule | Geometry Provenance (`qnx_reg_20261118/b4m4_registry.tsv`) |
 |---|---|---|

@@ -16,7 +16,7 @@
 | Judging Criterion | Direct Proof |
 |---|---|
 | **Technological Implementation** | Custom `/dev/v2v_ttl` resource manager, `secpol` confinement, `SCHED_FIFO 66/65`, `_PULSE_CODE_COIDDEATH`, `slm` supervision, `TimerDelegate` CPU offlining ([QNX Evidence Table](docs/QNX_EVIDENCE_TABLE.md)) |
-| **Design** | Three-layer fail-closed architecture + 30-second browser walkthrough + one-command host reproduction (`make`, `cargo`, `reproduce.sh`) |
+| **Design** | Three-layer fail-closed architecture + 30-second browser walkthrough + host re-checks you can run yourself (`make`, `cargo`, `reproduce.sh`) |
 | **Potential Impact** | Targets urban single-lane squeezes (`20.7%` of Taipei roads `< 6 m`) with `138 B` / `106 B` brand-agnostic messages of our own, on the cooperation path SAE J3216 / J3186 opened |
 | **Innovation & AI Creativity** | Road entry as a time-bounded microkernel capability; AI agents built the Rust parity port (`0` differences in `320,000` on-target case comparisons) and audited raw logs, while runtime decisions stay `100%` deterministic C & Rust |
 
@@ -64,15 +64,15 @@ When two automated vehicles meet head-on in a single-car street, someone has to 
 | **4. Priority isolation (`SCHED_FIFO 66/65`)** | **`p99` 30.0–36.0 → 11.9–12.0 ms** under competing load (**~2.5–3×** faster) | QNX 8.0.6 decision-to-actuation `p99`, 4 boots (`2 nopol + 2 secpol`) |
 | **5. Two-AV handshake (host sim)** | **38.6% → 0%** take-overs when neither car would give way (all 3 radio modes). Against cars that give way without talking: **40–52%** less reversing (`5.4 m` vs `9–11 m`, 30 m radio) and **15–85 s** sooner in the open alleys (both radio assumptions; `16–84 s` with the 30 m radio) (`M1`/`M3`). **0** collisions or breaches | Host C sim (`2026-12-08` rerun, `50 cm`, `18,000` runs/arm, no QNX). Any yielding habit already gives `0%` take-overs; unlimited-range radio cuts reversing to `1.1 m` and saves `39–68 s` overall (`88–90 s` at blind junction `M2`) |
 | **6. Mode switchover, `slm` recovery & C/Rust parity** | **`p99` 12 ms** (max `20 ms` on `MAP → RETREAT`; `420` switches, `0` unpermitted moves; lease timers scaled `5×` by the test-only `--resv-time-div 5`) · `slm` respawns a killed planner while the gate keeps running · **0 differences in 320,000 case comparisons** across 5 on-target harnesses (`117,431` gateway msgs) | QNX 8.0.6 `HANDSHAKE → MAP → RETREAT` (`secpol`) + `no_std` Rust `staticlib` (`nopol`) |
-| **7. Give-way rule vs. human driver (host sim)\*** | **32.05% → 0.061%** take-overs (**>500×** fewer: `63,453 → 120` per `198,000` runs; `−31.99 pp`) | Host C sim (`50 cm`, `198,000` runs/arm vs. never-yielding `45 s` baseline; 3rd arm rule+map `A11` = `0.077%`; no handshake, no QNX) |
+| **7. Give-way rule vs. human driver (host sim)\*** | **32.05% → 0.061%** take-overs against a car that never yields on its own (`63,453 → 120` per `198,000` runs; `−31.99 pp`) | Host C sim (`50 cm`, `198,000` runs/arm vs. never-yielding `45 s` baseline; 3rd arm rule+map `A11` = `0.077%`; no handshake, no QNX) |
 
-\* *Row 7 only:* all of it is simulation; the human-driver model is taken from the literature and not calibrated on narrow alleys; the numbers are preliminary. Full provenance, `70/100 cm` sweeps, and per-scene tables: [**CLAIMS_INDEX.md**](docs/CLAIMS_INDEX.md) · [**QNX_EVIDENCE_TABLE.md**](docs/QNX_EVIDENCE_TABLE.md) · [**TECHNICAL_APPENDIX.md**](docs/TECHNICAL_APPENDIX.md).
+\* *Row 7 only:* all of it is simulation; the human-driver model is an assumption informed by published studies (see `docs/RELATED_WORK.md`) and not calibrated on narrow alleys; the numbers are preliminary. Full provenance, `70/100 cm` sweeps, and per-scene tables: [**CLAIMS_INDEX.md**](docs/CLAIMS_INDEX.md) · [**QNX_EVIDENCE_TABLE.md**](docs/QNX_EVIDENCE_TABLE.md) · [**TECHNICAL_APPENDIX.md**](docs/TECHNICAL_APPENDIX.md).
 
 ![Quantified Simulation and QNX 8.0.6 Results](visualizer/results_summary.svg)
 
 ---
 
-## 4. Quick Verification (30-Second Judge Path)
+## 4. Quick Verification (30 s in a browser; 1-7 min on a host)
 
 | Tier | Environment & Time | What You Verify |
 |---|---|---|
@@ -81,7 +81,7 @@ When two automated vehicles meet head-on in a single-car street, someone has to 
 | **Tier 3: QNX 8.0.6 cross-build & QEMU boot** | QNX SDP 8.0.6 + QEMU `aarch64le` (`142 s` recorded for the `G23S` QEMU boot; the recipe was not re-run on this redacted public tree, see `docs/TECHNICAL_APPENDIX.md` §5) | Cross-compile the C `G23S` binaries with `qcc`, cross-compile the `no_std` Rust `staticlib` (`build_rust_qnx.sh`), compile `secpol`, pack IFS with `mkqnximage`, boot QEMU including `M5` CPU-offlining ([full C, Rust & M5 recipe](docs/TECHNICAL_APPENDIX.md#5-build-and-boot-on-qnx-806-qemu-aarch64le)) |
 
 ```bash
-# Run from repo root (no QNX licence needed)
+# Run from repo root (no QNX licence needed). All checks below in one go (plus an evidence-checksum check): bash scripts/host_checks.sh  (--full adds the big reruns)
 make -C qnx_target test                  # ALL PASS (0 failed) & SECMEM ALL PASS (0 failed)
 (cd rust_port && cargo test)             # 16 passed; 0 failed
 node visualizer/legal_gap_report.mjs     # RESULT: PASS (>= 50 cm moving-vehicle clearance)

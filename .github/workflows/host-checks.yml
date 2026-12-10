@@ -1,0 +1,32 @@
+# Host-side checks only. Nothing here boots or builds for QNX; the QNX 8.0.6 (QEMU TCG) results in this
+# repository are recorded logs, not CI output. This workflow only installs the tools and runs the same
+# script you run on your own machine:   bash scripts/host_checks.sh
+name: host-checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  host-checks:
+    runs-on: macos-latest   # README says verified on macOS arm64
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: OpenSSL 3 (the Makefile looks for it under Homebrew)
+        run: |
+          brew list openssl@3 >/dev/null 2>&1 || brew install openssl@3
+          echo "OPENSSL_PREFIX=$(brew --prefix openssl@3)" >> "$GITHUB_ENV"
+      - name: Host checks (same script as on a laptop)
+        run: bash scripts/host_checks.sh
