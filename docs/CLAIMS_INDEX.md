@@ -108,10 +108,10 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 | Number | Source as cited |
 |---|---|
 | `20.7%`, `294,081 m`, `1,421,942 m` | `data.gov.tw` dataset `132587`, end of 2025 |
-| `55` written reports | CPUC filing `A.23-09-015`, through `2023-08-07` |
-| `0 of 7` operators | Sen. Edward J. Markey, "Remote Backseat Operators", `2026-03-31` |
+| `55` written reports (no longer printed in the README or the Devpost text) | CPUC filing `A.23-09-015`, through `2023-08-07` |
+| `0 of 7` operators (no longer printed in the README or the Devpost text) | Sen. Edward J. Markey, "Remote Backseat Operators", `2026-03-31` |
 
-## Figures derived on the first screen
+## Figures derived in the README results table
 
 | Number | How it is derived | Source |
 |---|---|---|
@@ -123,4 +123,4 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 | `38.6% → 0%` | take-over, neither car gives way vs. hand-shake; same under all three radio assumptions | `evidence/twoav_20261208/report_main.txt`, `report_radio30.txt`, `report_sight.txt` |
 | `40–52%` less reversing | `541.4 cm` against `908.5–1116.8 cm`, radio within `30 m` | `evidence/twoav_20261208/report_radio30.txt` |
 | `15–85 s` | per-trial median in `M1` and `M3`, both radio assumptions | `evidence/twoav_20261208/report_main.txt`, `report_radio30.txt` |
-| `>500×` fewer (derived only; no longer printed on the first screen) | `63,453 / 120 = 528.8` | `qnx_reg_20261118/NOTES_594000.md:26-27` |
+| `>500×` fewer (derived only; no longer printed in the README) | `63,453 / 120 = 528.8` | `qnx_reg_20261118/NOTES_594000.md:26-27` |

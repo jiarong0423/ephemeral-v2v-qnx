@@ -1,6 +1,6 @@
 # Related work and sources of the simulated human driver
 
-**Status in one line.** Row 7 of the first-screen table pits our give-way rule against one *simulated* human driver. That driver is an assumption informed by the publications below. It is not calibrated, not fitted to any dataset, and not validated on narrow alleys; no trajectory data entered the simulator.
+**Status in one line.** Row 7 of the results table pits our give-way rule against one *simulated* human driver. That driver is an assumption informed by the publications below. It is not calibrated, not fitted to any dataset, and not validated on narrow alleys; no trajectory data entered the simulator.
 
 ## How the simulated driver is built
 
