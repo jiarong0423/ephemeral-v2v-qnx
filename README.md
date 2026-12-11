@@ -15,7 +15,7 @@
 
 | Judging Criterion | Direct Proof |
 |---|---|
-| **Technological Implementation** | Custom `/dev/v2v_ttl` resource manager, `secpol` confinement, `SCHED_FIFO 66/65`, `_PULSE_CODE_COIDDEATH`, `slm` supervision, `TimerDelegate` CPU offlining ([QNX Evidence Table](docs/QNX_EVIDENCE_TABLE.md)) |
+| **Technological Implementation** | Road entry is a time-bounded kernel permit that expires on its own (custom `/dev/v2v_ttl` resource manager): **146/146** gate kills braked (146 of 250 planned), median **4.5 ms**, in QEMU; with `secpol` loaded, root outside the policy was refused 6/6 (no-policy control: root allowed 6/6). Also `SCHED_FIFO 66/65`, `_PULSE_CODE_COIDDEATH`, `slm` supervision, `TimerDelegate` CPU offlining ([QNX Evidence Table](docs/QNX_EVIDENCE_TABLE.md)) |
 | **Design** | Three-layer fail-closed architecture + 30-second browser walkthrough + host re-checks you can run yourself (`make`, `cargo`, `reproduce.sh`) |
 | **Potential Impact** | Targets urban single-lane squeezes (`20.7%` of Taipei roads `< 6 m`) with `138 B` / `106 B` brand-agnostic messages of our own, on the cooperation path SAE J3216 / J3186 opened |
 | **Innovation & AI Creativity** | Road entry as a time-bounded microkernel capability; AI agents built the Rust parity port (`0` differences in `320,000` on-target case comparisons) and audited raw logs, while runtime decisions stay `100%` deterministic C & Rust |
