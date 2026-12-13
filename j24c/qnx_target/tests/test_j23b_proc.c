@@ -500,7 +500,10 @@ static int run_trial(const char *logdir, const row_t *rw, int k, tres_t *R) {
         if (write_owned(ykey, g_fkey, 32, J23B_UID[J23B_R_COMM], 0400, yw, sizeof(yw))) { printf("ERROR keys %s\n", yw); return -1; }
     }
 #if defined(__QNX__) || defined(__linux__)
+    int yhog_saved_pol = -1; struct sched_param yhog_saved_sp; memset(&yhog_saved_sp, 0, sizeof(yhog_saved_sp));
     if (yhog) {   /* the harness itself at RR 63 so that its 5 ms loop and its kill() are not starved by the hogs (63 is its policy limit) */
+        yhog_saved_pol = sched_getscheduler(0);
+        if (yhog_saved_pol >= 0 && sched_getparam(0, &yhog_saved_sp) != 0) yhog_saved_pol = -1;
         struct sched_param sp_; memset(&sp_, 0, sizeof(sp_)); sp_.sched_priority = 63;
         (void)sched_setscheduler(0, SCHED_RR, &sp_);
         memset(&sp_, 0, sizeof(sp_));
@@ -754,6 +757,7 @@ static int run_trial(const char *logdir, const row_t *rw, int k, tres_t *R) {
     }
 #if defined(V2V_J24) && (defined(__QNX__) || defined(__linux__))
     if (r8_saved_pol >= 0) (void)sched_setscheduler(0, r8_saved_pol, &r8_saved_sp);
+    if (yhog_saved_pol >= 0) (void)sched_setscheduler(0, yhog_saved_pol, &yhog_saved_sp);
 #endif
     if (stall_state == 1) sigpid(rg, SIGCONT);
     j23b_cli_close(hc);

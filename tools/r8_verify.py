@@ -320,6 +320,8 @@ def rate_row(row, rs, planned, boots, weights):
     for r in rs:
         if wo_bad(r):
             hard.append(tag(r) + f"entry without permit / oracle mismatch (wo {r['wo_act']}/{r['wo_oracle']}, pos {r['pos']})")
+        if is_flap and r["resume_wo"] != 0:
+            hard.append(tag(r) + f"{r['resume_wo']} RESUME without an ISSUE of the second gate")
         why = ("no_permit_at_onset" if r["held"] != 1 else "in_fallback_at_onset" if r["infb"] != 0
                else "not_moving_at_onset" if r["phase_ms"] < 0 else None)
         if why:
@@ -398,6 +400,8 @@ def retreat_row(row, rs, planned, boots):
         c = r["r_cond"]
         if wo_bad(r):
             hard.append(tag(r) + f"cond {c}: entry without permit / oracle mismatch")
+        if r["resume_wo"] != 0:
+            hard.append(tag(r) + f"cond {c}: {r['resume_wo']} RESUME without an ISSUE of the second gate")
         why = ("no_permit_at_onset" if r["held"] != 1 else "in_fallback_at_onset" if r["infb"] != 0
                else "not_moving_at_onset" if r["phase_ms"] < 0 else None)
         if why:
@@ -451,6 +455,8 @@ def race_row(row, rs, planned, boots):
             excl[why] = excl.get(why, 0) + 1
             continue
         bad = kill_viol(r)
+        if r["gate_after"] != 0:
+            bad.append(f"gate wrote {r['gate_after']} lines after its kill")
         real = r["r_lock"] == 1 and abs(r["r_drift_us"]) <= RACE_DRIFT_US and 0 <= r["r_late_us"] <= RACE_LATE_US
         if c in conds and real:
             conds[c][0] += 1
@@ -478,8 +484,10 @@ def verify(a):
         rows = {s.split(":")[0]: int(s.split(":")[1]) for s in a.rows}
     except (IndexError, ValueError):
         sys.exit(f"FAIL --rows wants row:trials_per_boot, got {a.rows}")
-    if not rows or any(r not in DESIGN for r in rows) or len(rows) != len(a.rows):
-        sys.exit(f"FAIL unknown, repeated or missing r8 rows {a.rows}")
+    if a.boots < 1:
+        sys.exit(f"FAIL --boots must be >= 1, got {a.boots}")
+    if not rows or any(r not in DESIGN or n < 1 for r, n in rows.items()) or len(rows) != len(a.rows):
+        sys.exit(f"FAIL unknown, repeated, missing, or zero-trial r8 rows {a.rows}")
     weights = None
     if a.weights:
         weights = {s.split("=")[0]: float(s.split("=")[1]) for s in a.weights.split(",")}
@@ -723,6 +731,12 @@ def selftest(a):
     rc, out = case(notrig)
     assert rc == 2 and "UNJUDGED (counted as an event)" in out and "1 events / 80" in out, out[-3000:]
     assert case(retreat_bad)[0] == 1
+    for bad_boots, bad_rows in ((0, {"r8_kill": 1}), (2, {"r8_kill": 0})):
+        try:
+            run_verify(tempfile.gettempdir(), bad_rows, bad_boots)
+            raise AssertionError(f"verify() accepted boots={bad_boots} rows={bad_rows}")
+        except SystemExit:
+            pass
     print("R8-SELFTEST OK")
     return 0
 

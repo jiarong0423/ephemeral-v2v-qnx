@@ -17,6 +17,7 @@ Exit: 0 PASS, 1 FAIL, 2 INCONCLUSIVE.   QEMU TCG, relative timings; not a bound,
 """
 import argparse
 import base64
+import os
 import re
 import shutil
 import statistics
@@ -31,7 +32,7 @@ TH = {"agree_ms": 3.0, "agree_share": 0.90, "mismatch_share": 0.10, "harness_bra
 ROW = "gate_kill_traced"
 MARK = {"KILL": ("J24TKILL", 771), "KDON": ("J24TKDON", 774), "DEAD": ("J24TDEAD", 772), "BRAK": ("J24TBRAK", 773)}
 HOME = Path.home()
-DEFAULT_SDP = HOME / ".gemini/antigravity/scratch/qnx806_side2/sdp"
+DEFAULT_SDP = Path(os.environ.get("QNX_SDP", "/opt/qnx800"))
 
 BEGIN = re.compile(r"^KEVDUMP BEGIN tag=(\S+) size=(\d+) raw=(\d+)")
 KD = re.compile(r"^KD (\S+) (\d+) ([0-9a-f]{8}) ([A-Za-z0-9+/=]+)$")
