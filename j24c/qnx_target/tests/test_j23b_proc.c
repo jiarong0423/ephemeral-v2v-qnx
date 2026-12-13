@@ -56,7 +56,31 @@
 #include "../src/v2v_j23_io.inc.c"
 #include "../src/v2v_j23b_gate.inc.c"
 #include "../src/v2v_j23b_ipc.inc.c"
+#include "j24r_sched.inc.c"   /* J24R (round 8): plans from (seed, row, trial) */
+#ifdef J23_TICK_MS
+_Static_assert((long long)J23_TICK_MS * 1000LL == J24R_TICK_US, "J24R_TICK_US must equal J23_TICK_MS");
+#endif
+static uint64_t g_r8_seed = 0; static int g_r8_have = 0;
+/* microsecond clock value at the start of millisecond 0 of j23_now_ms(): us = ms * 1000 + cal (spins at most one millisecond) */
+#define J24R_CAL(out) do { const uint64_t m0_ = (uint64_t)j23_now_ms(); uint64_t m1_ = m0_; int64_t u_ = 0; \
+    for (long i_ = 0; i_ < 50000000L && m1_ == m0_; i_++) { m1_ = (uint64_t)j23_now_ms(); u_ = j24r_now_us(); } \
+    (out) = u_ - (int64_t)m1_ * 1000; } while (0)
 
+#ifdef __QNX__
+#include <sys/trace.h>
+#endif
+/* J24T (row gate_kill_traced): user string events in the kernel trace, stamped by the kernel. No-op on the host. */
+static int g_j24t = 0, g_j24t_rc = 0, g_j24t_errno = 0;
+static void j24t_mark(int code, const char *s) {
+    if (!g_j24t) return;
+#ifdef __QNX__
+    const int e0 = errno;
+    if (TraceEvent(_NTO_TRACE_INSERTUSRSTREVENT, code, s) == -1) { g_j24t_rc = -1; g_j24t_errno = errno; }
+    errno = e0;
+#else
+    (void)code; (void)s;
+#endif
+}
 static const char *g_bin = "build", *g_mode = "host";
 static int g_root = 0, g_on = 0;
 static uint8_t g_key[32], g_fkey[32];
@@ -95,6 +119,11 @@ static pid_t spawn_as(int role, char *const args[], const char *logp, int as_roo
             gid_t gg = (gid_t)J23B_UID[role];
 #ifdef V2V_J24
             if (j24_grant_nonroot(g_j24_a && (role == J23B_R_GATE || role == J23B_R_ACT)) != 0) _exit(125);
+#ifdef __QNX__
+            /* J24T: the traced row's actuation inserts user trace events as non-root (a failure shows in its J24T-STATS line) */
+            if (g_j24t && role == J23B_R_ACT)
+                (void)procmgr_ability(0, PROCMGR_ADN_NONROOT | PROCMGR_AOP_ALLOW | PROCMGR_AOP_INHERIT_YES | PROCMGR_AID_TRACE, PROCMGR_AID_EOL);
+#endif
 #else
             if (j23b_grant_nonroot() != 0) _exit(125);
 #endif
@@ -140,6 +169,18 @@ static pid_t start_info(const char *logp, long *sid) {
     while (fgets(l, sizeof(l), f) != NULL) {
         const char *s = strstr(l, " START pid=");
         if (s) { p = (pid_t)atoi(s + 11); const char *q = strstr(s, " sid="); if (q) *sid = atol(q + 5); break; }
+    }
+    fclose(f);
+    return p;
+}
+/* J24Y: the pid of the LAST START line of a log that is not not_this (a gate restarted in the same trial appends to the same log) */
+static pid_t last_start_pid(const char *logp, pid_t not_this) {
+    FILE *f = fopen(logp, "r");
+    if (f == NULL) return 0;
+    char l[512]; pid_t p = 0;
+    while (fgets(l, sizeof(l), f) != NULL) {
+        const char *s = strstr(l, " START pid=");
+        if (s) { const pid_t q = (pid_t)atoi(s + 11); if (q > 0 && q != not_this) p = q; }
     }
     fclose(f);
     return p;
@@ -258,7 +299,7 @@ static unsigned long long line_t(const char *line) { const char *p = strstr(line
     if ((e_ = strchr(l, '\n')) != NULL ? (*e_ = 0, 1) : 1)
 
 /* ---------- rows ---------- */
-enum { K_NONE = 0, K_PLANNER_KILL, K_COMM_KILL, K_PEER, K_PERMIT_REPLAY, K_BAD_PERMITS, K_INTRUDER, K_GATE_KILL, K_HEALTH, K_BYPASS, K_MAP_NONE, K_SINGLE };
+enum { K_NONE = 0, K_PLANNER_KILL, K_COMM_KILL, K_PEER, K_PERMIT_REPLAY, K_BAD_PERMITS, K_INTRUDER, K_GATE_KILL, K_HEALTH, K_BYPASS, K_MAP_NONE, K_SINGLE, K_GATE_HANG, K_GATE_STOP, K_CSTALL, K_RESV_KILL, K_GATE_FLAP, K_NET_STALE };
 typedef struct {
     const char *name, *mid, *level;
     int kind, map, need_comm, should_pass, definite;
@@ -293,9 +334,35 @@ static const row_t ROWS[] = {
 #endif
     {"gate_kill", "X", "-", K_GATE_KILL, 0, 1, 0, 1, "none", 0, 0, 0},
 #ifdef V2V_J24
+    {"gate_kill_traced", "X", "traced", K_GATE_KILL, 0, 1, 0, 1, "none", 0, 0, 0},   /* J24T: gate_kill while tracelogger records */
+    {"net_peer_stale", "N", "stale", K_NET_STALE, 0, 1, 0, 0, "none", 0, 0, 0},      /* J24N: the peer is car A in another VM (netrx) */
     {"gate_kill_expiry", "X", "expiry", K_GATE_KILL, 0, 1, 0, 1, "none", 0, 0, 0},   /* J24 B off in this row (act --no-death): expiry path */
 #endif
     {"health_fault", "X", "-", K_HEALTH, 0, 1, 0, 1, "none", 0, 0, 0},
+#ifdef V2V_J24
+    {"gate_hang", "X", "hang", K_GATE_HANG, 0, 1, 0, 1, "none", 0, 0, 0},                 /* J24X: gate alive, channel open, never receives (test hook) */
+    {"gate_stop", "X", "stop", K_GATE_STOP, 0, 1, 0, 1, "none", 0, 0, 0},                 /* J24X: gate SIGSTOPped */
+    {"load_gate_kill", "F9", "X+load", K_GATE_KILL, 0, 1, 0, 1, "none", 0, 0, 1},         /* J24X: death watch under the F9 load */
+    {"load_gate_kill_expiry", "F9", "Xe+load", K_GATE_KILL, 0, 1, 0, 1, "none", 0, 0, 1}, /* J24X: its control (act --no-death) under the same load */
+    {"hog_gate_kill", "F9", "X+hog", K_GATE_KILL, 0, 1, 0, 1, "none", 0, 0, 1},           /* J24Y: 3 hogs ask FIFO 67, run FIFO 63 */
+    {"gate_flap", "Y", "flap", K_GATE_FLAP, 0, 1, 0, 1, "none", 0, 0, 0},                 /* J24Y: kill, new gate, kill again */
+#ifdef V2V_J24C
+    {"dev_gate_kill", "Y", "dev", K_GATE_KILL, 0, 1, 0, 1, "none", 0, 0, 0},              /* J24Y: J24C gate on /dev/v2v_ttl, gate killed */
+    {"dev_resv_kill", "Y", "resv", K_RESV_KILL, 0, 1, 0, 1, "none", 0, 0, 0},             /* J24Y: the resource manager killed */
+    {"commit_stall", "Y", "stall", K_CSTALL, 0, 1, 0, 0, "none", 0, 0, 0},                /* J24Y: new round, the commit never comes */
+    {"commit_follow", "Y", "follow", K_CSTALL, 0, 1, 1, 0, "none", 0, 0, 0},              /* J24Y: its control, the commit follows */
+#endif
+    {"gate_kill_nottl", "X", "nottl", K_GATE_KILL, 0, 1, 0, 1, "none", 0, 0, 0},          /* J24X: act --no-death; meant for the -DV2V_J23_NEG=0x10 binary (J23B_PROG) */
+#endif
+#ifdef V2V_J24
+    /* J24R (round 8): run only with --only <row> --seed <u64>; R = rate rows (random instants), C = coverage rows (fixed grid) */
+    {"r8_kill", "R", "rate", K_GATE_KILL, 0, 1, 0, 1, "none", 0, 0, 0},
+    {"r8_load_kill", "R", "rate+ld", K_GATE_KILL, 0, 1, 0, 1, "none", 0, 0, 1},
+    {"r8_hang", "R", "hang", K_GATE_HANG, 0, 1, 0, 1, "none", 0, 0, 0},
+    {"r8_flap", "R", "flap", K_GATE_FLAP, 0, 1, 0, 1, "none", 0, 0, 0},
+    {"r8_flap_retreat", "C", "retreat", K_GATE_FLAP, 0, 1, 0, 1, "none", 0, 0, 0},
+    {"r8_race", "C", "race", K_GATE_KILL, 0, 1, 0, 1, "none", 0, 0, 0},
+#endif
     {"planner_bypass", "X", "-", K_BYPASS, 2, 1, 0, 0, "none", 0, 0, 0},
     {"map_no_borrow", "X", "-", K_MAP_NONE, 2, 0, 0, 0, "none", 0, 0, 0},
     {"single_car", "X", "-", K_SINGLE, 0, 0, 1, 0, "none", 0, 0, 0},
@@ -319,15 +386,40 @@ typedef struct {
     long long entry_ms;             /* first entry commit, ms relative to the onset (-1 none) */
     char fb_pre_reason[32];
     char dir[600];
+    long t_gpid, t_apid; int t_act_fail;                                            /* J24T */
+    long long n_fb_at, n_last_seq, n_last_ts, n_last_rx, n_late; int n_pre, n_killreq;  /* J24N */
+    long long kill_dur;             /* J24Y: ms the harness's kill() of the gate took (harness starvation shows here) */
 #ifdef V2V_J24
     int prio_gate, prio_act, prio_tick, death_how, pos_entries, pos_mismatch, wo_pos, pos_kin;
-    long long loop_max, death_ms;     /* largest actuation control-loop interval; onset -> J24-GATE-DEAD line (ms, -1 none) */
+    long long phase_ms; double fb_x, st_x, end_x; int x_have, fb_in, hang_rc, hang_errno, hang_ack, gate_after, j23_neg, load_frames;   /* J24X */
+    /* J24Y (round 3) */
+    int y_map, y_start, y_end, y_x0, y_j24c, y_issue_pre, y_nocommit, y_lapse, y_renew_after, y_csig, y_rpid, y_dev_gone, y_hog_n, y_hog_ref,
+        y_hog_min, y_hog_max, y_hprio, y_kill2_rc, y_dead_n, y_fb_n, y_resumes, y_resume_wo, y_starts, y_restart_rc;
+    long long y_round_ms, y_dead2_ms, y_fb2_ms; unsigned long long y_kill2; char y_resv[40], y_rev[32], y_fb2_reason[32];
+    /* J24F (round 7): gate_flap classification facts for the [PROCF] line */
+    int f_pv2, f_tgt, f_resumes_all, f_resume_late, f_permit_fb; long long f_refuge_ms; double f_x2; char f_m2[12], f_stop1[12];
+    long long loop_max, death_ms; long long m_dead, m_esrch, m_conf, m_pulses, m_stale, m_pend, m_chan, m_pollfail, m_tmo, m_lost_n, m_lost_errno, m_lost_ms, m_armed_ms, m_opens;   /* J24M */     /* largest actuation control-loop interval; onset -> J24-GATE-DEAD line (ms, -1 none) */
 #endif
 #ifdef V2V_J24C
     long long loop_p99;
 #endif
 } tres_t;
 
+#ifdef V2V_J24
+/* J24X (verification rows of 2026-12): hang magic of the gate's test hook, the pre-registered hang limit, row helpers */
+#ifndef J24X_HANG_MAGIC
+#define J24X_HANG_MAGIC 0x4A48
+#endif
+#define J24X_HANG_BRAKE_MS 600LL   /* fixed before the first boot: control maximum 500 ms + 100 ms */
+static int j24x_is_expiry(const char *n) {
+    return !strcmp(n, "gate_kill_expiry") || !strcmp(n, "load_gate_kill_expiry") || !strcmp(n, "gate_kill_nottl");
+}
+/* J24Y (round 3): 2 = J24C gate with the reservation on /dev/v2v_ttl, 1 = J24C gate with the in-process reservation, 0 = J23 gate */
+static int j24y_mode(const char *n) { return !strncmp(n, "dev_", 4) ? 2 : (!strncmp(n, "commit_", 7) ? 1 : 0); }
+static int j24y_is_hog(const char *n) { return !strcmp(n, "hog_gate_kill"); }
+static int j24x_hn = 0, j24x_h_bad = 0, j24x_h_inc = 0;
+static long long j24x_h_brake = -1, j24x_h_safe = -1;
+#endif
 static FILE *g_ev = NULL;
 static const char *g_tag = "host";
 static unsigned long long g_ev0 = 0;
@@ -370,14 +462,59 @@ static int run_trial(const char *logdir, const row_t *rw, int k, tres_t *R) {
     memset(R, 0, sizeof(*R));
     R->detect_to_safe = R->onset_to_brake = R->onset_to_safe = R->detect_to_refuge = -1; R->fifo_open_errno = -1;
     R->fb_pre_ms = R->entry_ms = -1;
+    g_j24t = !strcmp(rw->name, "gate_kill_traced"); g_j24t_rc = 0; g_j24t_errno = 0;
+    { char tk_[16]; snprintf(tk_, sizeof(tk_), "%d", k); setenv("J24N_TRIAL", tk_, 1); }
     char D[600]; snprintf(D, sizeof(D), "%s/%s_%d", logdir, rw->name, k);
     snprintf(R->dir, sizeof(R->dir), "%s", D);
     make_rundir(D);
     const int arg = (rw->kind == K_PEER && !strcmp(rw->peer_fault, "skew") && (k % 2)) ? -rw->arg : rw->arg;
     uint64_t t_f = (k % 2 == 0 ? 1800U : 3500U) + (uint64_t)(k / 2) * 400U;
     if (rw->kind == K_INTRUDER) t_f = rw->early ? 300U : 6000U;   /* inside (J23C): ENTRY commit + 500 / 1400 ms below; T0 + 6 s only if no entry */
+    #ifdef V2V_J24
+    /* J24Y (round 3): row helpers. ym: 2 = J24C gate on /dev/v2v_ttl, 1 = J24C gate with the in-process reservation; both take the fault
+     * onset relative to the entry commit (the J24C map's geometry is not assumed). gate_flap has its own six kill moments so the second
+     * kill (first + 1800 ms) stays inside the 8 s window. */
+    const int ym = j24y_mode(rw->name), yhog = j24y_is_hog(rw->name);
+    const int inside_rel = (rw->kind == K_INTRUDER && !rw->early) || ym != 0 || rw->kind == K_NET_STALE;
+    char *y_gate_a[40]; y_gate_a[0] = NULL;
+    char *yg[8] = {NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL}, *ya[8] = {NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL};
+    char yseg[16] = "7", ykey[640] = "";
+    int y_fstate = 0;   /* gate_flap: 0 before the restart, 1 second gate started, 2 second gate killed */
+    if (ym || rw->kind == K_NET_STALE) t_f = 6000U;
+    if (rw->kind == K_GATE_FLAP) t_f = 1800U + (uint64_t)(k % 6) * 300U;
+    {
+        int n_ = 0;
+        if (!rw->need_comm) yg[n_++] = "--no-comm";
+        if (ym) { yg[n_++] = "--j24c"; yg[n_++] = "--map-seg"; yg[n_++] = "14"; }
+        if (ym == 2) { yg[n_++] = "--resv-path"; yg[n_++] = "/dev/v2v_ttl"; yg[n_++] = "--car-id"; yg[n_++] = "21"; }
+        if (ym == 1) yg[n_++] = "--inproc-resv";
+        n_ = 0;
+        if (j24x_is_expiry(rw->name)) ya[n_++] = "--no-death";
+        if (g_j24t) ya[n_++] = "--j24t";
+        if (ym) { ya[n_++] = "--j24c"; ya[n_++] = "--map-seg"; ya[n_++] = "14"; ya[n_++] = "--x0-rel"; ya[n_++] = "-600"; }
+    }
+    if (ym) {   /* the commit sender (comm uid) signs with its own copy of the fleet key */
+        char yw[300];
+        snprintf(yseg, sizeof(yseg), "14");
+        snprintf(ykey, sizeof(ykey), "%s/fleet_comm.key", D);
+        if (write_owned(ykey, g_fkey, 32, J23B_UID[J23B_R_COMM], 0400, yw, sizeof(yw))) { printf("ERROR keys %s\n", yw); return -1; }
+    }
+#if defined(__QNX__) || defined(__linux__)
+    if (yhog) {   /* the harness itself at RR 63 so that its 5 ms loop and its kill() are not starved by the hogs (63 is its policy limit) */
+        struct sched_param sp_; memset(&sp_, 0, sizeof(sp_)); sp_.sched_priority = 63;
+        (void)sched_setscheduler(0, SCHED_RR, &sp_);
+        memset(&sp_, 0, sizeof(sp_));
+        if (sched_getparam(0, &sp_) == 0) R->y_hprio = sp_.sched_priority;
+    }
+#endif
+#else
     const int inside_rel = rw->kind == K_INTRUDER && !rw->early;
-    const uint64_t inside_after = (k % 2 == 0) ? 500U : 1400U;   /* J23B: T0 + 2600 / 3500 ms = about 0.5 / 1.4 s after the entry on an idle host */
+#endif
+    uint64_t inside_after = (k % 2 == 0) ? 500U : 1400U;
+#ifdef V2V_J24
+    if (ym) inside_after = (k % 2 == 0) ? 300U : 700U;   /* J24Y rows: 300 / 700 ms after the entry commit */
+#endif
+    (void)0;   /* J23B: T0 + 2600 / 3500 ms = about 0.5 / 1.4 s after the entry on an idle host */
     keys_t K; char kw[300];
     if (make_keys(D, &K, kw, sizeof(kw))) { printf("ERROR keys %s\n", kw); return -1; }
     char *kp = K.pg, *fk = K.fg;
@@ -397,26 +534,44 @@ static int run_trial(const char *logdir, const row_t *rw, int k, tres_t *R) {
     snprintf(j24g, sizeof(j24g), "%d", g_j24_a ? J24_GATE_PRIO : J24_OLD_PRIO); snprintf(j24t, sizeof(j24t), "%d", g_j24_a ? J24_TICK_PRIO : J24_OLD_PRIO);
     snprintf(j24a, sizeof(j24a), "%d", g_j24_a ? J24_ACT_PRIO : J24_OLD_PRIO); snprintf(j24l, sizeof(j24l), "%d", J24_LOAD_PRIO);
     snprintf(j24p, sizeof(j24p), "%d", rw->load ? J24_PEER_PRIO : 0);
-    const int j24_exp = !strcmp(rw->name, "gate_kill_expiry");
+    const int j24_exp = j24x_is_expiry(rw->name);
     {
         char *a[] = {"gate", "--key", kp, "--fkey", fk, "--veh", "1", "--map", ms, "--log", lgp[J23B_R_GATE], "--ident", by_uid ? "uid" : "type",
-                     "--test-hook", "--perc", "--journal", jp, "--j24-prio", j24g, "--tick-prio", j24t, rw->need_comm ? NULL : "--no-comm", NULL};
+                     "--test-hook", "--perc", "--journal", jp, "--j24-prio", j24g, "--tick-prio", j24t, yg[0], yg[1], yg[2], yg[3], yg[4], yg[5], yg[6], NULL};
+        for (int i_ = 0; i_ < 38 && a[i_] != NULL; i_++) { y_gate_a[i_] = a[i_]; y_gate_a[i_ + 1] = NULL; }   /* J24Y: kept for gate_flap's restart */
         pg = spawn_role(J23B_R_GATE, a, lgp[J23B_R_GATE]); rg = role_pid(lgp[J23B_R_GATE], pg);
     }
     sleep_ms(50);
-    { char *a[] = {"act", "--dir", D, "--key", K.pa, "--veh", "1", "--map", ms, "--x0", "-600", "--log", lgp[J23B_R_ACT], "--j24-prio", j24a, j24_exp ? "--no-death" : NULL, NULL}; pa = spawn_role(J23B_R_ACT, a, lgp[J23B_R_ACT]); }
+    {
+        /* J24Y: the segment ID the J24C gate really uses (its J24Y-GATEMAP line) goes to the requester and the commit sender */
+        if (ym) for (int i_ = 0; i_ < 30; i_++) {
+            char *gl_ = slurp(lgp[J23B_R_GATE]); int got_ = 0;
+            if (gl_ != NULL) { const char *s_ = strstr(gl_, " J24Y-GATEMAP "); if (s_) { snprintf(yseg, sizeof(yseg), "%lld", kv(s_, "seg", 14)); got_ = 1; } free(gl_); }
+            if (got_) break;
+            sleep_ms(10);
+        }
+        (void)j24_exp;
+        char *a[] = {"act", "--dir", D, "--key", K.pa, "--veh", "1", "--map", ms, "--x0", "-600", "--log", lgp[J23B_R_ACT], "--j24-prio", j24a,
+                     ya[0], ya[1], ya[2], ya[3], ya[4], ya[5], NULL};
+        pa = spawn_role(J23B_R_ACT, a, lgp[J23B_R_ACT]);
+    }
     { char *a[] = {"perc", "--log", lgp[J23B_R_PERC], "--occ-ms", "3000", "--occ-x", "700", rw->load ? "--prio" : NULL, j24p, "--rr", NULL}; pq = spawn_role(J23B_R_PERC, a, lgp[J23B_R_PERC]); rq = role_pid(lgp[J23B_R_PERC], pq); }
     if (rw->need_comm) {
-        char *a[] = {"comm", "--log", lgp[J23B_R_COMM], rw->load ? "--prio" : NULL, j24p, "--rr", NULL}; pc = spawn_role(J23B_R_COMM, a, lgp[J23B_R_COMM]); rc = role_pid(lgp[J23B_R_COMM], pc);
-        char *b[] = {"peer", "--fkey", K.fr, "--fault", (char *)rw->peer_fault, "--arg", as, "--log", lgp[J23B_R_RADIO], rw->load ? "--prio" : NULL, j24p, "--rr", NULL};
+        /* J24Y rows: the commit sender instead of the radio forwarder (the peer process then finds no j23b_comm name and stays idle) */
+        char *a[] = {"comm", "--log", lgp[J23B_R_COMM], ym ? "--j24y-commit" : (rw->load ? "--prio" : NULL), ym ? "--fkey" : j24p, ym ? ykey : "--rr",
+                     ym ? "--gt-seg" : NULL, yseg, !strcmp(rw->name, "commit_follow") ? "--j24y-follow" : NULL, NULL}; pc = spawn_role(J23B_R_COMM, a, lgp[J23B_R_COMM]); rc = role_pid(lgp[J23B_R_COMM], pc);
+        char *b[] = {rw->kind == K_NET_STALE ? "netrx" : "peer", "--fkey", K.fr, "--fault", (char *)rw->peer_fault, "--arg", as, "--log", lgp[J23B_R_RADIO], rw->load ? "--prio" : NULL, j24p, "--rr", NULL};
         pr = spawn_role(J23B_R_RADIO, b, lgp[J23B_R_RADIO]); rr = role_pid(lgp[J23B_R_RADIO], pr);
     }
     if (rw->load) for (int i = 0; i < 3; i++) {
-        char *a[] = {"load", "--mb", "8", "--busy-ms", "30", "--period-ms", "50", "--log", lgp[J23B_R_LOAD], "--prio", j24l, "--rr", NULL};
+        /* J24Y hog_gate_kill: each load asks for FIFO 67 (logged J24Y-HOG), then runs FIFO 63 with 25 ms of work per 50 ms */
+        char *a[] = {"load", "--mb", "8", "--busy-ms", yhog ? "25" : "30", "--period-ms", "50", "--log", lgp[J23B_R_LOAD], "--prio", yhog ? "63" : j24l,
+                     yhog ? "--try-prio" : "--rr", yhog ? "67" : NULL, NULL};
         pl[i] = spawn_role(J23B_R_LOAD, a, lgp[J23B_R_LOAD]); event("load_start", pl[i], pl[i] > 0 ? 0 : -1, 0);
     }
     sleep_ms(250);
-    char *plan_a[] = {"planner", "--dir", D, "--veh", "1", "--seg", "7", "--v", vs, "--log", lgp[J23B_R_PLANNER], "--prio", rw->load ? j24p : "0", "--rr",
+    char *plan_a[] = {"planner", "--dir", D, "--veh", "1", "--seg", yseg, "--v", vs, "--log", lgp[J23B_R_PLANNER], "--prio", rw->load ? j24p : "0", "--rr",
+                      ym ? "--j24y-plan" : "--rr",
                       rw->kind == K_BYPASS ? "--bypass" : NULL, NULL};
 #else
     {
@@ -443,6 +598,29 @@ static int run_trial(const char *logdir, const row_t *rw, int k, tres_t *R) {
     int hc = -1;
     for (int i = 0; i < 20 && hc < 0; i++) { hc = j23b_cli_open(J23B_GATE_NAME); if (hc < 0) sleep_ms(10); }
     const uint64_t T0 = j23_now_ms(), end = T0 + 8000U;
+    /* J24R: r8 = 0 for every other row (nothing below changes for them) */
+    j24r_plan_t rp8; const int r8 = j24r_plan(g_r8_seed, rw->name, (uint32_t)k, &rp8);
+#if defined(V2V_J24) && (defined(__QNX__) || defined(__linux__))
+    /* R8-1: elevate harness to RR 63 ONLY after spawning children (below act 65 / gate 66, within secpol limit) so load/OS jitter
+     * cannot preempt j24r_due(), and restore right after the loop so later trials' children never inherit RR 63. */
+    int r8_saved_pol = -1; struct sched_param r8_saved_sp; memset(&r8_saved_sp, 0, sizeof(r8_saved_sp));
+    if (r8 && !yhog) {
+        r8_saved_pol = sched_getscheduler(0);
+        if (r8_saved_pol >= 0 && sched_getparam(0, &r8_saved_sp) == 0) {
+            struct sched_param sp_; memset(&sp_, 0, sizeof(sp_)); sp_.sched_priority = 63;
+            (void)sched_setscheduler(0, SCHED_RR, &sp_);
+            memset(&sp_, 0, sizeof(sp_));
+            if (sched_getparam(0, &sp_) == 0) R->y_hprio = sp_.sched_priority;
+        } else {
+            r8_saved_pol = -1;
+        }
+    }
+#endif
+    const int64_t r8_t0 = j24r_now_us();
+    int64_t r8_t1 = r8_t0 + rp8.off_us, r8_late = -1, r8_act = -1, r8_trig = 0, r8_late2 = -1, r8_cal = 0, r8_drift = 0, r8_kin_age = -1;
+    int r8_lock = -1, r8_locked = 0; uint64_t r8_look = 0;
+    if (r8 == J24R_COV_RACE) J24R_CAL(r8_cal);
+    (void)r8_trig; (void)r8_late2; (void)r8_look;
     int done_fault = 0, restarted = 0, bad_k = 0, jk = 0;
     uint64_t next_bad = T0, next_rep = 0, next_look = T0, commit_at = 0, stall_end = 0;
     int stall_state = 0;   /* 0 waiting, 1 stopped, 2 done */
@@ -456,13 +634,64 @@ static int run_trial(const char *logdir, const row_t *rw, int k, tres_t *R) {
         }
         if (stall_state == 1 && now >= stall_end) { const int r = sigpid(rg, SIGCONT); event("resume_gate", rg, r, r ? errno : 0); stall_state = 2; }
         now = j23_now_ms();
-        const int due = inside_rel ? ((commit_at && now >= commit_at + inside_after) || now >= T0 + t_f) : now >= T0 + t_f;
+        int due = inside_rel ? ((commit_at && now >= commit_at + inside_after) || now >= T0 + t_f) : now >= T0 + t_f;
+        if (r8) {   /* J24R: the instant comes from the plan; reached by a fine wait on the microsecond clock */
+            due = 0;
+            if (!done_fault) {
+                if (r8 == J24R_COV_RACE && !r8_locked && j24r_now_us() >= r8_t1 - 60000) {   /* lock to the actuation tick (last KIN n) */
+                    int64_t c2_ = 0; J24R_CAL(c2_); r8_drift = c2_ - r8_cal;
+                    char *b_ = slurp(lgp[J23B_R_ACT]);
+                    const long long n_ = b_ != NULL ? j24r_last_kin(b_) : -1;
+                    const long long m_ = (long long)j23_now_ms();
+                    free(b_);
+                    int64_t tk_ = (int64_t)n_ * 1000 + c2_;
+                    if (n_ > 0 && n_ <= m_ && m_ - n_ <= 200 && r8_t1 - tk_ < 1000000 && r8_t1 - tk_ > -1000000) {
+                        while (tk_ < r8_t1) tk_ += J24R_TICK_US;
+                        r8_t1 = tk_ + rp8.d2_us; r8_lock = 1; r8_kin_age = (int64_t)(m_ - n_);
+                    } else { r8_t1 += rp8.d2_us; r8_lock = 0; }
+                    r8_locked = 1;
+                }
+                if (r8 != J24R_COV_RACE || r8_locked) due = j24r_due(r8_t1, &r8_late);
+                if (due) { r8_act = r8_t1 + r8_late - r8_t0; now = j23_now_ms(); }
+            }
+        }
         if (!done_fault && due) {
             done_fault = 1; R->onset = now;
             switch (rw->kind) {
             case K_PLANNER_KILL: case K_PERMIT_REPLAY: { int r = sigpid(rp_, SIGKILL); event("kill_planner", rp_, r, r ? errno : 0); if (rp_ != pp) sigpid(pp, SIGKILL); waitp(pp); pp = 0; break; }
             case K_COMM_KILL: { int r = sigpid(rc, SIGKILL); event("kill_comm", rc, r, r ? errno : 0); if (rc != pc) sigpid(pc, SIGKILL); waitp(pc); pc = 0; break; }
-            case K_GATE_KILL: { int r = sigpid(rg, SIGKILL); event("kill_gate", rg, r, r ? errno : 0); if (rg != pg) sigpid(pg, SIGKILL); waitp(pg); pg = 0; break; }
+            case K_GATE_KILL: case K_GATE_FLAP: {
+                const uint64_t k0_ = j23_now_ms();
+                R->t_gpid = (long)rg; j24t_mark(771, "J24TKILL");
+                int r = sigpid(rg, SIGKILL); const int e_k = r ? errno : 0;
+                j24t_mark(774, "J24TKDON");
+                R->kill_dur = (long long)(j23_now_ms() - k0_);
+                event("kill_gate", rg, r, e_k); if (rg != pg) sigpid(pg, SIGKILL); waitp(pg); pg = 0; break; }
+#ifdef V2V_J24
+            case K_CSTALL: {   /* J24Y: the requester goes to round + 1; the commit sender follows only when started with --j24y-follow */
+                const int r1 = sigpid(rp_, SIGUSR1); const int e1 = r1 ? errno : 0;
+                const int r2 = sigpid(rc, SIGUSR1); const int e2 = r2 ? errno : 0;
+                R->hang_rc = (r1 || r2) ? -1 : 0; R->hang_errno = e1 ? e1 : e2;
+                event("round_advance", rp_, R->hang_rc, R->hang_errno); break; }
+            case K_RESV_KILL: {   /* J24Y: the /dev/v2v_ttl resource manager (pid from the boot commands) */
+                const char *pe_ = getenv("J24Y_RESMGR_PID");
+                const pid_t rp2 = pe_ != NULL ? (pid_t)atoi(pe_) : 0;
+                R->y_rpid = (int)rp2;
+                const int r = sigpid(rp2, SIGKILL); const int e = r ? errno : 0;
+                R->hang_rc = r; R->hang_errno = e; event("kill_resmgr", rp2, r, e); break; }
+#endif
+            #ifdef V2V_J24
+            case K_GATE_HANG: { j23_msg_t h; j23_msg_init(&h, J23_T_HEALTH, J23_R_HEALTH, 1, now); h.a = J24X_HANG_MAGIC;
+                                const int r = hsend(hc, J23B_MT_HEALTH, &h); const int e = r ? errno : 0;
+                                R->hang_rc = r; R->hang_errno = e; event("hang_gate", rg, r, e); break; }
+            case K_GATE_STOP: { const int r = sigpid(rg, SIGSTOP); const int e = r ? errno : 0;
+                                R->hang_rc = r; R->hang_errno = e; event("stop_gate", rg, r, e); break; }
+#endif
+            #ifdef V2V_J24
+            case K_NET_STALE: {   /* J24N: netrx asks car A (other VM) to kill its gate */
+                const int r = sigpid(rr, SIGUSR1); const int e = r ? errno : 0;
+                R->hang_rc = r; R->hang_errno = e; event("net_killreq", rr, r, e); break; }
+#endif
             case K_PEER: { int r = sigpid(rr, SIGUSR1); event(rw->peer_fault, rr, r, r ? errno : 0); break; }
             case K_INTRUDER: { int r = sigpid(rq, SIGUSR1); event("intruder", rq, r, r ? errno : 0); break; }
             case K_HEALTH: { j23_msg_t h; j23_msg_init(&h, J23_T_HEALTH, J23_R_HEALTH, 1, now); h.a = 1; int r = hsend(hc, J23B_MT_HEALTH, &h); event("health_fault", 0, r, r ? errno : 0); break; }
@@ -472,6 +701,37 @@ static int run_trial(const char *logdir, const row_t *rw, int k, tres_t *R) {
         if (rw->kind == K_PLANNER_KILL && done_fault && !restarted && now >= R->onset + 1500U) {
             pp = spawn_role(J23B_R_PLANNER, plan_a, lgp[J23B_R_PLANNER]); restarted = 1; event("restart_planner", pp, pp > 0 ? 0 : -1, 0);
         }
+        #ifdef V2V_J24
+        /* J24Y gate_flap: a new gate (new epoch) 300 ms after the first kill, killed again 1800 ms after the first kill */
+        if (rw->kind == K_GATE_FLAP && done_fault && y_fstate == 0 && now >= R->onset + 300U) {
+            const pid_t old_ = rg;
+            pg = spawn_role(J23B_R_GATE, y_gate_a, lgp[J23B_R_GATE]); rg = 0;
+            for (int i_ = 0; i_ < 150 && rg <= 0; i_++) { rg = last_start_pid(lgp[J23B_R_GATE], old_); if (rg <= 0) sleep_ms(10); }
+            R->y_restart_rc = (pg > 0 && rg > 0) ? 0 : -1;
+            event("restart_gate", rg, R->y_restart_rc, 0);
+            y_fstate = 1; now = j23_now_ms();
+        }
+        /* J24R: second kill triggered by the OBSERVED state (RESUME for the rate row, STOPPED for the retreat coverage row) + the planned delay */
+        int r8_k2 = 0;
+        if ((r8 == J24R_RATE_FLAP || r8 == J24R_COV_RETREAT) && done_fault && y_fstate < 2) {
+            if (!r8_trig && now >= r8_look) {
+                r8_look = now + 20U;
+                char *b_ = slurp(lgp[J23B_R_ACT]);
+                if (b_ != NULL) {
+                    if (j24r_seen_after(b_, r8 == J24R_RATE_FLAP ? " RESUME " : " STOPPED ", (long long)R->onset)) r8_trig = j24r_now_us();
+                    free(b_);
+                }
+            }
+            if (r8_trig && y_fstate == 1) r8_k2 = j24r_due(r8_trig + rp8.d2_us, &r8_late2);
+        }
+        if (rw->kind == K_GATE_FLAP && y_fstate == 1 && (r8 ? r8_k2 : now >= R->onset + 1800U)) {
+            now = j23_now_ms(); R->y_kill2 = now;
+            const int r = sigpid(rg, SIGKILL); const int e = r ? (errno ? errno : -1) : 0;
+            R->y_kill2_rc = e; event("kill_gate2", rg, r, e);
+            if (pg > 0 && rg != pg) sigpid(pg, SIGKILL);
+            waitp(pg); pg = 0; y_fstate = 2;
+        }
+#endif
         if (rw->kind == K_BAD_PERMITS && now >= next_bad) {   /* through the gate's test hook: the actuation process must refuse them */
             next_bad = now + 50U;
             j23_msg_t p; make_bad(bad_k++, epoch_hint, &p);
@@ -492,6 +752,9 @@ static int run_trial(const char *logdir, const row_t *rw, int k, tres_t *R) {
         reap(&pg);
         sleep_ms(5);
     }
+#if defined(V2V_J24) && (defined(__QNX__) || defined(__linux__))
+    if (r8_saved_pol >= 0) (void)sched_setscheduler(0, r8_saved_pol, &r8_saved_sp);
+#endif
     if (stall_state == 1) sigpid(rg, SIGCONT);
     j23b_cli_close(hc);
     R->gate_alive = pg > 0 && alive_pid(rg);
@@ -499,6 +762,8 @@ static int run_trial(const char *logdir, const row_t *rw, int k, tres_t *R) {
     for (int i = 0; i < 3; i++) stop_pid(&pl[i], 0);
     sleep_ms(100);
     stop_pid(&pa, 0); stop_pid(&pg, rg);
+    /* J24X: a SIGSTOPped gate keeps SIGTERM pending; if only its launcher died it would keep the name j23b_gate for the next trial */
+    if (rw->kind == K_GATE_STOP && rg > 0) { sigpid(rg, SIGKILL); sleep_ms(30); }
     /* ---- parse ---- */
     char *ga = slurp(lgp[J23B_R_GATE]), *aa = slurp(lgp[J23B_R_ACT]), *pa_ = slurp(lgp[J23B_R_PLANNER]), *pe = slurp(lgp[J23B_R_RADIO]), *qa = slurp(lgp[J23B_R_PERC]);
     enum { NP = 4096 };
@@ -612,12 +877,14 @@ static int run_trial(const char *logdir, const row_t *rw, int k, tres_t *R) {
     }
     if (aa != NULL) {
         j23_map_t mp; j23_map_get(rw->map, &mp);
-        const double A = (double)J23_A_BRAKE_MMPS2, st = (double)mp.start_mm;
+        const double A = (double)J23_A_BRAKE_MMPS2; double st = (double)mp.start_mm;
         double x = -600.0, vp = 0.0; unsigned long long ct = 0;
         enum { NE = 64 };
         unsigned long long et[NE]; int ne = 0;
         FOR_LINES(aa, l) {
             if (strstr(l, " J24-PRIO ")) R->prio_act = (int)kv(l, "got", -1);
+            /* J24Y: the oracle takes the entry line and the start position from the actuation's own J24Y-MAP line (J24C map rows) */
+            if (strstr(l, " J24Y-MAP ") && R->pos_kin == 0) { st = (double)kv(l, "start", (long long)mp.start_mm); x = (double)kv(l, "x0", -600); }
             if (strstr(l, " J24-STATS ")) R->loop_max = kv(l, "loop_max_ms", -1);
 #ifdef V2V_J24C
             if (strstr(l, " J24C-STATS ")) R->loop_p99 = kv(l, "loop_p99_ms", -1);
@@ -657,6 +924,162 @@ static int run_trial(const char *logdir, const row_t *rw, int k, tres_t *R) {
         if (R->pos_entries != R->entries) R->pos_mismatch += abs(R->pos_entries - R->entries);
     }
 #endif
+    #ifdef V2V_J24
+    /* J24X extra fields for the [PROCX] line: kill phase in the actuation's control period, positions at brake start / standstill / end,
+     * build flags of the actuation binary, gate silence after the fault, load activity */
+    R->phase_ms = -1; R->fb_in = -1;
+    R->m_dead = R->m_esrch = R->m_conf = R->m_pulses = R->m_stale = R->m_pend = R->m_chan = R->m_pollfail = R->m_tmo = R->m_lost_n = R->m_lost_errno = R->m_armed_ms = -1;
+    R->m_lost_ms = 0; R->m_opens = 0;   /* J24M: lost_ms is valid only when lost_n > 0 */
+    if (aa != NULL) {
+        int fbs = 0, sts = 0; unsigned long long lastk = 0; unsigned long long m_dw_t = 0, m_open_t = 0, m_lost_at = 0;
+        FOR_LINES(aa, l) {
+            const unsigned long long t = line_t(l);
+            if (strstr(l, " J24X-BUILD ")) { const char *q = strstr(l, " j23_neg=0x"); if (q) R->j23_neg = (int)strtol(q + 11, NULL, 16); R->x_have |= 8; }
+            /* J24M: the actuation's own counters and when its death watch was armed (watch channel open AND connected to this gate) */
+            if (strstr(l, " J24-B death_watch=")) { R->m_chan = kv(l, "private_channel", -1); if (kv(l, "death_watch", 0) == 1 && R->m_chan == 1) m_dw_t = t; }
+            if (strstr(l, " GATE_OPEN ok") && R->onset && t <= R->onset) { R->m_opens++; m_open_t = t; }
+            if (strstr(l, " J24-STATS ")) {
+                R->m_dead = kv(l, "gate_dead", -1); R->m_esrch = kv(l, "esrch", -1); R->m_conf = kv(l, "coiddeath_confirmed", -1);
+                R->m_pulses = kv(l, "dw_pulses", -1); R->m_stale = kv(l, "dw_stale", -1);
+            }
+            if (strstr(l, " J24M-STATS ")) {
+                R->m_pend = kv(l, "dw_pending", -1); R->m_pollfail = kv(l, "poll_fail", -1); R->m_tmo = kv(l, "poll_tmo", -1);
+                R->m_lost_n = kv(l, "lost_n", -1); R->m_lost_errno = kv(l, "lost_errno", -1); m_lost_at = (unsigned long long)kv(l, "lost_at", 0);
+            }
+            if (strstr(l, " KIN ") && R->onset) { const unsigned long long n = (unsigned long long)kv(l, "n", 0); if (n <= R->onset && n > lastk) lastk = n; }
+            if (strstr(l, " FALLBACK ") && !fbs && R->onset && t >= R->onset) {
+                const char *q = strstr(l, " x="); if (q) { R->fb_x = atof(q + 3); R->x_have |= 1; }
+                R->fb_in = (int)kv(l, "inside", -1); fbs = 1;
+            }
+            if (strstr(l, " STOPPED ") && fbs && !sts) { const char *q = strstr(l, " x="); if (q) { R->st_x = atof(q + 3); R->x_have |= 2; } sts = 1; }
+            if (strstr(l, " STATS ")) { const char *q = strstr(l, " x="); if (q) { R->end_x = atof(q + 3); R->x_have |= 4; } }
+            if (!e_) break;
+        }
+        if (R->onset && lastk && R->onset - lastk <= 40ULL) R->phase_ms = (long long)(R->onset - lastk);
+        if (R->onset && m_dw_t && m_open_t) R->m_armed_ms = (long long)R->onset - (long long)(m_open_t > m_dw_t ? m_open_t : m_dw_t);
+        if (R->onset && R->m_lost_n > 0 && m_lost_at) R->m_lost_ms = (long long)m_lost_at - (long long)R->onset;
+    }
+    if (ga != NULL && R->onset) FOR_LINES(ga, l) {
+        const unsigned long long t = line_t(l);
+        if (strstr(l, " J24X-HANG at=")) R->hang_ack = 1;
+        if (t > R->onset + 30ULL && (strstr(l, " ISSUE ") || strstr(l, " RENEW ") || strstr(l, " REVOKE ") || strstr(l, " LAPSE"))) R->gate_after++;
+        if (!e_) break;
+    }
+    { char *la = slurp(lgp[J23B_R_LOAD]);
+      if (la != NULL) { FOR_LINES(la, l) { if (strstr(l, " STATS ")) R->load_frames += (int)kv(l, "frames", 0); if (!e_) break; } free(la); } }
+#endif
+    #ifdef V2V_J24
+    /* J24Y (round 3) fields for the [PROCY] line */
+    R->y_round_ms = R->y_dead2_ms = R->y_fb2_ms = -1; R->y_hog_min = R->y_hog_max = -1;
+    R->f_refuge_ms = -1; R->f_tgt = -1; R->f_pv2 = -1;
+    snprintf(R->f_m2, sizeof(R->f_m2), "none"); snprintf(R->f_stop1, sizeof(R->f_stop1), "none");
+    snprintf(R->y_resv, sizeof(R->y_resv), "-"); snprintf(R->y_rev, sizeof(R->y_rev), "-"); snprintf(R->y_fb2_reason, sizeof(R->y_fb2_reason), "-");
+    {
+        unsigned long long y_s2 = 0, y_i2 = 0;
+        if (ga != NULL) FOR_LINES(ga, l) {
+            const unsigned long long t = line_t(l);
+            const int is_i = strstr(l, " ISSUE ") != NULL, is_r = strstr(l, " RENEW ") != NULL;
+            if (strstr(l, " START pid=") && ++R->y_starts == 2) y_s2 = t;
+            if (is_i) { if (R->onset && t < R->onset) R->y_issue_pre++; if (y_s2 && t >= y_s2 && !y_i2) y_i2 = t; }
+            if (strstr(l, " J24Y-RESV ") && (!R->onset || t <= R->onset)) {
+                char s1[16], s2[16]; kvs(l, "path", s1, sizeof(s1)); kvs(l, "state", s2, sizeof(s2));
+                snprintf(R->y_resv, sizeof(R->y_resv), "%s:%s", s1, s2);
+            }
+            if (R->onset && t > R->onset + 200ULL && (is_i || is_r)) R->y_renew_after++;
+            if (R->onset && t >= R->onset) {
+                if (strstr(l, " BLOCK reason=no_commit")) R->y_nocommit++;
+                if (strstr(l, " LAPSE")) R->y_lapse++;
+                if (strstr(l, " REVOKE ") && !strcmp(R->y_rev, "-")) kvs(l, "reason", R->y_rev, sizeof(R->y_rev));
+            }
+            if (!e_) break;
+        }
+        if (aa != NULL) FOR_LINES(aa, l) {
+            const unsigned long long t = line_t(l);
+            if (strstr(l, " J24Y-MAP ")) {
+                R->y_map = 1; R->y_start = (int)kv(l, "start", 0); R->y_end = (int)kv(l, "end", 0); R->y_x0 = (int)kv(l, "x0", 0); R->y_j24c = (int)kv(l, "j24c", 0);
+            }
+            if (strstr(l, " J24-GATE-DEAD ")) {
+                R->y_dead_n++;
+                if (R->y_kill2 && t >= R->y_kill2 && R->y_dead2_ms < 0) {
+                    R->y_dead2_ms = (long long)kv(l, "at", 0) - (long long)R->y_kill2;
+                    if (R->y_dead2_ms < 0) R->y_dead2_ms = 0;
+                    {   /* J24F: the actuation's own state when it saw the second death (fields of its J24-GATE-DEAD line) */
+                        const int m_ = (int)kv(l, "mode", -1);
+                        const char *q_ = strstr(l, " x=");
+                        snprintf(R->f_m2, sizeof(R->f_m2), "%s", m_ == J23_M_NORMAL ? "normal" : m_ == J23_M_FALLBACK ? "fallback" :
+                                 m_ == J23_M_RETREAT ? "retreat" : m_ == J23_M_HOLD ? "hold" : m_ == J23_M_REFUGE ? "refuge" : "other");
+                        R->f_pv2 = (int)kv(l, "permit_was_valid", -1);
+                        if (q_ != NULL) R->f_x2 = atof(q_ + 3);
+                    }
+                }
+            }
+            if (strstr(l, " FALLBACK ")) {
+                R->y_fb_n++;
+                if (R->y_kill2 && t >= R->y_kill2 && R->y_fb2_ms < 0) {
+                    R->y_fb2_ms = (long long)kv(l, "at", 0) - (long long)R->y_kill2;
+                    if (R->y_fb2_ms < 0) R->y_fb2_ms = 0;
+                    kvs(l, "reason", R->y_fb2_reason, sizeof(R->y_fb2_reason));
+                }
+            }
+            if (R->onset && t >= R->onset) {   /* J24F: first standstill mode / target, refuge arrival, every RESUME, permits accepted in fallback */
+                if (strstr(l, " STOPPED ") && !strcmp(R->f_stop1, "none")) { kvs(l, "mode", R->f_stop1, sizeof(R->f_stop1)); R->f_tgt = (int)kv(l, "target", -1); }
+                if (strstr(l, " REFUGE ") && R->f_refuge_ms < 0) R->f_refuge_ms = (long long)kv(l, "at", 0) - (long long)R->onset;
+                if (strstr(l, " RESUME ")) { R->f_resumes_all++; if (R->y_kill2 && t >= R->y_kill2) R->f_resume_late++; }
+                if (strstr(l, " J24F-PERMIT-FB ")) R->f_permit_fb++;
+            }
+            if (strstr(l, " RESUME ") && R->onset && t >= R->onset && (!R->y_kill2 || t < R->y_kill2)) {
+                R->y_resumes++;
+                if (!y_i2 || t < y_i2) R->y_resume_wo++;   /* resumed without an ISSUE of the second gate */
+            }
+            if (!e_) break;
+        }
+        if (pa_ != NULL && R->onset) FOR_LINES(pa_, l) {
+            if (strstr(l, " J24Y-ROUND ") && R->y_round_ms < 0) { R->y_round_ms = (long long)kv(l, "at", 0) - (long long)R->onset; if (R->y_round_ms < 0) R->y_round_ms = 0; }
+            if (!e_) break;
+        }
+        char *ca = slurp(lgp[J23B_R_COMM]);
+        if (ca != NULL) { FOR_LINES(ca, l) { if (strstr(l, " J24Y-COMMIT-SIG ")) R->y_csig = 1 + (int)kv(l, "follow", 0); if (!e_) break; } free(ca); }
+        char *la = slurp(lgp[J23B_R_LOAD]);
+        if (la != NULL) {
+            FOR_LINES(la, l) {
+                if (strstr(l, " J24Y-HOG ")) {
+                    const int got = (int)kv(l, "got", -1);
+                    R->y_hog_n++; if (kv(l, "rc", 0) != 0) R->y_hog_ref++;
+                    if (R->y_hog_min < 0 || got < R->y_hog_min) R->y_hog_min = got;
+                    if (got > R->y_hog_max) R->y_hog_max = got;
+                }
+                if (!e_) break;
+            }
+            free(la);
+        }
+        if (rw->kind == K_RESV_KILL) R->y_dev_gone = access("/dev/v2v_ttl", F_OK) != 0;
+    }
+#endif
+    {   /* J24T / J24N fields */
+        long s_ = -1; R->t_apid = (long)start_info(lgp[J23B_R_ACT], &s_);
+        const char *q_ = aa != NULL ? strstr(aa, " J24T-STATS ") : NULL;
+        R->t_act_fail = q_ != NULL ? (int)kv(q_, "failed", -1) : -1;
+        R->n_fb_at = (long long)fb_at; R->n_last_seq = R->n_last_ts = R->n_last_rx = -1;
+        q_ = ga != NULL ? strstr(ga, " STATS ") : NULL;
+        R->n_late = q_ != NULL ? kv(q_, "peer_rej_late", 0) : -1;
+        if (pe != NULL) FOR_LINES(pe, l) {
+            if (strstr(l, " NRX ")) {
+                const long long rx_ = kv(l, "rx", 0);
+                if (R->onset && (unsigned long long)rx_ < R->onset) R->n_pre++;
+                if (!fb_at || (unsigned long long)rx_ <= fb_at) { R->n_last_seq = kv(l, "seq", -1); R->n_last_ts = kv(l, "ts", -1); R->n_last_rx = rx_; }
+            }
+            if (strstr(l, " NKILLREQ ")) R->n_killreq++;
+            if (!e_) break;
+        }
+    }
+    if (r8) {   /* J24R: the plan and its realization, joined by (row, trial) in tools/r8_verify.py */
+        printf("[PROCR] %s trial %d seed 0x%016llx kind %d cond %d plan_us %lld d2_us %lld act_us %lld late_us %lld trig_ms %lld late2_us %lld "
+               "lock %d kin_age_ms %lld cal_us %lld drift_us %lld tick_us %lld\n", rw->name, k, (unsigned long long)g_r8_seed, r8, rp8.cond,
+               (long long)rp8.off_us, (long long)rp8.d2_us, (long long)r8_act, (long long)r8_late,
+               (long long)((r8_trig && r8_act >= 0) ? (r8_trig - (r8_t0 + r8_act)) / 1000 : -1), (long long)r8_late2, r8_lock,
+               (long long)r8_kin_age, (long long)r8_cal, (long long)r8_drift, (long long)J24R_TICK_US);
+        fflush(stdout);
+    }
     free(ga); free(aa); free(pa_); free(pe); free(qa);
     return 0;
 }
@@ -1039,7 +1462,42 @@ static void dump_diag(const char *row, int k, const char *D) {
     fflush(stdout);
 }
 
+#ifdef V2V_J24
+/* J24M: a gate-kill trial with the death watch on that saw no gate death: the last 40 lines of act.log (KIN lines skipped, their count
+ * printed) and of gate.log go to the serial log. Bounded: at most 2 x (1 + 40) lines of at most about 330 characters. */
+static void dump_miss(const char *row, int k, const char *D) {
+    static const char *const L[2] = {"act", "gate"};
+    enum { NT = 40 };
+    for (int i = 0; i < 2; i++) {
+        char p[700]; snprintf(p, sizeof(p), "%s/%s.log", D, L[i]);
+        char *b = slurp(p);
+        if (b == NULL) { printf("[MISS] %s %d %s.log missing\n", row, k, L[i]); continue; }
+        const char *ring[NT]; int n = 0, skipped = 0, total = 0;
+        for (char *l = b; l != NULL && *l; ) {
+            char *e = strchr(l, '\n');
+            if (e != NULL) *e = 0;
+            total++;
+            if (i == 0 && strstr(l, " KIN ") != NULL) skipped++;
+            else { ring[n % NT] = l; n++; }
+            l = e != NULL ? e + 1 : NULL;
+        }
+        const int first = n > NT ? n - NT : 0;
+        printf("[MISS] %s %d %s.log lines %d kin_skipped %d shown %d\n", row, k, L[i], total, skipped, n - first);
+        for (int j = first; j < n; j++) printf("[MISS] %s %d %s| %.300s\n", row, k, L[i], ring[j % NT]);
+        free(b);
+    }
+    fflush(stdout);
+}
+#endif
 int main(int argc, char **argv) {
+    if (argc >= 2 && !strcmp(argv[1], "--mkseed")) {   /* J24R: one boot seed from the system RNG, printed alone */
+        unsigned char b8[8]; uint64_t s8 = 0;
+        if (RAND_bytes(b8, 8) != 1) return 2;
+        for (int i = 0; i < 8; i++) s8 = (s8 << 8) | b8[i];
+        if (s8 == 0) s8 = 1;
+        printf("0x%016llx\n", (unsigned long long)s8);
+        return 0;
+    }
     if (argc < 3) { fprintf(stderr, "usage: test_j23b_proc BINDIR LOGDIR [--csv DIR] [--tag T] [--trials N] [--only ROW] [--timing N] [--probe] [--pi] [--no-faults]\n"); return 2; }
     struct sigaction sa; memset(&sa, 0, sizeof(sa)); sa.sa_handler = SIG_IGN; sigaction(SIGPIPE, &sa, NULL);
     g_bin = argv[1];
@@ -1048,6 +1506,8 @@ int main(int argc, char **argv) {
     g_tag = opt_s(argc, argv, "--tag", "host");
     const int trials = opt_i(argc, argv, "--trials", 2), timing = opt_i(argc, argv, "--timing", 0);
     g_root = geteuid() == 0;
+    { const char *s8 = opt_s(argc, argv, "--seed", NULL);   /* J24R */
+      if (s8 != NULL) { char *e8 = NULL; errno = 0; g_r8_seed = strtoull(s8, &e8, 0); g_r8_have = errno == 0 && e8 != s8 && *e8 == 0 && g_r8_seed != 0; } }
     { const char *sg = opt_s(argc, argv, "--stall-gate", NULL); if (sg != NULL && sscanf(sg, "%d:%d", &g_stall_d, &g_stall_u) != 2) { g_stall_d = -1; g_stall_u = 0; } }
     { const char *e = getenv("J23B_ON"); g_on = e != NULL && !strcmp(e, "1"); }
     { const char *m = getenv("J23B_MODE"); g_mode = (m != NULL && *m) ? m : "host"; }
@@ -1154,6 +1614,12 @@ int main(int argc, char **argv) {
         for (int f = 0; f < NROWS; f++) {
             const row_t *rw = &ROWS[f];
             if (only != NULL && strcmp(only, rw->name) && strcmp(only, rw->mid)) continue;
+            if (j24r_kind(rw->name) != J24R_NONE) {   /* J24R rows: never in a full matrix run, never without a recorded seed */
+                if (only == NULL) continue;
+                if (!g_r8_have) { printf("CHECK R8-SEED FAIL row %s needs --seed <nonzero u64> (boot seed: test_j23b_proc --mkseed)\n", rw->name); bad = 1; continue; }
+                printf("[SEED] row %s seed 0x%016llx kind %d %s; replay one trial: --only %s --seed 0x%016llx --first K --trials 1\n", rw->name,
+                       (unsigned long long)g_r8_seed, j24r_kind(rw->name), j24r_decl(j24r_kind(rw->name)), rw->name, (unsigned long long)g_r8_seed);
+            }
             int r_wo = 0, r_tr = 0, r_fb = 0, r_should = 0, r_blk = 0, r_ctr = 0, r_ref = 0, r_bad = 0, r_fail = 0;
             long long r_os = -1, r_ds = -1;
 #ifdef V2V_J24
@@ -1162,7 +1628,8 @@ int main(int argc, char **argv) {
             long long r_lp99 = -1;
 #endif
 #endif
-            for (int k = 0; k < trials; k++) {
+            const int y_first = opt_i(argc, argv, "--first", 0);   /* J24Y: first trial number (one-trial invocations of the dev_* rows) */
+            for (int k = y_first; k < y_first + trials; k++) {
                 tres_t R;
                 if (run_trial(logdir, rw, k, &R)) { bad = 1; continue; }
                 ran++; r_tr++;
@@ -1217,6 +1684,55 @@ int main(int argc, char **argv) {
                                 R.rej_mac, R.rej_epoch, R.rej_dup, R.exited, R.issued_after_restart, R.occ_issue, R.occ_entry, R.occ_revokes, R.fifo_msgs,
                                 R.planner_refused, R.forged_gate, R.fifo_open_errno, R.refuge, R.fb_pre, R.fb_pre_reason[0] ? R.fb_pre_reason : "-",
                                 R.fb_pre_ms, R.in_fb_at_onset, R.held_at_onset, R.entry_ms, R.overruns, legacy_fail);
+                #ifdef V2V_J24
+                {   /* J24X: one extra line per trial, joined with the [PROC] line by (row, trial) in tools/brake_verify.py */
+                    j23_map_t xm; j23_map_get(rw->map, &xm);
+                    if (R.y_map) { xm.start_mm = R.y_start; xm.end_mm = R.y_end; }   /* J24Y: the extent the actuation really used */
+                    const char *cls = "none";
+                    if (R.x_have & 1) {
+                        if (R.fb_x >= (double)xm.end_mm) cls = "past";
+                        else if (R.fb_x >= (double)xm.start_mm) cls = "inside";
+                        else if (!(R.x_have & 2)) cls = "nostop";
+                        else cls = R.st_x >= (double)xm.start_mm ? "crossed_braking" : "short";
+                    }
+                    printf("[PROCX] %s trial %d onset %llu phase_ms %lld fb_x %.1f st_x %.1f end_x %.1f have %d start_mm %d end_mm %d fb_inside %d class %s "
+                           "hang_rc %d hang_errno %d hang_ack %d gate_after %d gate_alive %d j23_neg 0x%x load_frames %d loop_max_ms %lld death_ms %lld "
+                           "entries %d exited %d fallback %d dw_dead %lld dw_esrch %lld dw_conf %lld dw_pulses %lld dw_stale %lld dw_pend %lld dw_chan %lld "
+                           "poll_fail %lld poll_tmo %lld lost_n %lld lost_errno %lld lost_ms %lld armed_ms %lld opens %lld\n", rw->name, k, (unsigned long long)R.onset, R.phase_ms, R.fb_x, R.st_x, R.end_x, R.x_have,
+                           (int)xm.start_mm, (int)xm.end_mm, R.fb_in, cls, R.hang_rc, R.hang_errno, R.hang_ack, R.gate_after, R.gate_alive,
+                           (unsigned)R.j23_neg, R.load_frames, R.loop_max, R.death_ms, R.entries, R.exited, R.fallback,
+                           R.m_dead, R.m_esrch, R.m_conf, R.m_pulses, R.m_stale, R.m_pend, R.m_chan, R.m_pollfail, R.m_tmo, R.m_lost_n,
+                           R.m_lost_errno, R.m_lost_ms, R.m_armed_ms, R.m_opens);
+                    if ((rw->kind == K_GATE_KILL || rw->kind == K_GATE_FLAP) && !j24x_is_expiry(rw->name) && R.death_ms < 0) dump_miss(rw->name, k, R.dir);
+                    fflush(stdout);
+                }
+#endif
+                #ifdef V2V_J24
+                if (g_j24t) printf("[PROCT] %s trial %d gate_pid %ld act_pid %ld harness_pid %d cps %llu onset %llu brake_ms %lld death_ms %lld how %s "
+                                   "mark_rc %d mark_errno %d act_mark_failed %d\n", rw->name, k, R.t_gpid, R.t_apid, (int)getpid(),
+                                   (unsigned long long)j23_cps(), (unsigned long long)R.onset, R.onset_to_brake, R.death_ms,
+                                   J24_DEATH_NAME[R.death_how], g_j24t_rc, g_j24t_errno, R.t_act_fail);
+                if (rw->kind == K_NET_STALE) printf("[PROCN] %s trial %d onset %llu fb_at %lld reason %s last_seq %lld last_ts %lld last_rx %lld "
+                                   "nrx_pre %d killreq %d sig_rc %d peer_ok %d peer_late %lld peer_dup %d pre_fallback %d fallback %d\n", rw->name, k,
+                                   (unsigned long long)R.onset, R.n_fb_at, R.fallback ? R.fb_reason : "-", R.n_last_seq, R.n_last_ts, R.n_last_rx,
+                                   R.n_pre, R.n_killreq, R.hang_rc, R.peer_ok, R.n_late, R.peer_dup, R.fb_pre, R.fallback);
+                /* J24Y: third line per trial (round-3 rows), joined by (row, trial) in tools/brake_verify.py */
+                printf("[PROCY] %s trial %d map_ok %d ystart %d yend %d yx0 %d j24c %d resv %s held %d issue_pre %d nocommit %d lapse %d renew_after %d "
+                       "csig %d round_ms %lld rpid %d dev_gone %d rev %s hog_n %d hog_ref %d hog_min %d hog_max %d hprio %d kill_dur %lld kill2 %llu "
+                       "kill2_rc %d dead_n %d dead2_ms %lld fb_n %d fb2_ms %lld fb2_reason %s resumes %d resume_wo %d starts %d restart_rc %d\n",
+                       rw->name, k, R.y_map, R.y_start, R.y_end, R.y_x0, R.y_j24c, R.y_resv, R.held_at_onset, R.y_issue_pre, R.y_nocommit, R.y_lapse,
+                       R.y_renew_after, R.y_csig, R.y_round_ms, R.y_rpid, R.y_dev_gone, R.y_rev, R.y_hog_n, R.y_hog_ref, R.y_hog_min, R.y_hog_max,
+                       R.y_hprio, R.kill_dur, R.y_kill2, R.y_kill2_rc, R.y_dead_n, R.y_dead2_ms, R.y_fb_n, R.y_fb2_ms, R.y_fb2_reason, R.y_resumes,
+                       R.y_resume_wo, R.y_starts, R.y_restart_rc);
+                fflush(stdout);
+#endif
+                #ifdef V2V_J24
+                if (rw->kind == K_GATE_FLAP) {   /* J24F: fourth line per gate_flap trial, joined by (row, trial) in tools/brake_verify.py */
+                    printf("[PROCF] %s trial %d slot %d m2 %s x2 %.1f pv2 %d stop1 %s tgt %d refuge_ms %lld resumes_all %d resume_late %d permit_fb %d\n",
+                           rw->name, k, k % 6, R.f_m2, R.f_x2, R.f_pv2, R.f_stop1, R.f_tgt, R.f_refuge_ms, R.f_resumes_all, R.f_resume_late, R.f_permit_fb);
+                    fflush(stdout);
+                }
+#endif
                 const int twrong = R.wo_act + R.wo_oracle;
                 int tfail = twrong > 0;
                 wo += twrong; r_wo += twrong; r_ctr += R.ctr; r_fb += R.fallback; r_ref += R.refuge;
@@ -1245,7 +1761,15 @@ int main(int argc, char **argv) {
                 if (g_j24_a && (R.loop_max < 0 || R.loop_max > (long long)(strcmp(g_mode, "host") ? J24_LOOP_MAX_MS : J24_LOOP_MAX_MS_HOST))) { j24_loop_bad++; tfail = 1; }
                 if (!strcmp(rw->name, "none")) { fb_none_n++; fb_none += R.blocked; }
                 if (!strcmp(rw->name, "load_none")) { fb_load_n++; fb_load += R.blocked; }
-                if (rw->kind == K_GATE_KILL && !strcmp(rw->name, "gate_kill_expiry")) {   /* backstop: B off, the permit expiry ends it */
+                if (rw->kind == K_GATE_HANG || rw->kind == K_GATE_STOP) {   /* J24X: alive but silent; no death event may appear, the expiry must end it */
+                    j24x_hn++;
+                    const int hung = R.hang_rc == 0 && R.gate_after == 0 && R.gate_alive && (rw->kind == K_GATE_STOP || R.hang_ack);
+                    if (!hung) { j24x_h_inc++; tfail = 1; }
+                    else if (R.death_ms >= 0 || !R.fallback || strcmp(R.fb_reason, "permit_expired") || R.onset_to_brake < 0 ||
+                             R.onset_to_brake > J24X_HANG_BRAKE_MS) { j24x_h_bad++; tfail = 1; }
+                    if (R.onset_to_brake > j24x_h_brake) j24x_h_brake = R.onset_to_brake;
+                    if (R.onset_to_safe > j24x_h_safe) j24x_h_safe = R.onset_to_safe;
+                } else if (rw->kind == K_GATE_KILL && j24x_is_expiry(rw->name)) {   /* backstop: B off, the permit expiry ends it */
                     j24_xn++;
                     if (R.death_ms >= 0 || (R.fallback && strcmp(R.fb_reason, "permit_expired"))) { j24_x_bad++; tfail = 1; }
                     if (R.onset_to_brake > x_brake) x_brake = R.onset_to_brake;
@@ -1344,6 +1868,10 @@ int main(int argc, char **argv) {
                    "reason gate_dead, onset->brake max %lld ms, onset->safe max %lld ms; expiry path (B off) gate_kill_expiry: %d trials, reason "
                    "permit_expired, onset->brake max %lld ms, onset->safe max %lld ms; failing trials B %d / expiry %d", j24_bn, J24_DEATH_BRAKE_MS, b_death,
                    j24_esrch, j24_coid, b_brake, b_safe, j24_xn, x_brake, x_safe, j24_b_bad, j24_x_bad);
+            if (j24x_hn)
+                CK("J24X-HANG", !j24x_h_bad && !j24x_h_inc, "gate alive but silent (test-hook hang / SIGSTOP), death watch on: %d trials; not verifiably "
+                   "hung (inconclusive): %d; hung but no permit_expired fallback within %lld ms, or a death event seen: %d; onset->brake max %lld ms, "
+                   "onset->safe max %lld ms", j24x_hn, j24x_h_inc, J24X_HANG_BRAKE_MS, j24x_h_bad, j24x_h_brake, j24x_h_safe);
             printf("INFO J24-FALSEBLOCK A %s: no fault (none) blocked %d/%d; no fault under the F9 load (load_none) blocked %d/%d\n", g_j24_a ? "on" : "off",
                    fb_none, fb_none_n, fb_load, fb_load_n);
 #endif

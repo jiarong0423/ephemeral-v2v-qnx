@@ -50,7 +50,7 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 | `11,882–12,010 µs` (`11.9–12.0 ms`) | the same with the priority guarantee on | same logs, lines `934` (`a1`, `a2`) and `935` (`as1`, `as2`) |
 | `5–10 ms` (`12 ms` in separate `EV3H`) | gate death seen, max per boot (`5`, `7`, `10`, `8` in `J24A`; `12 ms` in `EV3H`) | `a1_nopol_qnx_nopol.serial.clean.log:911`, `a2_nopol_qnx_nopol.serial.clean.log:911`, `as1_qnx_secpol.serial.clean.log:912`, `as2_qnx_secpol.serial.clean.log:912`, `ev3h_qnx_secpol.serial.clean.log:912` |
 | `6–10 ms` | onset-to-brake, same four boots (5 kills each; per-boot maximum) | same four lines |
-| `146 / 146` braked; median `4.5 ms`, p95 `9 ms`, worst observed `12 ms` | onset-to-brake of the gate kills made inside the planned segment window (146 of 250 planned; 16 of them before the vehicle crossed the entry line), 6 boots, 2026-12-09 repeat, no security policy (4 boots on public commit `1929e06`: `96 / 96`, median `5 ms`, worst `11 ms`; 2 with two measurement fixes: `50 / 50`, median `4 ms`, worst `12 ms`) | `evidence/qnx_806/brake_repeat_20261209/trials_all_full.csv`, `evidence/qnx_806/brake_repeat_20261209/trials_all_fixed.csv` (`class` = `braked`, `row` = `gate_kill`); `evidence/qnx_806/brake_repeat_20261209/pool_stats.json` |
+| `146 / 146` braked; median `4.5 ms`, p95 `9 ms`, max `12 ms` in that run (not a worst-case bound) | onset-to-brake of the gate kills made inside the planned segment window (146 of 250 planned; 16 of them before the vehicle crossed the entry line), 6 boots, 2026-12-09 repeat, no security policy (4 boots on public commit `1929e06`: `96 / 96`, median `5 ms`, worst `11 ms`; 2 with two measurement fixes: `50 / 50`, median `4 ms`, worst `12 ms`) | `evidence/qnx_806/brake_repeat_20261209/trials_all_full.csv`, `evidence/qnx_806/brake_repeat_20261209/trials_all_fixed.csv` (`class` = `braked`, `row` = `gate_kill`); `evidence/qnx_806/brake_repeat_20261209/pool_stats.json` |
 | median `6 ms` / worst `12 ms` (`114` kills); median `2 ms` / worst `4 ms` (`32` kills) | the same kills split by detection path: kernel disconnect pulse (`death_how` = `coiddeath`) vs failed poll (`esrch`) | same two files, column `death_how`; `evidence/qnx_806/brake_repeat_20261209/pool_stats.json` `by_path` |
 | `448 ms` median (`390–499 ms`); `489–604 ms` to safe state | permit-expiry path onset-to-brake and onset-to-safe, `139` kills, same repeat (gate-death path: `288–311 ms` to safe state) | same two files (`row` = `gate_kill_expiry`, column `onset_to_safe_ms`) |
 | `≥32×`; `~100×` | fastest expiry brake ÷ slowest gate-death brake (`390 / 12`); median expiry ÷ median gate-death brake (`448 / 4.5`) | `evidence/qnx_806/brake_repeat_20261209/pool_stats.json` `ratio_worst_over_best`, `ratio_median` |
@@ -82,6 +82,18 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 | `0` failed writes (`writes_fail=0`, `writes_refused=0`) | Non-discriminating auxiliary counter: unsigned frame writes (`--allow-unsigned`) during main test and 100-cycle soak (also `0` during the `phase=19` stall) | `evidence/qnx_806/cpu_offline_20261201/m5_boot{1,2,3}_qnx_probe806.serial.clean.log:46,48-49,77-78` |
 | `530–531 ms` | 100-cycle soak offline half-cycle `first10_avg_ms` vs `last10_avg_ms` (`531/531`, `530/530`, `530/531`) | `evidence/qnx_806/cpu_offline_20261201/m5_boot{1,2,3}_qnx_probe806.serial.clean.log:87` |
 
+## QNX 8.0.6 Round 8 (2026-12-13), Kernel Trace (`rc_t2`), Two-VM (`rc_n`), and `/dev/v2v_ttl` Confirmation
+
+| Number | Meaning | File and line |
+|---|---|---|
+| `480/480` idle (`5.0 / 12 ms`), `480/480` loaded (`6.0 / 12 ms`), `95% UB 0.62%` | Randomized `secpol` gate-kill (`r8_kill`, `r8_load_kill`, 6 boots, distinct guest RNG seeds; boot-level `0/6` `≤ 39.3%`) | `evidence/qnx_806/round8_20261213/r8_main_verify.log:9-24`, `r8_main_latencies.tsv:2-3` |
+| `240/240` (`6.0 / 22 ms`, `95% UB 1.24%`); `72/72` (`12/12 × 6`) | Randomized `r8_flap` and retreat coverage `r8_flap_retreat` | `evidence/qnx_806/round8_20261213/r8_main_verify.log:34-42`, `r8_main_latencies.tsv:5-6` |
+| `144` planned / `137` phase-locked, `0` viol; EBADF `3/3` (`SHOWN HIT`) | Targeted phase-locked race sweep (`r8_race`, `coiddeath=108, esrch=29`) | `evidence/qnx_806/round8_20261213/r8_main_verify.log:43`, `r8_main_latencies.tsv:7` |
+| `0/240` viol (`462.5 / 525 ms`), **INCONCLUSIVE** (`chi2(9)=36.6 > 27.88`) | Randomized alive silent gate (`r8_hang`, kept `INCONCLUSIVE` on phase guard) | `evidence/qnx_806/round8_20261213/r8_main_verify.log:25-33`, `r8_main_latencies.tsv:4` |
+| `54/54` agree, `\|delta\| ≤ 0.87 ms`, `79%` poll wait | Kernel trace (`rc_t2`, `nopol`, 3 boots × 18; kernel median `6.87 ms` vs harness `7.0 ms`) | `evidence/qnx_806/round8_20261213/rc_t2_decode.log:57-59` |
+| `4 × 500/500` echo (`0` lost), `72/72` `net_peer_stale` (`496 / 516 ms`) | Two-VM real network (`rc_n`, 4 VM pairs; `876` dup/reordered frames refused) | `evidence/qnx_806/round8_20261213/rc_n_verify.log:2-9` |
+| `108/108` `dev_gate_kill`, `108/108` `dev_resv_kill`, `108/108` `gate_kill_nottl` | `secpol` `/dev/v2v_ttl` coverage & negative control (counts only, no probability bound) | `evidence/qnx_806/round8_20261213/rc_y_coverage_verify.log:3-4`, `rc_x_coverage_verify.log:10` |
+
 ## Host checks named on the page (run them)
 
 | Number | Command | Output line |
@@ -90,6 +102,7 @@ Every number on the Devpost page (`DEVPOST_DESCRIPTION.md`) with the repository 
 | `16 passed` | `(cd rust_port && cargo test)` | `test result: ok. 16 passed; 0 failed` |
 | `>= 50 cm` | `node visualizer/legal_gap_report.mjs` | `RESULT: PASS` |
 | `210` | `python3 -I j24c/scripts/j24c_gt_analyzer.py selftest` | `CHECK GT ALL PASS total_episodes=210` |
+| `11 checks` | `bash scripts/host_checks.sh` | `HOST_CHECKS ALL PASS (11 checks)` |
 
 ## Attack-corpus replay (host only; optional SPEC-2 reservation-entry module)
 

@@ -1,0 +1,9 @@
+# net_verify runs/rc_n pairs=4 trials=18 host_rehearsal=False thresholds={"echo_sent": 500, "echo_lost_max": 5, "est_min_ms": 380, "est_max_ms": 650, "stop_after_kill_max_ms": 100, "nrx_pre_min": 5, "judged_share_min": 0.8}
+CHECK ROW net_echo pair1 PASS sent=500 rcvd=500 lost=0 dup=0 fin_ack=1 server_fin=1
+CHECK ROW net_echo pair2 PASS sent=500 rcvd=500 lost=0 dup=0 fin_ack=1 server_fin=1
+CHECK ROW net_echo pair3 PASS sent=500 rcvd=500 lost=0 dup=0 fin_ack=1 server_fin=1
+CHECK ROW net_echo pair4 PASS sent=500 rcvd=500 lost=0 dup=0 fin_ack=1 server_fin=1
+CHECK T-DENOM PASS (0 problems)
+CHECK ROW net_peer_stale PASS planned=72 judged=72 (100%, need 80%) ok=72 flagged=0 not_judged={} | est_ms median=496 min=447 max=516 | harness onset->brake ms median=502 max=523 (includes the request's way to car A)
+FINDING NET-REPLAY EXERCISED: car B's gate refused 876 duplicated or reordered frames as 'dup' in 36 impaired trials (injected in B's receiver, after the real network); frames refused as late over all trials: 0
+CHECK NET-VERIFY PASS {"net_echo": ["PASS", "PASS", "PASS", "PASS"], "net_peer_stale": "PASS"}

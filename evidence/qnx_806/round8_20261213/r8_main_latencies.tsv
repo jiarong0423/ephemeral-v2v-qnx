@@ -1,0 +1,7 @@
+row	n	brake_median_ms	brake_p95_ms	brake_max_ms	safe_median_ms	safe_max_ms
+r8_kill	480	5.0	10	12	303.0	317
+r8_load_kill	480	6.0	10	12	301.0	311
+r8_hang	240	462.5	503	525	532.5	601
+r8_flap	240	6.0	11	22	303.0	313
+r8_flap_retreat	72	5.0	11	11	302.0	309
+r8_race	144	9.0	11	13	301.0	313

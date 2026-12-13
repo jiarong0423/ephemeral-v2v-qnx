@@ -79,6 +79,31 @@ static int j24_dw_open(j24_dw_t *w) {
     return 0;
 #endif
 }
+/* J24R: 1 = the connection coid no longer leads to a server. QNX: ConnectServerInfo(0, coid, NULL) != coid, the same confirmation
+ * j24_dw_poll applies to a COIDDEATH pulse; *csi = what ConnectServerInfo returned. Host EMULATION: the server pid of the HELLO reply
+ * is gone; a just-killed server that its parent has not reaped yet still "exists", so up to 20 x 1 ms are waited (host only; says
+ * nothing about QNX). errno is preserved. */
+static __attribute__((unused)) int j24_conn_gone(int coid, int *csi) {
+    const int e0 = errno;
+    int gone = 0;
+    *csi = -2;
+    if (coid < 0) return 0;
+#ifdef __QNX__
+    const int c = ConnectServerInfo(0, coid, NULL);
+    *csi = c;
+    gone = c != coid;
+#else
+    *csi = coid;
+    if (coid < 16 && g_cc[coid].used && g_cc[coid].spid > 0) {
+        for (int i = 0; i < 20 && !gone; i++) {
+            if (kill((pid_t)g_cc[coid].spid, 0) == -1 && errno == ESRCH) { gone = 1; *csi = -1; }
+            else sleep_ms(1);
+        }
+    }
+#endif
+    errno = e0;
+    return gone;
+}
 /* 1 = the server behind coid is gone (QNX: a confirmed COIDDEATH pulse for coid; host emulation: its pid no longer exists) */
 static int j24_dw_poll(j24_dw_t *w, int coid) {
     if (coid < 0) return 0;

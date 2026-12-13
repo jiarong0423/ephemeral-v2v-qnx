@@ -1,0 +1,60 @@
+# trace_decode runs/rc_t2 boots=3 trials=18 printer=docker thresholds={'agree_ms': 3.0, 'agree_share': 0.9, 'mismatch_share': 0.1, 'harness_brake_max_ms': 100, 'pollwait_ratio': 0.5, 'pollwait_min_n': 10}
+TRACE boot1 trial 0 how=coiddeath harness_ms=10 kill_to_gone_ms=0.59 gone_to_seen_ms=8.12 seen_to_brake_ms=0.97 kill_to_brake_ms=9.68 first_pulse=:SND_PULSE_DEA@0.91 delta_ms=-0.32 AGREE
+TRACE boot1 trial 1 how=coiddeath harness_ms=7 kill_to_gone_ms=0.47 gone_to_seen_ms=4.64 seen_to_brake_ms=1.47 kill_to_brake_ms=6.58 first_pulse=:SND_PULSE_DEA@0.77 delta_ms=-0.42 AGREE
+TRACE boot1 trial 2 how=coiddeath harness_ms=7 kill_to_gone_ms=0.56 gone_to_seen_ms=4.02 seen_to_brake_ms=1.87 kill_to_brake_ms=6.45 first_pulse=:SND_PULSE_DEA@0.83 delta_ms=-0.55 AGREE
+TRACE boot1 trial 3 how=coiddeath harness_ms=4 kill_to_gone_ms=0.32 gone_to_seen_ms=1.48 seen_to_brake_ms=1.90 kill_to_brake_ms=3.69 first_pulse=:SND_PULSE_DEA@0.53 delta_ms=-0.31 AGREE
+TRACE boot1 trial 4 how=esrch harness_ms=4 kill_to_gone_ms=0.83 gone_to_seen_ms=0.80 seen_to_brake_ms=1.72 kill_to_brake_ms=3.35 first_pulse=:SND_PULSE_DEA@1.15 delta_ms=-0.65 AGREE
+TRACE boot1 trial 5 how=coiddeath harness_ms=11 kill_to_gone_ms=0.71 gone_to_seen_ms=8.66 seen_to_brake_ms=1.14 kill_to_brake_ms=10.51 first_pulse=:SND_PULSE_DEA@0.98 delta_ms=-0.49 AGREE
+TRACE boot1 trial 6 how=coiddeath harness_ms=7 kill_to_gone_ms=0.20 gone_to_seen_ms=6.11 seen_to_brake_ms=1.00 kill_to_brake_ms=7.31 first_pulse=:SND_PULSE_DEA@0.31 delta_ms=+0.31 AGREE
+TRACE boot1 trial 7 how=coiddeath harness_ms=6 kill_to_gone_ms=0.34 gone_to_seen_ms=4.61 seen_to_brake_ms=1.09 kill_to_brake_ms=6.04 first_pulse=:SND_PULSE_DEA@0.57 delta_ms=+0.04 AGREE
+TRACE boot1 trial 8 how=coiddeath harness_ms=10 kill_to_gone_ms=0.34 gone_to_seen_ms=8.78 seen_to_brake_ms=1.09 kill_to_brake_ms=10.21 first_pulse=:SND_PULSE_DEA@0.45 delta_ms=+0.21 AGREE
+TRACE boot1 trial 9 how=coiddeath harness_ms=4 kill_to_gone_ms=0.21 gone_to_seen_ms=2.98 seen_to_brake_ms=1.38 kill_to_brake_ms=4.57 first_pulse=:SND_PULSE_DEA@0.33 delta_ms=+0.57 AGREE
+TRACE boot1 trial 10 how=coiddeath harness_ms=5 kill_to_gone_ms=0.13 gone_to_seen_ms=4.58 seen_to_brake_ms=0.49 kill_to_brake_ms=5.20 first_pulse=:SND_PULSE_DEA@0.20 delta_ms=+0.20 AGREE
+TRACE boot1 trial 11 how=coiddeath harness_ms=4 kill_to_gone_ms=0.22 gone_to_seen_ms=3.03 seen_to_brake_ms=1.16 kill_to_brake_ms=4.41 first_pulse=:SND_PULSE_DEA@0.36 delta_ms=+0.41 AGREE
+TRACE boot1 trial 12 how=coiddeath harness_ms=8 kill_to_gone_ms=0.32 gone_to_seen_ms=5.83 seen_to_brake_ms=1.12 kill_to_brake_ms=7.27 first_pulse=:SND_PULSE_DEA@0.55 delta_ms=-0.73 AGREE
+TRACE boot1 trial 13 how=coiddeath harness_ms=2 kill_to_gone_ms=0.32 gone_to_seen_ms=0.93 seen_to_brake_ms=1.01 kill_to_brake_ms=2.26 first_pulse=:SND_PULSE_DEA@0.56 delta_ms=+0.26 AGREE
+TRACE boot1 trial 14 how=coiddeath harness_ms=5 kill_to_gone_ms=0.33 gone_to_seen_ms=2.82 seen_to_brake_ms=1.12 kill_to_brake_ms=4.27 first_pulse=:SND_PULSE_DEA@0.54 delta_ms=-0.73 AGREE
+TRACE boot1 trial 15 how=coiddeath harness_ms=10 kill_to_gone_ms=0.37 gone_to_seen_ms=8.38 seen_to_brake_ms=1.10 kill_to_brake_ms=9.86 first_pulse=:SND_PULSE_DEA@0.64 delta_ms=-0.14 AGREE
+TRACE boot1 trial 16 how=coiddeath harness_ms=7 kill_to_gone_ms=0.33 gone_to_seen_ms=5.62 seen_to_brake_ms=1.30 kill_to_brake_ms=7.25 first_pulse=:SND_PULSE_DEA@0.61 delta_ms=+0.25 AGREE
+TRACE boot1 trial 17 how=coiddeath harness_ms=2 kill_to_gone_ms=0.24 gone_to_seen_ms=0.92 seen_to_brake_ms=1.19 kill_to_brake_ms=2.35 first_pulse=:SND_PULSE_DEA@0.37 delta_ms=+0.35 AGREE
+TRACE boot2 trial 0 how=coiddeath harness_ms=9 kill_to_gone_ms=0.68 gone_to_seen_ms=6.82 seen_to_brake_ms=1.07 kill_to_brake_ms=8.57 first_pulse=:SND_PULSE_DEA@0.98 delta_ms=-0.43 AGREE
+TRACE boot2 trial 1 how=coiddeath harness_ms=11 kill_to_gone_ms=0.37 gone_to_seen_ms=9.54 seen_to_brake_ms=1.15 kill_to_brake_ms=11.06 first_pulse=:SND_PULSE_DEA@0.65 delta_ms=+0.06 AGREE
+TRACE boot2 trial 2 how=coiddeath harness_ms=7 kill_to_gone_ms=0.33 gone_to_seen_ms=5.61 seen_to_brake_ms=1.22 kill_to_brake_ms=7.15 first_pulse=:SND_PULSE_DEA@0.55 delta_ms=+0.15 AGREE
+TRACE boot2 trial 3 how=coiddeath harness_ms=10 kill_to_gone_ms=0.19 gone_to_seen_ms=9.20 seen_to_brake_ms=0.61 kill_to_brake_ms=10.00 first_pulse=:SND_PULSE_DEA@0.30 delta_ms=-0.00 AGREE
+TRACE boot2 trial 4 how=coiddeath harness_ms=10 kill_to_gone_ms=0.31 gone_to_seen_ms=8.59 seen_to_brake_ms=1.00 kill_to_brake_ms=9.90 first_pulse=:SND_PULSE_DEA@0.54 delta_ms=-0.10 AGREE
+TRACE boot2 trial 5 how=coiddeath harness_ms=9 kill_to_gone_ms=0.24 gone_to_seen_ms=8.05 seen_to_brake_ms=0.94 kill_to_brake_ms=9.23 first_pulse=:SND_PULSE_DEA@0.36 delta_ms=+0.23 AGREE
+TRACE boot2 trial 6 how=esrch harness_ms=4 kill_to_gone_ms=0.43 gone_to_seen_ms=0.92 seen_to_brake_ms=2.55 kill_to_brake_ms=3.89 first_pulse=:SND_PULSE_DEA@0.74 delta_ms=-0.11 AGREE
+TRACE boot2 trial 7 how=coiddeath harness_ms=9 kill_to_gone_ms=0.50 gone_to_seen_ms=7.06 seen_to_brake_ms=1.13 kill_to_brake_ms=8.69 first_pulse=:SND_PULSE_DEA@0.79 delta_ms=-0.31 AGREE
+TRACE boot2 trial 8 how=coiddeath harness_ms=13 kill_to_gone_ms=0.30 gone_to_seen_ms=10.78 seen_to_brake_ms=1.64 kill_to_brake_ms=12.72 first_pulse=:SND_PULSE_DEA@0.53 delta_ms=-0.28 AGREE
+TRACE boot2 trial 9 how=coiddeath harness_ms=9 kill_to_gone_ms=0.60 gone_to_seen_ms=6.88 seen_to_brake_ms=1.28 kill_to_brake_ms=8.76 first_pulse=:SND_PULSE@0.38 delta_ms=-0.24 AGREE
+TRACE boot2 trial 10 how=coiddeath harness_ms=11 kill_to_gone_ms=0.32 gone_to_seen_ms=9.25 seen_to_brake_ms=1.57 kill_to_brake_ms=11.13 first_pulse=:SND_PULSE_DEA@0.57 delta_ms=+0.13 AGREE
+TRACE boot2 trial 11 how=coiddeath harness_ms=12 kill_to_gone_ms=0.31 gone_to_seen_ms=9.61 seen_to_brake_ms=1.29 kill_to_brake_ms=11.21 first_pulse=:SND_PULSE_DEA@0.56 delta_ms=-0.79 AGREE
+TRACE boot2 trial 12 how=coiddeath harness_ms=2 kill_to_gone_ms=0.09 gone_to_seen_ms=1.45 seen_to_brake_ms=0.45 kill_to_brake_ms=1.99 first_pulse=:SND_PULSE_DEA@0.14 delta_ms=-0.01 AGREE
+TRACE boot2 trial 13 how=coiddeath harness_ms=8 kill_to_gone_ms=0.47 gone_to_seen_ms=6.05 seen_to_brake_ms=1.24 kill_to_brake_ms=7.76 first_pulse=:SND_PULSE_DEA@0.75 delta_ms=-0.24 AGREE
+TRACE boot2 trial 14 how=coiddeath harness_ms=6 kill_to_gone_ms=0.25 gone_to_seen_ms=4.51 seen_to_brake_ms=1.00 kill_to_brake_ms=5.76 first_pulse=:SND_PULSE_DEA@0.38 delta_ms=-0.24 AGREE
+TRACE boot2 trial 15 how=coiddeath harness_ms=8 kill_to_gone_ms=0.24 gone_to_seen_ms=6.39 seen_to_brake_ms=1.22 kill_to_brake_ms=7.85 first_pulse=:SND_PULSE_DEA@0.36 delta_ms=-0.15 AGREE
+TRACE boot2 trial 16 how=coiddeath harness_ms=4 kill_to_gone_ms=0.80 gone_to_seen_ms=1.22 seen_to_brake_ms=1.40 kill_to_brake_ms=3.41 first_pulse=:SND_PULSE_DEA@1.09 delta_ms=-0.59 AGREE
+TRACE boot2 trial 17 how=coiddeath harness_ms=10 kill_to_gone_ms=0.30 gone_to_seen_ms=7.68 seen_to_brake_ms=1.17 kill_to_brake_ms=9.14 first_pulse=:SND_PULSE_DEA@0.43 delta_ms=-0.86 AGREE
+TRACE boot3 trial 0 how=coiddeath harness_ms=7 kill_to_gone_ms=0.71 gone_to_seen_ms=4.08 seen_to_brake_ms=1.51 kill_to_brake_ms=6.29 first_pulse=:SND_PULSE_DEA@1.03 delta_ms=-0.71 AGREE
+TRACE boot3 trial 1 how=coiddeath harness_ms=5 kill_to_gone_ms=0.44 gone_to_seen_ms=2.70 seen_to_brake_ms=1.99 kill_to_brake_ms=5.12 first_pulse=:SND_PULSE_DEA@0.68 delta_ms=+0.12 AGREE
+TRACE boot3 trial 2 how=coiddeath harness_ms=5 kill_to_gone_ms=0.42 gone_to_seen_ms=3.23 seen_to_brake_ms=1.62 kill_to_brake_ms=5.28 first_pulse=:SND_PULSE_DEA@0.67 delta_ms=+0.28 AGREE
+TRACE boot3 trial 3 how=coiddeath harness_ms=4 kill_to_gone_ms=0.32 gone_to_seen_ms=1.14 seen_to_brake_ms=2.90 kill_to_brake_ms=4.35 first_pulse=:SND_PULSE_DEA@0.54 delta_ms=+0.35 AGREE
+TRACE boot3 trial 4 how=coiddeath harness_ms=9 kill_to_gone_ms=0.35 gone_to_seen_ms=6.47 seen_to_brake_ms=1.30 kill_to_brake_ms=8.13 first_pulse=:SND_PULSE_DEA@0.67 delta_ms=-0.87 AGREE
+TRACE boot3 trial 5 how=esrch harness_ms=4 kill_to_gone_ms=1.10 gone_to_seen_ms=0.68 seen_to_brake_ms=1.53 kill_to_brake_ms=3.31 first_pulse=:SND_PULSE_DEA@1.35 delta_ms=-0.69 AGREE
+TRACE boot3 trial 6 how=esrch harness_ms=1 kill_to_gone_ms=0.22 gone_to_seen_ms=0.23 seen_to_brake_ms=0.79 kill_to_brake_ms=1.24 first_pulse=:SND_PULSE_DEA@0.28 delta_ms=+0.24 AGREE
+TRACE boot3 trial 7 how=coiddeath harness_ms=7 kill_to_gone_ms=0.54 gone_to_seen_ms=4.25 seen_to_brake_ms=1.74 kill_to_brake_ms=6.52 first_pulse=:SND_PULSE_DEA@0.87 delta_ms=-0.48 AGREE
+TRACE boot3 trial 8 how=coiddeath harness_ms=4 kill_to_gone_ms=0.41 gone_to_seen_ms=1.24 seen_to_brake_ms=1.73 kill_to_brake_ms=3.38 first_pulse=:SND_PULSE_DEA@0.72 delta_ms=-0.62 AGREE
+TRACE boot3 trial 9 how=coiddeath harness_ms=7 kill_to_gone_ms=0.30 gone_to_seen_ms=4.57 seen_to_brake_ms=1.66 kill_to_brake_ms=6.53 first_pulse=:SND_PULSE_DEA@0.54 delta_ms=-0.47 AGREE
+TRACE boot3 trial 10 how=coiddeath harness_ms=9 kill_to_gone_ms=0.46 gone_to_seen_ms=7.63 seen_to_brake_ms=1.36 kill_to_brake_ms=9.45 first_pulse=:SND_PULSE_DEA@0.67 delta_ms=+0.45 AGREE
+TRACE boot3 trial 11 how=coiddeath harness_ms=11 kill_to_gone_ms=0.47 gone_to_seen_ms=9.03 seen_to_brake_ms=1.20 kill_to_brake_ms=10.70 first_pulse=:SND_PULSE_DEA@0.74 delta_ms=-0.30 AGREE
+TRACE boot3 trial 12 how=coiddeath harness_ms=9 kill_to_gone_ms=0.34 gone_to_seen_ms=7.05 seen_to_brake_ms=1.31 kill_to_brake_ms=8.70 first_pulse=:SND_PULSE_DEA@0.58 delta_ms=-0.30 AGREE
+TRACE boot3 trial 13 how=coiddeath harness_ms=9 kill_to_gone_ms=0.32 gone_to_seen_ms=7.62 seen_to_brake_ms=1.12 kill_to_brake_ms=9.07 first_pulse=:SND_PULSE_DEA@0.56 delta_ms=+0.07 AGREE
+TRACE boot3 trial 14 how=coiddeath harness_ms=5 kill_to_gone_ms=0.32 gone_to_seen_ms=2.66 seen_to_brake_ms=1.60 kill_to_brake_ms=4.58 first_pulse=:SND_PULSE_DEA@0.55 delta_ms=-0.42 AGREE
+TRACE boot3 trial 15 how=coiddeath harness_ms=3 kill_to_gone_ms=0.23 gone_to_seen_ms=1.59 seen_to_brake_ms=1.30 kill_to_brake_ms=3.12 first_pulse=:SND_PULSE_DEA@0.35 delta_ms=+0.12 AGREE
+TRACE boot3 trial 16 how=coiddeath harness_ms=11 kill_to_gone_ms=0.28 gone_to_seen_ms=9.30 seen_to_brake_ms=0.88 kill_to_brake_ms=10.47 first_pulse=:SND_PULSE_DEA@0.43 delta_ms=-0.53 AGREE
+TRACE boot3 trial 17 how=coiddeath harness_ms=5 kill_to_gone_ms=0.15 gone_to_seen_ms=4.44 seen_to_brake_ms=0.78 kill_to_brake_ms=5.38 first_pulse=:SND_PULSE_DEA@0.26 delta_ms=+0.38 AGREE
+CHECK T-DENOM PASS (0 problems)
+KERNEL kill->brake ms over 54 conclusive trials: median=6.87 max=12.72 min=1.24; harness median=7.0; |delta| max=0.87
+FINDING POLL-WAIT DOMINATES: median share of (gate gone -> death seen by act) in (kill -> brake) = 79% over 50 coiddeath trials (threshold 50%)
+CHECK ROW gate_kill_traced PASS planned=54 agree=54 mismatch=0 inconclusive=0 harness_miss=0 missing=0 reasons={}
+CHECK TRACE-DECODE PASS

@@ -66,6 +66,8 @@
 #include "v2v_j23_io.inc.c"
 #include "v2v_j23b_gate.inc.c"
 #include "v2v_j23b_ipc.inc.c"
+#include <sys/wait.h>
+#include "v2v_netbridge.inc.c"   /* J24N: UDP transport of the two-VM rows (roles nettx / netrx) */
 #ifdef V2V_J24C
 #include "v2v_b4gate.inc.c"
 #include "v2v_j24c_gate.inc.c"
@@ -77,7 +79,26 @@ static void j23b_prio(int argc, char **argv) {
 #endif
     set_prio(argc, argv);
 }
+#ifndef J24X_HANG_MAGIC
+#define J24X_HANG_MAGIC 0x4A48   /* J24X: HEALTH value that makes a gate started with --test-hook hang (tests/test_j23b_proc.c row gate_hang) */
+#endif
 static void j23b_req_init(j23b_req_t *r, unsigned mt) { memset(r, 0, sizeof(*r)); r->type = (uint16_t)mt; }
+#ifdef __QNX__
+#include <sys/trace.h>
+#endif
+/* J24T (act --j24t, row gate_kill_traced): user string events in the kernel trace. No-op on the host. */
+static int g_j24t_on = 0, g_j24t_errno = 0; static unsigned g_j24t_n = 0, g_j24t_fail = 0;
+static void j24t_mark(int code, const char *s) {
+    if (!g_j24t_on) return;
+    g_j24t_n++;
+#ifdef __QNX__
+    const int e0 = errno;
+    if (TraceEvent(_NTO_TRACE_INSERTUSRSTREVENT, code, s) == -1) { g_j24t_fail++; g_j24t_errno = errno; }
+    errno = e0;
+#else
+    (void)code; (void)s;
+#endif
+}
 #ifdef V2V_J24
 /* J24 A: --j24-prio P = SCHED_FIFO P, read back and logged ("J24-PRIO role=.. want=.. got=.."); J24_NEG_OLD_PRIO forces the old 40 */
 static void j24_role_prio(int argc, char **argv, const char *role) {
@@ -93,6 +114,7 @@ static void j24_role_prio(int argc, char **argv, const char *role) {
  * fallback (stop, nearest reachable borrow cell of the map if inside the segment, otherwise hold at the safe point before the line) */
 static void j24_gate_dead(j23_act_t *a, uint64_t now, int how, unsigned *n) {
     (*n)++;
+    j24t_mark(772, "J24TDEAD");
     const int was_valid = j23_act_valid(a, now);
     a->revoked = 1;
     if (a->mode == J23_M_NORMAL) { a->t_detect = now; a->fb_reason = J24_RS_GATE_DEAD; }
@@ -171,6 +193,10 @@ static int role_gate(int argc, char **argv) {
     lg("START pid=%d sid=%d epoch=%u veh=%u map=%d need_comm=%d need_perc=%d timing=%d ident=%s test_hook=%d pi_only=%d CPS %llu", (int)getpid(),
        (int)sid, epoch, g->veh_id, opt_i(argc, argv, "--map", 0), g->need_comm, bp->need_perc, g->timing_mode, ident, test_hook, pi_only,
        (unsigned long long)j23_cps());
+    #ifdef V2V_J24C
+    if (j24c_on && jg) lg("J24Y-GATEMAP seg=%u start=%d end=%d ncells=%u resv=%s", (unsigned)g->map.seg, (int)g->map.start_mm, (int)g->map.end_mm,
+                          (unsigned)g->map.ncells, inproc_resv ? "inproc" : (resv_path != NULL ? resv_path : "none"));
+#endif
     outbox_t ob; memset(&ob, 0, sizeof(ob));
     const char *jpath = opt_s(argc, argv, "--journal", NULL);   /* test harness: the permits as issued (replayed later by F4) */
     FILE *jr = jpath != NULL ? fopen(jpath, "ab") : NULL;
@@ -232,7 +258,13 @@ static int role_gate(int argc, char **argv) {
 #endif
                     ob_push(&ob, &p);
                     if (jr != NULL && d.kind != 3) { fwrite(&p, sizeof(p), 1, jr); fflush(jr); }
-                    if (d.kind == 1) lg("ISSUE seq=%u ttl=%u", p.seq, J23_PERMIT_TTL_MS);
+                    if (d.kind == 1) {
+                        lg("ISSUE seq=%u ttl=%u", p.seq, J23_PERMIT_TTL_MS);
+#ifdef V2V_J24C
+                        if (j24c_on && jg) lg("J24Y-RESV when=issue state=%s path=%s fd=%d n_req=%u last_errno=%d round=%u", B4G_RNAME[jg->rv.state],
+                                              inproc_resv ? "inproc" : "devctl", jg->rv.fd, jg->rv.n_req, jg->rv.last_errno, jg->rec.round);
+#endif
+                    }
 #ifdef V2V_J24C
                     else if (d.kind == 3) lg("REVOKE seq=%u reason=%s rv=%s tgt=%u held=%u/%u", p.seq, j23b_rs_name(d.reason), B4G_RNAME[jg ? jg->rv.state : 0], jg ? jg->req_tgt_id : 0u, jg ? jg->held_mode : 0u, jg ? jg->held_round : 0u);
 #else
@@ -367,6 +399,14 @@ static int role_gate(int argc, char **argv) {
             break;
 #endif
         case J23B_MT_HEALTH:
+            if (test_hook && m->a == J24X_HANG_MAGIC) {   /* J24X test hook only: stay alive, keep the channel, never receive or reply again */
+                rep.cyc_reply = j23_cyc();
+                (void)j23b_srv_reply(&S, &rx, &rep);
+                lg("J24X-HANG at=%llu (test hook: alive, channel open, no receive until SIGTERM)", (unsigned long long)j23_now_ms());
+                while (!g_stop) sleep_ms(20);
+                lg("J24X-HANG end");
+                continue;
+            }
             j23_gate_on_msg(g, J23_R_HEALTH, m, now, fkey, sizeof(fkey));
             lg("HEALTH fault=%d", m->a);
             break;
@@ -416,7 +456,28 @@ static int role_act(int argc, char **argv) {
     j23b_prio(argc, argv);
 #ifdef V2V_J24
     j24_role_prio(argc, argv, "act");
+    g_j24t_on = opt_has(argc, argv, "--j24t");
     const int j24b = !opt_has(argc, argv, "--no-death") && !J24_NEG(J24_NEG_NO_DEATH);
+    /* J24M (miss instrumentation): how a poll to the gate ended; no behaviour change on QNX (j24m_miss is the constant 0 there) */
+    unsigned j24m_tmo = 0, j24m_lost_n = 0; int j24m_lost_errno = 0, j24m_pend = -1; uint64_t j24m_lost_at = 0;
+#ifndef __QNX__
+    const char *j24m_r = getenv("J24C_REHEARSAL"), *j24m_f = getenv("J24M_FORCE_MISS");
+    const int j24m_miss = j24m_r != NULL && !strcmp(j24m_r, "1") && j24m_f != NULL && !strcmp(j24m_f, "1");
+    if (j24m_miss) lg("J24M-FORCE-MISS on (HOST REHEARSAL ONLY: death-watch poll skipped, ESRCH reported as EBADF)");
+#else
+    const int j24m_miss = 0;
+#endif
+    unsigned j24r_conndead = 0, j24r_unconf = 0; int j24r_inj_done = 0;
+    /* J24R (round 6): a poll error other than ETIMEDOUT / ESRCH is a gate death only if the connection is confirmed gone
+     * (j24_conn_gone). J24R_FORCE_EBADF=1 (host, J24C_REHEARSAL=1 only): one poll is not sent and reported as EBADF while the
+     * gate is alive (false-positive control). On QNX j24r_inj is the constant 0. */
+#ifndef __QNX__
+    const char *j24r_f = getenv("J24R_FORCE_EBADF");
+    const int j24r_inj = j24m_r != NULL && !strcmp(j24m_r, "1") && j24r_f != NULL && !strcmp(j24r_f, "1");
+    if (j24r_inj) lg("J24R-FORCE-EBADF on (HOST REHEARSAL ONLY: one poll reported as EBADF while the gate is alive)");
+#else
+    const int j24r_inj = 0;
+#endif
     j24_dw_t dw; unsigned j24_dead = 0, j24_esrch = 0; int j24_stalled = 0; uint64_t j24_loop_max = 0;
     { const int r = j24b ? j24_dw_open(&dw) : -2;
       lg("J24-B death_watch=%d private_channel=%d chid=%d errno=%d (ChannelCreate _NTO_CHF_COID_DISCONNECT|_NTO_CHF_PRIVATE; MsgSend ESRCH)", j24b, r == 0, j24b ? dw.chid : -1, r == -1 ? errno : 0); }
@@ -440,6 +501,8 @@ static int role_act(int argc, char **argv) {
 #endif
     j23_act_t a;
     j23_act_init(&a, (uint32_t)opt_i(argc, argv, "--veh", 1), &mp, (double)opt_i(argc, argv, "--x0", -600));
+    /* J24Y: --x0-rel R = start R mm relative to the entry line of whatever map is in use (the J24C map's geometry is not assumed) */
+    if (opt_has(argc, argv, "--x0-rel")) a.x = (double)mp.start_mm + (double)opt_i(argc, argv, "--x0-rel", -600);
 #ifdef V2V_J24C
     a.req_tgt_id = req_tgt;
 #endif
@@ -452,11 +515,14 @@ static int role_act(int argc, char **argv) {
         unlink(fp);
         if (mkfifo(fp, 0666) == 0 && chmod(fp, 0666) == 0 && rd_open(&fin, dir, J23B_ACT_FIFO) == 0) { have_fifo = 1; lg("LISTEN fifo=%s (J23B_NEG_FIFO_FALLBACK)", fp); }
     }
+    lg("J24X-BUILD j23_neg=0x%lx j23b_neg=0x%lx", (unsigned long)V2V_J23_NEG, (unsigned long)V2V_J23B_NEG);
+    lg("J24Y-MAP start=%d end=%d ncells=%u seg=%u x0=%.0f j24c=%d", (int)a.map.start_mm, (int)a.map.end_mm, (unsigned)a.map.ncells,
+       (unsigned)a.map.seg, a.x, opt_has(argc, argv, "--j24c"));
     lg("START pid=%d veh=%u map=%d x0=%.0f channels_owned=%d CPS %llu", (int)getpid(), a.veh_id, opt_i(argc, argv, "--map", 0), a.x, have_fifo,
        (unsigned long long)j23_cps());
     uint64_t next = j23_now_ms() + J23_TICK_MS, last_pos = 0, last_tick = j23_now_ms(), last_hb = 0;
     int exited = 0, prev_mode = a.mode;
-    uint32_t prev_fb = 0;
+    uint32_t prev_fb = 0, j24f_fb_logged = 0;
     while (!g_stop) {
         uint64_t now = j23_now_ms();
         if (now < next) { sleep_ms((uint32_t)(next - now)); continue; }
@@ -466,7 +532,7 @@ static int role_act(int argc, char **argv) {
             else lg("GATE_OPEN ok");
         }
 #ifdef V2V_J24
-        if (j24b && coid >= 0 && j24_dw_poll(&dw, coid)) {   /* B: COIDDEATH (QNX) / server pid gone (host emulation) */
+        if (j24b && !j24m_miss && coid >= 0 && j24_dw_poll(&dw, coid)) {   /* B: COIDDEATH (QNX) / server pid gone (host emulation) */
             j24_gate_dead(&a, now, J24_DEATH_COIDDEATH, &j24_dead);
             j23b_cli_close(coid); coid = -1; next_open = now + 100;
         }
@@ -477,10 +543,50 @@ static int role_act(int argc, char **argv) {
             j23b_rep_t rp;
             const uint64_t c0 = j23_cyc();
             polls++;
-            if (j23b_cli_send(coid, &rq, &rp, 20) != 0) {
+            int j24r_rc;
+#ifdef V2V_J24
+            if (j24r_inj && !j24r_inj_done && (unsigned)a.accepted >= 5U) {   /* host rehearsal only, see J24R above */
+                j24r_inj_done = 1;
+                lg("J24R-FORCE-EBADF injected at=%llu accepted=%u (poll not sent; the gate is not touched)", (unsigned long long)j23_now_ms(),
+                   (unsigned)a.accepted);
+                j24r_rc = -1; errno = EBADF;
+            } else
+#endif
+            j24r_rc = j23b_cli_send(coid, &rq, &rp, 20);
+            if (j24r_rc != 0) {
                 poll_fail++;
 #ifdef V2V_J24
+                {   /* J24M: which errno ended this poll; errno is restored (QNX: to the same value) */
+                    int e_ = errno;
+                    if (j24m_miss && e_ == ESRCH) e_ = EBADF;
+                    if (e_ == ETIMEDOUT) j24m_tmo++;
+                    else if (e_ != ESRCH) {
+                        j24m_lost_n++; j24m_lost_errno = e_; j24m_lost_at = j23_now_ms();
+                        if (j24m_lost_n <= 8) lg("J24M-LOST errno=%d at=%llu poll_fail=%u", e_, (unsigned long long)j24m_lost_at, poll_fail);
+                    }
+                    errno = e_;
+                }
+#endif
+#ifdef V2V_J24
                 if (j24b && errno == ESRCH) { j24_esrch++; j24_gate_dead(&a, now, J24_DEATH_ESRCH, &j24_dead); }
+                else if (j24b && errno != ETIMEDOUT) {
+                    /* J24R: e.g. EBADF (observed: load_gate_kill boot 3 trial 39). Dead only if the kernel says this connection has
+                     * no server any more; a MsgError reply or EINTR from a live gate leaves the connection valid -> not dead.
+                     * how=esrch is reused (the harness parses esrch / coiddeath only); the real errno is in J24R-CONNDEAD and the
+                     * J24-STATS esrch counter is NOT incremented. The time is taken now (after the failed send). */
+                    const int j24r_e = errno; int j24r_csi = 0;
+                    const uint64_t j24r_t = j23_now_ms();
+                    if (j24_conn_gone(coid, &j24r_csi)) {
+                        j24r_conndead++;
+                        lg("J24R-CONNDEAD errno=%d csi=%d coid=%d at=%llu poll_fail=%u", j24r_e, j24r_csi, coid, (unsigned long long)j24r_t, poll_fail);
+                        j24_gate_dead(&a, j24r_t, J24_DEATH_ESRCH, &j24_dead);
+                    } else {
+                        j24r_unconf++;
+                        if (j24r_unconf <= 8) lg("J24R-UNCONFIRMED errno=%d csi=%d coid=%d at=%llu poll_fail=%u (connection still has a server: no gate death reported)",
+                                                 j24r_e, j24r_csi, coid, (unsigned long long)j24r_t, poll_fail);
+                    }
+                    errno = j24r_e;
+                }
 #endif
                 if (errno != ETIMEDOUT) { if (poll_fail <= 3) lg("GATE_LOST errno=%d", errno); j23b_cli_close(coid); coid = -1; next_open = now + 100; }
             } else {
@@ -491,6 +597,12 @@ static int role_act(int argc, char **argv) {
                     const j23_msg_t *m = &rp.out[i];
                     const int r = j23_act_on_gate(&a, m, t, key, sizeof(key));
                     const uint64_t c3 = j23_cyc();
+                    /* J24F (round 7): the first permit accepted in each fallback (a permit does not end RETREAT; resume needs HOLD / REFUGE) */
+                    if (r == J23_P_OK && m->type == J23_T_PERMIT && a.mode != J23_M_NORMAL && j24f_fb_logged != a.fallbacks) {
+                        j24f_fb_logged = a.fallbacks;
+                        lg("J24F-PERMIT-FB at=%llu seq=%u epoch=%u mode=%d x=%.1f v=%.1f target=%d t_fallback=%llu", (unsigned long long)t, m->seq,
+                           m->epoch, a.mode, a.x, a.v, (int)a.target_mm, (unsigned long long)a.t_fallback);
+                    }
                     if (r != J23_P_OK) lg("REJ kind=%s type=%d seq=%u epoch=%u veh=%u age=%lld", j23_p_name(r), m->type, m->seq, m->epoch, m->veh_id, (long long)t - (long long)m->t_ms);
                     else if (m->type == J23_T_REVOKE) lg("ACCEPT REVOKE seq=%u reason=%s detect=%llu", m->seq, j23b_rs_name(m->a), (unsigned long long)m->t_ms);
 #ifdef V2V_J24C
@@ -553,6 +665,7 @@ static int role_act(int argc, char **argv) {
 #ifdef V2V_J24
         const double j24_v0 = a.v;
         const int j24_crossed = j23_act_step(&a, now, dt ? dt : 1);
+        if (a.fallbacks != prev_fb) j24t_mark(773, "J24TBRAK");   /* the step that started the brake, before any log write */
         /* every step that moves (or stops) the car: its time, the previous step's time and the speed used (the oracle integrates these) */
         if (a.v != 0.0 || j24_v0 != 0.0) lg("KIN n=%llu p=%llu v=%.3f m=%d", (unsigned long long)now, (unsigned long long)j24_prev, a.v, a.mode);
         if (j24_crossed)
@@ -571,6 +684,9 @@ static int role_act(int argc, char **argv) {
                                                                      a.mode == J23_M_HOLD ? "hold" : "retreat", (int)a.target_mm);
             if (a.mode == J23_M_REFUGE) lg("REFUGE at=%llu x=%.1f", (unsigned long long)a.t_refuge, a.x);
             if (a.mode == J23_M_NORMAL) lg("RESUME x=%.1f", a.x);
+            if (a.mode == J23_M_NORMAL) lg("J24F-RESUME at=%llu from=%d x=%.1f t_stopped=%llu t_refuge=%llu permit_rx=%llu", (unsigned long long)now,
+                                           prev_mode, a.x, (unsigned long long)a.t_stopped, (unsigned long long)a.t_refuge,
+                                           (unsigned long long)a.permit_rx_ms);
             prev_mode = a.mode;
         }
         if (!exited && a.x >= (double)a.map.end_mm) { exited = 1; lg("EXIT x=%.1f", a.x); }
@@ -579,6 +695,23 @@ static int role_act(int argc, char **argv) {
         if (next <= now) next = now + J23_TICK_MS;
     }
 #ifdef V2V_J24
+    lg("J24T-STATS on=%d marks=%u failed=%u errno=%d", g_j24t_on, g_j24t_n, g_j24t_fail, g_j24t_errno);
+#ifdef __QNX__
+    /* J24M: pulses still queued on the death-watch channel at exit (never polled, e.g. because coid was already -1).
+     * Immediate timeout (ntime NULL). QNX only: this block is NOT covered by the host check. */
+    if (j24b && dw.chid >= 0) {
+        j24m_pend = 0;
+        for (int i_ = 0; i_ < 16; i_++) {
+            struct _pulse pp_;
+            if (TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_RECEIVE, NULL, NULL, NULL) == -1) break;
+            if (MsgReceivePulse(dw.chid, &pp_, sizeof(pp_), NULL) == -1) break;
+            j24m_pend++;
+        }
+    }
+#endif
+    lg("J24M-STATS dw_pending=%d poll_fail=%u poll_tmo=%u lost_n=%u lost_errno=%d lost_at=%llu force_miss=%d", j24m_pend, poll_fail, j24m_tmo,
+       j24m_lost_n, j24m_lost_errno, (unsigned long long)j24m_lost_at, j24m_miss);
+    lg("J24R-STATS conndead=%u unconfirmed=%u inject=%d injected=%d", j24r_conndead, j24r_unconf, j24r_inj, j24r_inj_done);
     lg("J24-STATS loop_max_ms=%llu gate_dead=%u esrch=%u coiddeath_confirmed=%u dw_pulses=%u dw_stale=%u death_watch=%d", (unsigned long long)j24_loop_max,
        j24_dead, j24_esrch, j24b ? dw.confirmed : 0U, j24b ? dw.pulses : 0U, j24b ? dw.stale : 0U, j24b);
 #endif
@@ -605,6 +738,11 @@ static int role_act(int argc, char **argv) {
     return 0;
 }
 
+#ifdef V2V_J24C
+/* J24Y (round-3 verification rows): SIGUSR1 = "next round" for the --j24y-plan requester and the --j24y-commit sender */
+static volatile sig_atomic_t g_j24y_sig = 0;
+static void j24y_on_usr1(int s) { (void)s; g_j24y_sig = 1; }
+#endif
 /* ---------------- planner ---------------- */
 #ifdef V2V_J24C
 static void j24c_gt_phase(const char *path, uint32_t ep, int phase_b, uint32_t *round, uint32_t *hash, uint8_t *mode, uint16_t *tgt) {
@@ -661,6 +799,46 @@ static int role_planner(int argc, char **argv) {
         }
         lg("GT-PLAN done eps=%d path=%s", gt_eps, gt_path);
         j23b_cli_close(coid);
+        return 0;
+    }
+#endif
+    #ifdef V2V_J24C
+    if (opt_has(argc, argv, "--j24y-plan")) {
+        /* J24Y: a J24C-format requester for the brake rows: heartbeat pulse, REQ (executor, step released; hash / round / mode / target of
+         * j24c_gt_phase("hs2map", 1, 0), the values the GA-DOWN boot section settles on) and the speed command every --period-ms.
+         * SIGUSR1: the SAME plan (hash, mode, target) under round + 1 */
+        uint32_t yrnd = 0, yhsh = 0; uint8_t ymd = 0; uint16_t ytg = 0;
+        j24c_gt_phase("hs2map", 1U, 0, &yrnd, &yhsh, &ymd, &ytg);
+        const int yper = opt_i(argc, argv, "--period-ms", 20);
+        signal(SIGUSR1, j24y_on_usr1);
+        lg("START pid=%d veh=%u seg=%u v=%d j24y_plan=1 round=%u hash=%u mode=%u tgt=%u period=%d", (int)getpid(), veh, seg, v, yrnd, yhsh,
+           (unsigned)ymd, (unsigned)ytg, yper);
+        int ycoid = -1, yadv = 0; uint64_t ynext_open = 0, ylast_hb = 0; uint32_t yseq = 0; unsigned ysent = 0, yfailed = 0;
+        while (!g_stop) {
+            const uint64_t now = j23_now_ms();
+            if (g_j24y_sig && !yadv) { yadv = 1; yrnd++; lg("J24Y-ROUND round=%u at=%llu (same hash, mode and target)", yrnd, (unsigned long long)now); }
+            if (ycoid < 0 && now >= ynext_open) {
+                ycoid = j23b_cli_open(J23B_GATE_NAME);
+                if (ycoid < 0) { ynext_open = now + 100; if (yfailed++ < 3) lg("GATE_OPEN failed errno=%d", errno); }
+            }
+            if (ycoid >= 0) {
+                if (now - ylast_hb >= 50U) { (void)j23b_cli_pulse(ycoid, J23B_PC_HB, J23B_R_PLANNER); ylast_hb = now; }
+                j23b_req_t rq; j23b_rep_t rp;
+                j23b_req_init(&rq, J23B_MT_PLAN); j23_msg_init(&rq.m, J23_T_REQ, J23_R_PLANNER, veh, now);
+                rq.m.seq = ++yseq; rq.m.seg = seg;
+                rq.m.a = J24C_REQ_EXECUTOR | J24C_REQ_STEP_RELEASED;
+                rq.m.b = (int32_t)yhsh; rq.m.c = (int32_t)yrnd; rq.m.d = j24c_pack_d(ymd, (uint8_t)0, ytg);
+                if (j23b_cli_send(ycoid, &rq, &rp, 50) == 0) ysent++;
+                else if (errno != ETIMEDOUT) { j23b_cli_close(ycoid); ycoid = -1; ynext_open = now + 100; }
+                if (ycoid >= 0) {
+                    j23b_req_init(&rq, J23B_MT_PLAN); j23_msg_init(&rq.m, J23_T_CMD, J23_R_PLANNER, veh, now); rq.m.seq = ++yseq; rq.m.a = v;
+                    (void)j23b_cli_send(ycoid, &rq, &rp, 50);
+                }
+            }
+            sleep_ms((uint32_t)yper);
+        }
+        lg("STATS sent_req=%u forged_accepted_by_gate=0 forged_refused=0 forged_via_fifo=0 j24y_round=%u", ysent, yrnd);
+        j23b_cli_close(ycoid);
         return 0;
     }
 #endif
@@ -764,6 +942,50 @@ static int role_comm(int argc, char **argv) {
     }
 #endif
     j23b_srv_t S;
+    #ifdef V2V_J24C
+    if (opt_has(argc, argv, "--j24y-commit")) {
+        /* J24Y: commit sender for the brake rows (no radio): heartbeat pulse and a signed COMMIT (vote present; hash / mode / target of
+         * j24c_gt_phase("hs2map", 1, 0)) every 20 ms. SIGUSR1: with --j24y-follow the round goes to round + 1 (control), without it the
+         * sender stays alive, keeps its heartbeat and keeps committing the OLD round only (the stalled member) */
+        uint8_t yfkey[32];
+        if (load_key(opt_s(argc, argv, "--fkey", NULL), yfkey)) return 3;
+        const int yfollow = opt_has(argc, argv, "--j24y-follow");
+        const uint32_t yseg = (uint32_t)opt_i(argc, argv, "--gt-seg", 14);
+        uint32_t yrnd = 0, yhsh = 0; uint8_t ymd = 0; uint16_t ytg = 0;
+        j24c_gt_phase("hs2map", 1U, 0, &yrnd, &yhsh, &ymd, &ytg);
+        signal(SIGUSR1, j24y_on_usr1);
+        lg("START pid=%d j24y_commit=1 follow=%d seg=%u round=%u hash=%u mode=%u tgt=%u", (int)getpid(), yfollow, yseg, yrnd, yhsh, (unsigned)ymd, (unsigned)ytg);
+        int ycoid = -1, yseen = 0; uint64_t ynext_open = 0, ylast_hb = 0; uint32_t yseq = 0; unsigned ysent = 0, yfailed = 0;
+        while (!g_stop) {
+            const uint64_t now = j23_now_ms();
+            if (g_j24y_sig && !yseen) {
+                yseen = 1;
+                if (yfollow) yrnd++;
+                lg("J24Y-COMMIT-SIG follow=%d round=%u at=%llu", yfollow, yrnd, (unsigned long long)now);
+            }
+            if (ycoid < 0 && now >= ynext_open) {
+                ycoid = j23b_cli_open(J23B_GATE_NAME);
+                if (ycoid < 0) { ynext_open = now + 100; if (yfailed++ < 3) lg("GATE_OPEN failed errno=%d", errno); }
+            }
+            if (ycoid >= 0) {
+                if (now - ylast_hb >= 50U) { (void)j23b_cli_pulse(ycoid, J23B_PC_HB, J23B_R_COMM); ylast_hb = now; }
+                j23b_req_t rq; j23b_rep_t rp;
+                j23b_req_init(&rq, J23B_MT_COMMIT);
+                j23_msg_init(&rq.m, J23_T_COMMIT, J23_R_COMM, 1, now);
+                rq.m.seq = ++yseq; rq.m.seg = yseg;
+                rq.m.a = J24C_COM_HAS_VOTE;
+                rq.m.b = (int32_t)yhsh; rq.m.c = (int32_t)yrnd; rq.m.d = j24c_pack_d(ymd, (uint8_t)0, ytg);
+                j23_sign(yfkey, sizeof(yfkey), &rq.m);
+                if (j23b_cli_send(ycoid, &rq, &rp, 50) == 0) ysent++;
+                else if (errno != ETIMEDOUT) { j23b_cli_close(ycoid); ycoid = -1; ynext_open = now + 100; }
+            }
+            sleep_ms(20);
+        }
+        lg("STATS forwarded=%u refused=0 j24y_round=%u", ysent, yrnd);
+        j23b_cli_close(ycoid);
+        return 0;
+    }
+#endif
     if (j23b_srv_attach(&S, J23B_COMM_NAME, 20) != 0) return 2;
     lg("START pid=%d", (int)getpid());
     int coid = -1; uint64_t next_open = 0, last_hb = 0; uint32_t fwd = 0, failed = 0, refused = 0;
@@ -896,9 +1118,206 @@ static int role_perc(int argc, char **argv) {
     return 0;
 }
 
+/* ---------------- J24N: two cars as two VMs (test scaffolding around the unchanged gate / comm / act) ----------------
+ * netrx (car B, radio uid, started by tests/test_j23b_proc.c in place of "peer" for the row net_peer_stale): receives car A's
+ *   beacons over UDP, applies the receiver-side impairment injector ($J24N_DROP / _DUP / _REORDER percent), estimates the clock
+ *   offset as the smallest (receive time - sender time) seen in this trial, sets t_ms = sender time + offset, signs with B's
+ *   fleet key and hands the frame to the communication process (J23B_MT_RADIO). The sequence number is car A's, so the gate's
+ *   replay rule sees real duplicates and reorders. SIGUSR1: ask car A to SIGKILL its gate (KILLREQ, repeated until KILLACK).
+ * nettx (car A, root): owns car A's gate process (a real gate, started on the first HELLO of each trial), asks it every 20 ms
+ *   with the existing J23B_MT_PI request and sends one beacon per ANSWERED request, so the beacon stops when the gate stops
+ *   answering. The beacon's position is the configured --x: only its liveness is real. */
+static int role_netrx(int argc, char **argv) {
+    j23_log_open("netrx", opt_s(argc, argv, "--log", NULL));
+    uint8_t fkey[32];
+    if (load_key(opt_s(argc, argv, "--fkey", NULL), fkey)) return 3;
+    j23b_prio(argc, argv);
+    signal(SIGUSR1, on_usr1);
+    const uint32_t trial = (uint32_t)nb_env_i("J24N_TRIAL", 0);
+    const int bport = nb_env_i("J24N_BIND_PORT", 47002), pport = nb_env_i("J24N_PEER_PORT", 47001);
+    const unsigned drop = (unsigned)nb_env_i("J24N_DROP", 0), dup = (unsigned)nb_env_i("J24N_DUP", 0), reord = (unsigned)nb_env_i("J24N_REORDER", 0);
+    const char *pip = getenv("J24N_PEER_IP");
+    struct sockaddr_in peer, from;
+    const int have_peer = pip != NULL && nb_addr(&peer, pip, pport) == 0;
+    const int fd = nb_udp(bport);
+    const int serr = fd < 0 ? errno : 0;
+    nb_imp_t imp;
+    nb_imp_init(&imp, drop, dup, reord, 0x4A24U + trial);
+    lg("START pid=%d netrx=1 trial=%u bind=%d peer=%s:%d have_peer=%d sock=%d errno=%d drop=%u dup=%u reorder=%u", (int)getpid(), trial, bport,
+       pip != NULL ? pip : "-", pport, have_peer, fd, serr, drop, dup, reord);
+    int coid = -1, killack = 0, have_off = 0;
+    int64_t off = 0;
+    uint64_t next_open = 0, next_hello = 0, next_kr = 0, killreq_at = 0;
+    unsigned rx_n = 0, fwd = 0, bad = 0, hello_n = 0, failed = 0;
+    while (!g_stop) {
+        const uint64_t now = j23_now_ms();
+        if (coid < 0 && now >= next_open) { coid = j23b_cli_open(J23B_COMM_NAME); if (coid < 0) { next_open = now + 100; if (failed++ < 3) lg("COMM_OPEN failed errno=%d", errno); } }
+        if (fd >= 0 && have_peer && rx_n == 0 && now >= next_hello) {
+            nb_pkt_t h; const size_t n = nb_build(&h, NB_HELLO, hello_n, trial, now, 0, 0, NULL, 0);
+            (void)nb_send(fd, &peer, &h, n); hello_n++; next_hello = now + 100U;
+        }
+        if (g_fault && killreq_at == 0) { killreq_at = now; lg("NKILLREQ trial=%u at=%llu", trial, (unsigned long long)now); }
+        if (killreq_at != 0 && !killack && fd >= 0 && have_peer && now < killreq_at + 1000U && now >= next_kr) {
+            nb_pkt_t q; const size_t n = nb_build(&q, NB_KILLREQ, 0, trial, now, 0, 0, NULL, 0);
+            (void)nb_send(fd, &peer, &q, n); next_kr = now + 50U;
+        }
+        if (fd < 0) { sleep_ms(10); continue; }
+        nb_pkt_t p, out[3];
+        const int g = nb_recv(fd, &p, &from, 10);
+        if (g < 0) { bad++; continue; }
+        if (g == 0 || p.h.trial != trial) continue;
+        if (p.h.kind == NB_KILLACK) {
+            if (!killack) { killack = 1; lg("NKILLACK trial=%u a_kill_at=%lld a_last_seq=%lld", trial, (long long)p.h.a, (long long)p.h.b); }
+            continue;
+        }
+        if (p.h.kind != NB_BEACON || p.h.len != sizeof(j23_msg_t)) continue;
+        rx_n++;
+        const int n = nb_imp_push(&imp, &p, out);
+        for (int i = 0; i < n; i++) {
+            const uint64_t rx = j23_now_ms(), ts = out[i].h.ts_ms;
+            const int64_t d = (int64_t)rx - (int64_t)ts;
+            j23_msg_t m;
+            memcpy(&m, out[i].pay, sizeof(m));
+            if (m.magic != J23_MAGIC || m.type != J23_T_PEER) { bad++; continue; }
+            if (!have_off || d < off) { off = d; have_off = 1; }
+            m.seq = out[i].h.seq; m.t_ms = (uint64_t)((int64_t)ts + off);
+            j23_sign(fkey, sizeof(fkey), &m);
+            int ok = 0;
+            if (coid >= 0) {
+                j23b_req_t rq; j23b_rep_t rp; j23b_req_init(&rq, J23B_MT_RADIO); rq.m = m;
+                if (j23b_cli_send(coid, &rq, &rp, 50) == 0) { ok = 1; fwd++; }
+                else if (errno != ETIMEDOUT) { j23b_cli_close(coid); coid = -1; next_open = rx + 100; }
+            }
+            lg("NRX seq=%u ts=%llu rx=%llu off=%lld fwd=%d", out[i].h.seq, (unsigned long long)ts, (unsigned long long)rx, (long long)off, ok);
+        }
+    }
+    lg("STATS sent=%u rx=%u bad=%u imp_drop=%u imp_dup=%u imp_reorder=%u hello=%u killack=%d", fwd, rx_n, bad, imp.n_drop, imp.n_dup, imp.n_reord, hello_n, killack);
+    j23b_cli_close(coid);
+    if (fd >= 0) close(fd);
+    return 0;
+}
+
+static void nettx_ns_cleanup(void) {
+#ifndef __QNX__   /* host emulation: a SIGKILLed gate leaves its name directory behind */
+    char p[600];
+    snprintf(p, sizeof(p), "%s/%s/in", j23b_ns(), J23B_GATE_NAME); unlink(p);
+    snprintf(p, sizeof(p), "%s/%s", j23b_ns(), J23B_GATE_NAME); rmdir(p);
+#endif
+}
+static pid_t nettx_spawn_gate(const char *bin, const char *dir, const char *ident) {
+    static char k[600], f[600], l[600];
+    snprintf(k, sizeof(k), "%s/permit.key", dir); snprintf(f, sizeof(f), "%s/fleet.key", dir); snprintf(l, sizeof(l), "%s/gate_a.log", dir);
+    nettx_ns_cleanup();
+    fflush(NULL);
+    const pid_t p = fork();
+    if (p == 0) {
+        char *av[] = {(char *)bin, "gate", "--key", k, "--fkey", f, "--veh", "2", "--map", "0", "--no-comm", "--log", l, "--ident", (char *)ident, NULL};
+        execv(bin, av);
+        _exit(127);
+    }
+    return p;
+}
+static int role_nettx(int argc, char **argv) {
+    j23_log_open("neta", NULL);
+    const char *dir = opt_s(argc, argv, "--dir", "."), *bin = opt_s(argc, argv, "--bin", "/system/bin/v2v-j23b");
+    const char *ident = opt_s(argc, argv, "--ident", "uid");
+    const int port = opt_i(argc, argv, "--bind-port", 47001), x = opt_i(argc, argv, "--x", 8000), max_s = opt_i(argc, argv, "--max-s", 1200);
+    const int fd = nb_udp(port);
+    if (fd < 0) { lg("NTX-ERROR socket/bind port=%d errno=%d", port, errno); return 2; }
+    lg("NTX-START pid=%d bind=%d x=%d max_s=%d bin=%s dir=%s", (int)getpid(), port, x, max_s, bin, dir);
+    struct sockaddr_in peer, from;
+    memset(&peer, 0, sizeof(peer));
+    pid_t gate = 0;
+    int coid = -1, have_peer = 0, trial = -1, killed = 0, post_done = 1, bye = 0;
+    uint32_t seq = 0, last_seq = 0;
+    uint64_t last_ts = 0, kill_at = 0, next_probe = 0;
+    long long post_last = -1;
+    unsigned post_n = 0, beacons = 0, kills = 0, hello_n = 0, probe_fail = 0;
+    const uint64_t t_end = j23_now_ms() + (uint64_t)max_s * 1000U;
+    while (!g_stop && !bye && j23_now_ms() < t_end) {
+        nb_pkt_t p, r;
+        const int g = nb_recv(fd, &p, &from, 5);
+        uint64_t now = j23_now_ms();
+        if (g == 1 && p.h.kind == NB_HELLO) {
+            peer = from; have_peer = 1; hello_n++;
+            if ((int)p.h.trial != trial) {
+                int restarted = 0;
+                if (!post_done) { lg("NTX-POST trial=%d sent_after_kill=%u last_after_ms=%lld", trial, post_n, post_last); post_done = 1; }
+                trial = (int)p.h.trial; killed = 0;
+                if (gate > 0 && waitpid(gate, NULL, WNOHANG) != 0) gate = 0;
+                if (gate <= 0) {
+                    if (coid >= 0) { j23b_cli_close(coid); coid = -1; }
+                    gate = nettx_spawn_gate(bin, dir, ident); restarted = 1;
+                }
+                lg("NTX-HELLO trial=%d gate_pid=%d restarted=%d", trial, (int)gate, restarted);
+            }
+            const size_t n = nb_build(&r, NB_HELLOACK, p.h.seq, p.h.trial, now, 0, 0, NULL, 0);
+            (void)nb_send(fd, &from, &r, n);
+        } else if (g == 1 && p.h.kind == NB_KILLREQ && (int)p.h.trial == trial) {
+            if (!killed) {
+                kill_at = j23_now_ms();
+                const int rc = gate > 0 ? kill(gate, SIGKILL) : -1;
+                const int e = rc ? (gate > 0 ? errno : ESRCH) : 0;
+                killed = 1; kills++; post_n = 0; post_last = -1; post_done = 0;
+                lg("NTX-KILL trial=%d at=%llu rc=%d errno=%d last_seq=%u last_ts=%llu gate_pid=%d", trial, (unsigned long long)kill_at, rc, e, last_seq,
+                   (unsigned long long)last_ts, (int)gate);
+                if (rc == 0) waitpid(gate, NULL, 0);
+                gate = 0;
+            }
+            const size_t n = nb_build(&r, NB_KILLACK, 0, p.h.trial, j23_now_ms(), (int64_t)kill_at, (int64_t)last_seq, NULL, 0);
+            (void)nb_send(fd, &from, &r, n);
+        } else if (g == 1 && p.h.kind == NB_BYE) { bye = 1; continue; }
+        now = j23_now_ms();
+        if (!post_done && now >= kill_at + 1500U) { lg("NTX-POST trial=%d sent_after_kill=%u last_after_ms=%lld", trial, post_n, post_last); post_done = 1; }
+        if (now < next_probe) continue;
+        next_probe = now + 20U;
+        int alive = 0;
+        if (coid < 0 && gate > 0) coid = j23b_cli_open(J23B_GATE_NAME);
+        if (coid >= 0) {   /* also after the kill: the first request to the dead gate must FAIL here (kernel / emulation), not be skipped */
+            j23b_req_t rq; j23b_rep_t rp; j23b_req_init(&rq, J23B_MT_PI);
+            if (j23b_cli_send(coid, &rq, &rp, 100) == 0) alive = 1;
+            else { probe_fail++; if (errno != ETIMEDOUT) { j23b_cli_close(coid); coid = -1; } }
+        }
+        if (alive && have_peer) {
+            j23_msg_t m;
+            now = j23_now_ms();
+            j23_msg_init(&m, J23_T_PEER, J23_R_PEER, 2, now);
+            m.seq = ++seq; m.a = x;
+            const size_t n = nb_build(&p, NB_BEACON, seq, (uint32_t)trial, now, 0, 0, &m, sizeof(m));
+            if (nb_send(fd, &peer, &p, n) == 0) {
+                beacons++; last_seq = seq; last_ts = now;
+                if (killed) { post_n++; post_last = (long long)now - (long long)kill_at; }
+            }
+        }
+    }
+    if (!post_done) lg("NTX-POST trial=%d sent_after_kill=%u last_after_ms=%lld", trial, post_n, post_last);
+    if (coid >= 0) j23b_cli_close(coid);
+    if (gate > 0) { kill(gate, SIGTERM); sleep_ms(200); kill(gate, SIGKILL); waitpid(gate, NULL, 0); }
+    nettx_ns_cleanup();
+    lg("NTX-STATS beacons=%u kills=%u hello=%u probe_fail=%u bye=%d", beacons, kills, hello_n, probe_fail, bye);
+    close(fd);
+    return 0;
+}
+
 static int role_load(int argc, char **argv) {
     j23_log_open("load", opt_s(argc, argv, "--log", NULL));
     j23b_prio(argc, argv);
+    {   /* J24Y: --try-prio P: ask for SCHED_FIFO P (meant: above what the type may have), log the outcome and what the process runs at;
+         * if the request is granted the process returns to its --prio at once */
+        const int ytp = opt_i(argc, argv, "--try-prio", 0);
+        if (ytp > 0) {
+            const int ywant = opt_i(argc, argv, "--prio", 0);
+            int yrc = -1, ye = ENOSYS, ygot = -1;
+#if defined(__QNX__) || defined(__linux__)
+            struct sched_param ysp; memset(&ysp, 0, sizeof(ysp)); ysp.sched_priority = ytp;
+            yrc = sched_setscheduler(0, SCHED_FIFO, &ysp) == -1 ? -1 : 0; ye = yrc ? errno : 0;
+            if (yrc == 0 && ywant > 0) { memset(&ysp, 0, sizeof(ysp)); ysp.sched_priority = ywant; (void)sched_setscheduler(0, SCHED_FIFO, &ysp); }
+            memset(&ysp, 0, sizeof(ysp));
+            if (sched_getparam(0, &ysp) == 0) ygot = ysp.sched_priority;
+#endif
+            lg("J24Y-HOG try=%d rc=%d errno=%d got=%d want=%d", ytp, yrc, ye, ygot, ywant);
+        }
+    }
     const size_t mb = (size_t)opt_i(argc, argv, "--mb", 8);
     const int busy = opt_i(argc, argv, "--busy-ms", 30), period = opt_i(argc, argv, "--period-ms", 50);
     uint8_t *s = malloc(mb << 20), *d = malloc(mb << 20);
@@ -1060,6 +1479,8 @@ int main(int argc, char **argv) {
     if (!strcmp(r, "pi")) return role_pi(argc, argv);
     if (!strcmp(r, "probe")) return role_probe(argc, argv);
     if (!strcmp(r, "provision")) return role_provision(argc, argv);
+    if (!strcmp(r, "netrx")) return role_netrx(argc, argv);
+    if (!strcmp(r, "nettx")) return role_nettx(argc, argv);
     fprintf(stderr, "unknown role %s\n", r);
     return 2;
 }

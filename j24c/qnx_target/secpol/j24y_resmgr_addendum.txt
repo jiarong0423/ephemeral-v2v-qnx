@@ -1,0 +1,31 @@
+# ---- part 5: J24Y addendum (round 3 verification, 2026-12): the /dev/v2v_ttl resource manager for the dev_* brake rows.
+# Appended by run_brake_secpol.py to the copied combined policy when the plan has a dev_* row. Statement forms copied from
+# j24c_policy.txt (type, channel connect, allow_attach, ability blocks) and j23b_sysconn.txt (channel_connect to system types).
+# NOT taken from a file: the last two blocks (j24c_sysconn.txt was not available); the smoke boot decides whether they are
+# needed or sufficient ("failed to use ability" lines, "/dev/v2v_ttl ABSENT"). DRAFT; nothing certified.
+type v2v_resmgr_t;
+allow j23b_gate_t v2v_resmgr_t:channel connect;
+allow_attach v2v_resmgr_t /dev/v2v_ttl;
+allow j23b_gate_t self:ability {
+    nonroot
+    channel_connect:v2v_resmgr_t
+};
+allow v2v_resmgr_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+};
+allow v2v_resmgr_t self:ability {
+    pathspace
+    public_channel
+    priority:1-70
+    setuid:1310
+    setgid:1310
+};
+allow v2v_resmgr_t self:ability {
+    channel_connect:devb_t,slogger_t,random_t
+};
+allow v2v_resmgr_t self:ability {
+    nonroot
+    channel_connect:devb_t,slogger_t,random_t
+};
