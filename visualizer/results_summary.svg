@@ -33,10 +33,10 @@
   <text x="632" y="164" fill="#94a3b8" font-size="12.5">_PULSE_CODE_COIDDEATH watchdog (6 boots) + SCHED_FIFO 66/65 (4 boots)</text>
 
   <rect x="632" y="182" width="524" height="84" rx="8" fill="#0f172a" stroke="#1e293b"/>
-  <text x="650" y="206" fill="#f8fafc" font-size="12.5" font-weight="700">Gate process dies: onset-to-brake (pulse med 6 ms, poll med 2 ms)</text>
-  <text x="650" y="236" fill="#34d399" font-size="24" font-weight="800">median 4.5 ms</text>
-  <text x="832" y="234" fill="#e2e8f0" font-size="12" font-weight="600">(max 12 ms; &gt;=32x vs 390 ms, ~100x median)</text>
-  <text x="650" y="256" fill="#94a3b8" font-size="11">At 0.3 m/s: 1.4 mm med, 3.6 mm worst vs. ~13 cm expiry (146/146 of 250 planned)</text>
+  <text x="650" y="206" fill="#f8fafc" font-size="12.5" font-weight="700">Gate process dies: brake start, Round 8 (secpol, 6 boots)</text>
+  <text x="650" y="236" fill="#34d399" font-size="23" font-weight="800">480/480 · 480/480</text>
+  <text x="910" y="234" fill="#e2e8f0" font-size="12" font-weight="600">(idle · loaded; max 12 ms)</text>
+  <text x="650" y="256" fill="#94a3b8" font-size="11">Median 5 / 6 ms · earlier nopol repeat 146/146, median 4.5 ms</text>
 
   <text x="632" y="294" fill="#e2e8f0" font-size="12.5" font-weight="600">Decision-to-actuation p99 under competing load (p99 only)</text>
   <rect x="632" y="304" width="320" height="18" rx="3" fill="#fb7185"/>
