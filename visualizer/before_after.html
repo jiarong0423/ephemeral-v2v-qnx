@@ -110,8 +110,9 @@
     display:flex; height:26px; border-radius:7px; overflow:hidden; margin:6px 0 6px;
     font-size:11.5px; font-weight:700; color:#ffffff; border:1px solid var(--line);
   }
-  .trace-k { width:21%; background:var(--blue); color:#061224; display:flex; align-items:center; justify-content:center; }
-  .trace-p { width:79%; background:var(--good); color:#061a14; display:flex; align-items:center; justify-content:center; }
+  .trace-k { width:5%; min-width:44px; background:var(--blue); color:#061224; display:flex; align-items:center; justify-content:center; }
+  .trace-a { width:16%; min-width:110px; background:var(--amber); color:#1f1300; display:flex; align-items:center; justify-content:center; }
+  .trace-p { flex:1; background:var(--good); color:#061a14; display:flex; align-items:center; justify-content:center; }
 
   .action-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; }
   .btn-primary {
@@ -261,8 +262,9 @@ function killVizSvg() {
     + '  <text id="k-lbl-off" x="500" y="116" text-anchor="middle" fill="#fecdd3" font-size="11.5" font-weight="700">448 ms lease expiry · ~13.4 cm (~90x farther)</text>'
     + '</svg>'
     + '<div class="trace-wrap">'
-    + '  <div class="sub" style="margin-bottom:4px"><strong>QNX <code>tracelogger</code> kernel-trace attribution (54/54 agree, <code>abs(delta) &le; 0.87 ms</code>, median 6.87 ms):</strong></div>'
-    + '  <div class="trace-bar"><div class="trace-k">21% kernel (~1.4 ms)</div><div class="trace-p">79% 10 ms actuation poll wait (~5.5 ms)</div></div>'
+    + '  <div class="sub" style="margin-bottom:4px"><strong>QNX <code>tracelogger</code> breakdown over 50 <code>coiddeath</code> trials (<code>rc_t2_decode.log</code>, 54/54 agree, <code>abs(delta) &le; 0.87 ms</code>):</strong></div>'
+    + '  <div class="trace-bar"><div class="trace-k" title="kill to gate gone">5%</div><div class="trace-a" title="seen to brake">16% act (~1.21 ms)</div><div class="trace-p" title="gate gone to seen by act">79% 10 ms poll wait (~5.72 ms)</div></div>'
+    + '  <div class="sub" style="margin:2px 0 0">Median stages: kernel exit 0.33 ms (~5%) · 10 ms actuation poll wait 5.72 ms (79%) · actuation brake handling 1.21 ms (~16%).</div>'
     + '</div></div>';
 }
 
@@ -277,52 +279,55 @@ function rootVizSvg() {
     + '  <rect x="18" y="48" width="122" height="48" rx="7" fill="#1e293b" stroke="#94a3b8"/>'
     + '  <text x="79" y="69" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Rogue root</text>'
     + '  <text x="79" y="85" text-anchor="middle" fill="#94a3b8" font-size="10.5">uid=0 (6 probes)</text>'
-    + '  <line x1="142" y1="72" x2="216" y2="72" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="5 3"/>'
+    + '  <line id="r-line-on" x1="142" y1="72" x2="216" y2="72" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="5 3"/>'
     + '  <rect x="220" y="38" width="84" height="68" rx="8" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="2.5"/>'
     + '  <text x="262" y="68" text-anchor="middle" fill="#34d399" font-size="12" font-weight="800">secpol</text>'
-    + '  <text x="262" y="86" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">EPERM 6/6</text>'
+    + '  <text id="r-cnt-on" x="262" y="86" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">EPERM 6/6</text>'
     + '  <rect x="330" y="48" width="120" height="48" rx="7" fill="#0f172a" stroke="#34d399"/>'
     + '  <text x="390" y="69" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700">/dev/v2v_ttl</text>'
     + '  <text x="390" y="85" text-anchor="middle" fill="#94a3b8" font-size="10.5">0 / 4,224 allowed</text>'
-    + '  <text x="18" y="124" fill="#94a3b8" font-size="11">+4,218 post-drop opens refused (EPERM); planner kill() to gate blocked even as root.</text>'
+    + '  <text x="18" y="124" fill="#94a3b8" font-size="10.5">+4,218 post-drop EPERM; planner kill() to gate blocked even as root.</text>'
     + '  <rect x="492" y="0" width="468" height="140" rx="8" fill="rgba(251,113,133,0.07)" stroke="rgba(251,113,133,0.35)"/>'
     + '  <text x="508" y="24" fill="#fb7185" font-size="12.5" font-weight="800">Control: NO SECURITY POLICY (G23 nopol)</text>'
     + '  <rect x="510" y="48" width="122" height="48" rx="7" fill="#1e293b" stroke="#94a3b8"/>'
     + '  <text x="571" y="69" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Rogue root</text>'
     + '  <text x="571" y="85" text-anchor="middle" fill="#94a3b8" font-size="10.5">uid=0 (6 probes)</text>'
-    + '  <line x1="634" y1="72" x2="816" y2="72" stroke="#fb7185" stroke-width="3"/>'
-    + '  <text x="725" y="62" text-anchor="middle" fill="#fb7185" font-size="11.5" font-weight="800">BYPASSED (6/6 ALLOWED)</text>'
+    + '  <line id="r-line-off" x1="634" y1="72" x2="816" y2="72" stroke="#fb7185" stroke-width="3"/>'
+    + '  <text id="r-cnt-off" x="725" y="62" text-anchor="middle" fill="#fb7185" font-size="11.5" font-weight="800">BYPASSED (6/6 ALLOWED)</text>'
     + '  <rect x="822" y="48" width="120" height="48" rx="7" fill="#0f172a" stroke="#fb7185"/>'
     + '  <text x="882" y="69" text-anchor="middle" fill="#fb7185" font-size="11.5" font-weight="700">/dev/v2v_ttl</text>'
     + '  <text x="882" y="85" text-anchor="middle" fill="#fecdd3" font-size="10.5">Root opened 6/6</text>'
-    + '  <text x="510" y="124" fill="#94a3b8" font-size="11">Post-drop opens still hit EACCES (3,844/3,844), isolating 6/6 root block as secpol effect.</text>'
+    + '  <text x="510" y="124" fill="#94a3b8" font-size="10.5">Post-drop still EACCES (3,844/3,844); 6/6 root is secpol effect.</text>'
     + '</svg></div>';
 }
 
 function cpuVizSvg() {
   let bars = '';
-  const cycles = [
-    {lbl:'C1', del:50, no:50}, {lbl:'C2', del:50, no:50}, {lbl:'C3', del:50, no:50}, {lbl:'C4', del:50, no:50},
-    {lbl:'C5', del:50, no:50}, {lbl:'C6', del:50, no:50}, {lbl:'C7', del:50, no:50}, {lbl:'C8', del:50, no:50},
-    {lbl:'CPU1 off', del:50, no:50}, {lbl:'CPU0 off', del:50, no:0.3}
+  const phases = [
+    {lbl:'C1', v:50, col:'#34d399', mode:'del'}, {lbl:'C2', v:50, col:'#34d399', mode:'del'},
+    {lbl:'C3', v:50, col:'#34d399', mode:'del'}, {lbl:'C4', v:50, col:'#34d399', mode:'del'},
+    {lbl:'C5', v:50, col:'#34d399', mode:'del'}, {lbl:'C6', v:50, col:'#34d399', mode:'del'},
+    {lbl:'C7', v:50, col:'#34d399', mode:'del'}, {lbl:'C8', v:50, col:'#34d399', mode:'del'},
+    {lbl:'CPU1 off', v:50, col:'#64748b', mode:'ctrl'}, {lbl:'CPU0 off', v:0.3, col:'#fb7185', mode:'ctrl'}
   ];
-  cycles.forEach(function (c, i) {
-    const x = 44 + i * 90;
-    const hDel = Math.max(3, Math.round(c.del * 1.55));
-    const hNo = Math.max(3, Math.round(c.no * 1.55));
-    const isDrop = c.no < 5;
-    bars += '<rect x="' + x + '" y="' + (108 - hDel) + '" width="30" height="' + hDel + '" rx="3" fill="#34d399"/>';
-    bars += '<rect x="' + (x + 34) + '" y="' + (108 - hNo) + '" width="30" height="' + hNo + '" rx="3" fill="' + (isDrop ? '#fb7185' : '#475569') + '"/>';
-    bars += '<text x="' + (x + 32) + '" y="126" text-anchor="middle" fill="' + (isDrop ? '#fb7185' : '#94a3b8') + '" font-size="10.5" font-weight="' + (isDrop ? '800' : '600') + '">' + c.lbl + '</text>';
+  phases.forEach(function (c, i) {
+    const x = 52 + i * 88 + (i >= 8 ? 20 : 0);
+    const h = Math.max(4, Math.round(c.v * 1.48));
+    const isDrop = c.v < 5;
+    bars += '<rect class="cpu-bar" data-h="' + h + '" x="' + x + '" y="' + (108 - h) + '" width="52" height="' + h + '" rx="4" fill="' + c.col + '"/>';
+    bars += '<text x="' + (x + 26) + '" y="126" text-anchor="middle" fill="' + (isDrop ? '#fb7185' : '#94a3b8') + '" font-size="10.5" font-weight="' + (isDrop ? '800' : '600') + '">' + c.lbl + '</text>';
   });
   return ''
     + '<div class="viz-box">'
     + '<div class="viz-head"><strong>20 ms Permit-Expiry Sweep Rate Across CPU Offlining (QNX 8.0.6 <code>TimerDelegate</code>, 3/3 boots)</strong>'
-    + '<span class="badge">Green = TimerDelegate ON (~50/s) · Red = OFF (0.3/s)</span></div>'
-    + '<svg class="viz-svg" viewBox="0 0 960 138" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TimerDelegate sweep rate chart">'
-    + '  <rect x="0" y="0" width="960" height="138" rx="8" fill="rgba(15,23,42,0.35)"/>'
-    + '  <line x1="36" y1="30" x2="940" y2="30" stroke="rgba(148,163,184,0.18)" stroke-dasharray="4 4"/>'
-    + '  <text x="10" y="34" fill="#94a3b8" font-size="10">50/s</text>'
+    + '<span class="badge">Left (C1–C8): delegated (~50/s) · Right: no-delegation control (0.3/s on CPU0 off)</span></div>'
+    + '<svg class="viz-svg" viewBox="0 0 960 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TimerDelegate sweep rate chart">'
+    + '  <rect x="0" y="0" width="960" height="144" rx="8" fill="rgba(15,23,42,0.35)"/>'
+    + '  <line x1="36" y1="34" x2="940" y2="34" stroke="rgba(148,163,184,0.18)" stroke-dasharray="4 4"/>'
+    + '  <line x1="762" y1="14" x2="762" y2="132" stroke="rgba(148,163,184,0.35)" stroke-dasharray="4 3"/>'
+    + '  <text x="404" y="20" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="700">TimerDelegate ON (8 offline/online cycles: 49.7–50.2/s)</text>'
+    + '  <text x="854" y="20" text-anchor="middle" fill="#fb7185" font-size="10.5" font-weight="700">No Delegation</text>'
+    + '  <text x="10" y="38" fill="#94a3b8" font-size="10">50/s</text>'
     + '  <text x="10" y="110" fill="#94a3b8" font-size="10">0/s</text>'
     + bars
     + '</svg></div>';
@@ -334,7 +339,7 @@ const SCENARIOS = {
     onTag: 'Protection ON', onTitle: 'QNX _PULSE_CODE_COIDDEATH', onMetric: '5–7 ms median',
     onSub: '480/480 idle (5 / 12 ms) · 480/480 loaded (6 / 12 ms) · 108/108 via /dev/v2v_ttl (8 / 12 ms, ALL PASS)',
     offTag: 'Switched-Off Control', offTitle: 'Death Watch OFF (500 ms Lease Expiry)', offMetric: '448 ms median',
-    offSub: '390–499 ms expiry brake (139/139 braked) — car keeps rolling until permit times out',
+    offSub: '2026-12-09 nopol control (390–499 ms, 139/139 braked; secpol rc_x expiry median 444 ms) — car rolls until lease times out',
     viz: killVizSvg,
     log: '<b>[pub_dev_secpol_verify.log]</b> CHECK BRAKE-VERIFY PASS: dev_gate_kill 108/108 (med 8.0 ms, max 12 ms) | dev_resv_kill 108/108 (51.5 / 110 ms)\n<b>[r8_main_verify.log]</b>        r8_kill 480/480 (5.0 / 12 ms) | r8_load_kill 480/480 (6.0 / 12 ms) | rc_t2 54/54 agree (med 6.87 ms, |delta|<=0.87 ms)'
   },
@@ -381,6 +386,41 @@ function animateKill() {
   animTimer = requestAnimationFrame(step);
 }
 
+function animateRoot() {
+  clearAnim();
+  const start = performance.now(), dur = 900;
+  function step(now) {
+    const p = Math.min(1, (now - start) / dur);
+    const k = Math.max(1, Math.min(6, Math.ceil(p * 6)));
+    const cOn = document.getElementById('r-cnt-on'), cOff = document.getElementById('r-cnt-off');
+    const lOn = document.getElementById('r-line-on'), lOff = document.getElementById('r-line-off');
+    if (!cOn || !cOff) return;
+    cOn.textContent = 'EPERM ' + k + '/6';
+    cOff.textContent = 'BYPASSED (' + k + '/6 ALLOWED)';
+    if (lOn) lOn.setAttribute('x2', String(142 + Math.round(p * 74)));
+    if (lOff) lOff.setAttribute('x2', String(634 + Math.round(p * 182)));
+    if (p < 1) animTimer = requestAnimationFrame(step);
+  }
+  animTimer = requestAnimationFrame(step);
+}
+
+function animateCpu() {
+  clearAnim();
+  const start = performance.now(), dur = 800;
+  const bars = document.querySelectorAll('.cpu-bar');
+  function step(now) {
+    const p = Math.min(1, (now - start) / dur);
+    bars.forEach(function (b) {
+      const targetH = parseInt(b.getAttribute('data-h') || '4', 10);
+      const curH = Math.max(2, Math.round(targetH * p));
+      b.setAttribute('height', String(curH));
+      b.setAttribute('y', String(108 - curH));
+    });
+    if (p < 1) animTimer = requestAnimationFrame(step);
+  }
+  animTimer = requestAnimationFrame(step);
+}
+
 let activeKey = 'kill';
 function renderCockpit(key, animate) {
   clearAnim();
@@ -406,9 +446,14 @@ function renderCockpit(key, animate) {
     + '<div class="logbox">' + s.log + '</div>';
   document.getElementById('replay-fault').addEventListener('click', function () {
     if (activeKey === 'kill') animateKill();
-    else renderCockpit(activeKey, true);
+    else if (activeKey === 'root') animateRoot();
+    else animateCpu();
   });
-  if (animate && key === 'kill') animateKill();
+  if (animate) {
+    if (key === 'kill') animateKill();
+    else if (key === 'root') animateRoot();
+    else animateCpu();
+  }
 }
 
 for (const k of ['kill', 'root', 'cpu']) {
