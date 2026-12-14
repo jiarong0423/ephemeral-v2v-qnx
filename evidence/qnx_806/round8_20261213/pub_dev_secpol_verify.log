@@ -1,0 +1,14 @@
+# brake_verify runs/pub_dev_secpol boots=6 trials=1 aux_trials=18 thresholds={"kill_brake_max_ms": 100, "exp_brake_min_ms": 300, "exp_brake_max_ms": 600, "safe_max_ms": 850, "kill_travel_max_mm": 81.0, "exp_travel_max_mm": 231.0, "hang_travel_max_mm": 243.0, "load_frames_min": 100, "phase_tol_ms": 4, "phase_share_min": 0.8, "phase_avail_min": 0.9, "resv_brake_max_ms": 200, "resv_travel_max_mm": 111.0, "stall_brake_min_ms": 300, "stall_brake_max_ms": 650, "stall_safe_max_ms": 1000, "follow_renew_min": 3, "hog_prio": 63}
+CHECK T-DENOM PASS (0 problems)
+CHECK ROW dev_gate_kill PASS planned=108 n=108 judged=108 (100%, need 90%) not_judged={} | brake_ms median=8.0 p95=11 max=12 min=2 | safe_ms median=305.0 max=312 over850=0 | travel_mm median=42.7 max=44.1 | segment extents seen [(0, 38000)] | COVERAGE: every judged run of the fixed grid passed (no probability bound: fixed instants, judged subset) [COVERAGE row: counts only]
+CHECK ROW dev_resv_kill PASS planned=108 n=108 judged=108 (100%, need 90%) not_judged={} | brake_ms median=51.5 p95=91 max=110 min=5 | safe_ms median=347.0 max=410 over850=0 | travel_mm median=55.6 max=73.0 | device path gone after the kill in 108 of 108 | segment extents seen [(0, 38000)] | COVERAGE: every judged run of the fixed grid passed (no probability bound: fixed instants, judged subset) [COVERAGE row: counts only]
+DEATH-WATCH MISSES dev_gate_kill 0 of 108: none | braked by another layer 0 of 0 | COVERAGE count over a fixed grid of fault instants: no miss-rate bound is printed (not a sample; this row only, not pooled, not in any PASS count)
+LEASE arithmetic from the simulation constants (not a hazard analysis): latency L = lease + one control step; standstill after L + v/a; travel v*L + v^2/(2a)
+  as built: lease 500 ms, v 300 mm/s, a 1000 mm/s^2: stop within 810 ms (deadline 850), travel 198 mm (gap 300 mm)
+  lease  100 ms: largest speed that still stops inside 300 mm = 672 mm/s
+  lease  200 ms: largest speed that still stops inside 300 mm = 593 mm/s
+  lease  300 ms: largest speed that still stops inside 300 mm = 524 mm/s
+  lease  500 ms: largest speed that still stops inside 300 mm = 417 mm/s
+  lease 1000 ms: largest speed that still stops inside 300 mm = 263 mm/s
+HOST LOAD max 1-min average per boot (reported, no boot rejected): [5.39, 3.72, 3.92, 5.46, 6.83, 6.25]
+CHECK BRAKE-VERIFY PASS {"dev_gate_kill": "PASS", "dev_resv_kill": "PASS"}
