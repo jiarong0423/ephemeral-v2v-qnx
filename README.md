@@ -13,7 +13,7 @@ flowchart LR
   A --> B["brake starts (median 5-7 ms)"]
 ```
 
-- **Fault braking on QNX 8.0.6 (`secpol`, QEMU):** **108/108** `dev_gate_kill` (median **8 ms**, max **12 ms**) & **108/108** `dev_resv_kill` (median **51.5 ms**, max **110 ms**) through `/dev/v2v_ttl` built from this repo's `j24c/` tree plus `fixes.patch` (F1/F2) ([`pub_dev_secpol_verify.log`](evidence/qnx_806/round8_20261213/pub_dev_secpol_verify.log), `CHECK BRAKE-VERIFY PASS`) · **480/480** idle (median **5 ms**, max **12 ms**) & **480/480** under CPU load (median **6 ms**, max **12 ms**) in randomized direct `gate` + `act` runs · **54/54** `tracelogger` kernel-trace agreement (`abs(delta) ≤ 0.87 ms`) · **72/72** two-VM stale-peer braking.
+- **Fault braking on QNX 8.0.6 (`secpol`, QEMU):** **108/108** `dev_gate_kill` (median **8 ms**, max **12 ms**) & **108/108** `dev_resv_kill` (median **51.5 ms**, max **110 ms**) through `/dev/v2v_ttl` built from this repo's `j24c/` tree with the runner's two F1/F2 measurement edits (same logic as `fixes.patch`; [`pub_dev_secpol_verify.log`](evidence/qnx_806/round8_20261213/pub_dev_secpol_verify.log), `CHECK BRAKE-VERIFY PASS`) · **480/480** idle (median **5 ms**, max **12 ms**) & **480/480** under CPU load (median **6 ms**, max **12 ms**) in randomized direct `gate` + `act` runs · **54/54** `tracelogger` kernel-trace agreement (`abs(delta) ≤ 0.87 ms`) · **72/72** two-VM stale-peer braking.
 - **Kernel policy confinement (`secpol`):** **0 / 4,224** unauthorized `/dev/v2v_ttl` opens allowed (**6/6** root refused with `EPERM`, vs **6/6** root allowed without policy).
 - **CPU-offline timer survival (`TimerDelegate`):** **~50/s** permit-expiry sweeps maintained across 8 CPU offline/online cycles, vs **0.3/s** without delegation (3/3 boots).
 
@@ -58,8 +58,8 @@ When two automated vehicles meet head-on in a single-car street, someone has to 
 
 | QNX 8.0.6 Mechanism | Code Location | Measured Effect (with Control Run) |
 |---|---|---|
-| Custom resource manager (`/dev/v2v_ttl`, `devctl`, `ionotify`, `ConnectClientInfo`) | `j24c/qnx_target/src/v2v_ttl_resmgr.c` (`G23S`/`M5`: `g23/.../v2v_ttl_resmgr.c`) | Enforces bounded road-entry leases; **108/108** `dev_gate_kill` (`8/12 ms`) & **108/108** `dev_resv_kill` (`51.5/110 ms`) under `secpol` (`ALL PASS`, `j24c/` + `fixes.patch`: [`pub_dev_secpol_verify.log`](evidence/qnx_806/round8_20261213/pub_dev_secpol_verify.log)) |
-| Security policy (`secpolcompile`, `procmgr_ability`) | `g23/qnx_target/secpol/`, `qnx_target/secpol/` | **0 / 4,224** unauthorized opens allowed (**6/6** root `EPERM` vs **6/6** root allowed without policy) |
+| Custom resource manager (`/dev/v2v_ttl`, `devctl`, `ionotify`, `ConnectClientInfo`) | `j24c/qnx_target/src/v2v_ttl_resmgr.c` (`G23S`/`M5`: `g23/.../v2v_ttl_resmgr.c`) | Enforces bounded road-entry leases; **108/108** `dev_gate_kill` (`8/12 ms`) & **108/108** `dev_resv_kill` (`51.5/110 ms`) under `secpol` (`ALL PASS`, `j24c/` + runner F1/F2: [`pub_dev_secpol_verify.log`](evidence/qnx_806/round8_20261213/pub_dev_secpol_verify.log)) |
+| Security policy (`secpolcompile`, `procmgr_ability`) | `g23/qnx_target/secpol/`, `j24c/qnx_target/secpol/` | **0 / 4,224** unauthorized opens allowed (**6/6** root `EPERM` vs **6/6** root allowed without policy) |
 | `_PULSE_CODE_COIDDEATH` + `ConnectServerInfo` race guard | `j24c/qnx_target/src/v2v_j23b.c` | **480/480** idle (`5/12 ms`) & **480/480** loaded (`6/12 ms`) vs `448 ms` lease expiry; EBADF race **3/3** handled |
 | `TimerDelegate` + `SchedCtl` (QNX 8.0.6 CPU offlining) | `g23/qnx_target/src/v2v_ttl_resmgr.c` | **~50/s** permit-expiry sweeps across 8 CPU offline cycles vs **0.3/s** without delegation (`3/3` boots) |
 | `SCHED_FIFO 66/65`, `slm` supervision & `tracelogger` | `j24c/qnx_target/src/v2v_j23b.c`, `tools/trace_decode.py` | Decision-to-actuation `p99` **30–36 → 11.9–12.0 ms**; `slm` respawns killed planner; **54/54** kernel-trace agree (`abs(delta) ≤ 0.87 ms`) |
