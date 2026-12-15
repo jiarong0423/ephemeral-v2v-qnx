@@ -50,4 +50,4 @@ G23S does not learn: it uses the fixed base policy `g23/qnx_target/secpol/g23_ba
 | 2026-12-09 | Brake repeat (6 boots, `146` gate kills) | brake onset after a gate kill, at crawl speed | `evidence/qnx_806/brake_repeat_20261209/` |
 | 2026-12-13 | Round 8 (`secpol`, 6 boots) | randomized kill schedule, `480/480` braked | `docs/TECHNICAL_APPENDIX.md` section 4 |
 | 2026-12-14 | Four suites, each with a control run | both-car one-take `18/18`, `TimerDelegate`, priority inheritance, same-batch brake | `docs/QNX_EVIDENCE_TABLE.md` |
-| 2026-12-14 | Rerun of J24B, G23S, J24C from the repository as it is | one command now reruns the three suites; eight fixes made that possible, listed with before and after | `evidence/qnx_806/redo_20261214/rerun_qnx_20261214/README_RERUN.md` |
+| 2026-12-14 | Rerun of J24B, G23S, J24C from a repository snapshot of that day | one command now reruns the three suites; eight fixes made that possible, listed with before and after | `evidence/qnx_806/redo_20261214/rerun_qnx_20261214/README_RERUN.md` |

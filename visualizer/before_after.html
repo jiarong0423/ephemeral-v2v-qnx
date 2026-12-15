@@ -120,7 +120,7 @@
 <div class="topbar">
   <div>
     <h1>QNX-Ephemeral-V2V · Two Ways Through a Narrow Lane, and the QNX Runs Behind It</h1>
-    <p class="note">Top: a scripted illustration of three cars in a narrow alley, without and with our give-way protocol. Bottom: results and log excerpts from our recorded 2026-12-14 runs on QNX SDP 8.0.6 (<code>visualizer/data/qnx_redo_20261214.json</code>).</p>
+    <p class="note">Top: a scripted illustration of three cars in a narrow alley, without and with our give-way protocol. Bottom: results and log excerpts from our recorded 2026-12-14 runs on QNX SDP 8.0.6 (<code>visualizer/data/qnx_redo_20261214.json</code>). Read more: <a href="https://github.com/jiarong0423/ephemeral-v2v-qnx">GitHub repository</a> · <a href="https://youtu.be/UlckO78Rtd8">demo video</a>.</p>
   </div>
   <button id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
 </div>
@@ -146,7 +146,7 @@
     <div class="cockpit-title"><span class="dot"></span><h2>Operator Cockpit: Recorded QNX 8.0.6 Runs</h2></div>
     <span class="badge" id="data-source-badge">Loading visualizer/data/qnx_redo_20261214.json…</span>
   </div>
-  <p class="note" style="margin-bottom:8px">Each tab shows one fault, what the car does, and the control run with that protection off. QNX runs in QEMU software emulation.</p>
+  <p class="note" style="margin-bottom:8px">Each tab shows one fault, what happens, and its control run. QNX runs in QEMU software emulation.</p>
   <div class="tabs" role="tablist">
     <button class="tab active" id="tab-onetake" type="button" role="tab" aria-selected="true">1. The Other Car Goes Silent</button>
     <button class="tab" id="tab-td" type="button" role="tab" aria-selected="false">2. A CPU Is Switched Off (TimerDelegate)</button>
@@ -247,7 +247,7 @@ function renderOneTake() {
         <div class="card-title">Same Setup, Network Rules Removed From the Policy</div>
         <div class="metric bad">0 / 2 Judged</div>
         <div class="sub">${esc(ot.neg_result)}</div>
-        <div class="sub">QNX refuses Car A's sender at bind (errno=1), so Car B never hears the peer; the untyped echo test still passes (500/500).</div>
+        <div class="sub">QNX refuses Car A's sender at bind (errno=1), so Car B never hears the peer and enters on its own permit; the untyped echo test still passes (500/500).</div>
       </div>
     </div>
     <div class="viz-box">

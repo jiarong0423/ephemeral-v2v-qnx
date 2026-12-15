@@ -41,7 +41,7 @@ What this shows: the clearance report of the animation's planned manoeuvre ends 
 ## Step 4: audit of the recorded QNX secpol log
 
 ```bash
-bash scripts/g23_qnx_check.sh evidence/qnx_806/logs/g23s_qnx_secpol.serial.clean.log secpol secure
+bash scripts/g23_qnx_check.sh evidence/qnx_806/redo_20261214/rerun_qnx_20261214/g23s/qnx_secpol.serial.clean.log secpol secure
 ```
 
 Expect-regex: `CHECK secpol ALL PASS`
