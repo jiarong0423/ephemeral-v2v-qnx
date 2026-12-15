@@ -1,0 +1,10 @@
+# net_verify <local-path> pairs=1 trials=2 host_rehearsal=False thresholds={"echo_sent": 500, "echo_lost_max": 5, "est_min_ms": 380, "est_max_ms": 650, "stop_after_kill_max_ms": 100, "nrx_pre_min": 5, "judged_share_min": 0.8}
+CHECK ROW net_echo pair1 PASS sent=500 rcvd=500 lost=0 dup=0 fin_ack=1 server_fin=1
+CHECK T-DENOM PASS (0 problems)
+CHECK ROW net_peer_stale INCONCLUSIVE planned=2 judged=0 (0%, need 80%) ok=0 flagged=0 not_judged={'car A shows no successful kill for this trial': 2}
+FINDING NET-REPLAY NOT EXERCISED: car B's gate refused 0 duplicated or reordered frames as 'dup' in 1 impaired trials (injected in B's receiver, after the real network); frames refused as late over all trials: 0
+CHECK NET-VERIFY INCONCLUSIVE {"net_echo": ["PASS"], "net_peer_stale": "INCONCLUSIVE"}
+CHECK ONETAKE trial 0 FAIL dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=-
+CHECK ONETAKE trial 1 FAIL dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=-
+CHECK ONETAKE-CHAIN FAIL trials=2 dev_present=2 entered=2 procy_ok=0
+CHECK SECPOL-DENIALS PASS carA=0 carB=0

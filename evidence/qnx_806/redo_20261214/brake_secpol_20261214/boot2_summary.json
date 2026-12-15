@@ -1,0 +1,55 @@
+{
+ "boot": 2,
+ "seconds": 683,
+ "qemu_peak_rss_mb": 396,
+ "rows": {
+  "gate_kill": {
+   "n": 18,
+   "braked": 18,
+   "median_ms": 5.0,
+   "p99_ms": 11,
+   "max_ms": 11,
+   "over_10ms": 1,
+   "reasons": [
+    "gate_dead"
+   ]
+  },
+  "gate_kill_expiry": {
+   "n": 18,
+   "braked": 18,
+   "median_ms": 446.0,
+   "p99_ms": 496,
+   "max_ms": 496,
+   "over_10ms": 18,
+   "reasons": [
+    "permit_expired"
+   ]
+  },
+  "_none_": {
+   "n": 0,
+   "braked": 0
+  },
+  "dev_gate_kill": {
+   "n": 18,
+   "braked": 18,
+   "median_ms": 8.5,
+   "p99_ms": 12,
+   "max_ms": 12,
+   "over_10ms": 2,
+   "reasons": [
+    "gate_dead"
+   ]
+  },
+  "dev_resv_kill": {
+   "n": 18,
+   "braked": 18,
+   "median_ms": 57.5,
+   "p99_ms": 86,
+   "max_ms": 86,
+   "over_10ms": 18,
+   "reasons": [
+    "resv_down"
+   ]
+  }
+ }
+}

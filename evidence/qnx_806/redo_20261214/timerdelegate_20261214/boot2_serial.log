@@ -1,0 +1,68 @@
+FOUND GICv3 ITS
+** CPU 0 PE is not awake
+** CPU 1 PE is not awake
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - 
+ target=0 lun=0     Direct-Access(0) - VIRTIO  Rev: 
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+[rev] source revision td-20261214 (content hash of qnx_target/src, tests, include, Makefile)
+[variant] c
+=== V2V MINI START ===
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le
+=== TD BEGIN ===
+[TD] uname: QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le
+[TD] /dev/v2v_ttl present after 1s
+=== [QNXRUN] vehicles ===
+[SHED-PM] start: 10 cycles (8 with TimerDelegate, 2 without), hold 3000 ms
+[SHED-VEH] start: 72 s, one frame every 100 ms, TTL 300 ms, device /dev/v2v_ttl, event subscription handle=1
+[SHED-PM] cycle=0 cpu=1 delegate=1 pin=0 policy=0 delegate_rc=0 offline_rc=0 online_while_off=1 reclaim_rc=0 online_rc=0 online_after=2 trigger_off=0 trigger_on=0 done=1 result=CYCLE_DONE
+[SHED-PM] cycle=1 cpu=0 delegate=1 pin=0 policy=0 delegate_rc=0 offline_rc=0 online_while_off=1 reclaim_rc=0 online_rc=0 online_after=2 trigger_off=0 trigger_on=0 done=1 result=CYCLE_DONE
+[SHED-PM] cycle=2 cpu=1 delegate=1 pin=0 policy=0 delegate_rc=0 offline_rc=0 online_while_off=1 reclaim_rc=0 online_rc=0 online_after=2 trigger_off=0 trigger_on=0 done=1 result=CYCLE_DONE
+[SHED-PM] cycle=3 cpu=0 delegate=1 pin=0 policy=0 delegate_rc=0 offline_rc=0 online_while_off=1 reclaim_rc=0 online_rc=0 online_after=2 trigger_off=0 trigger_on=0 done=1 result=CYCLE_DONE
+[SHED-PM] cycle=4 cpu=1 delegate=1 pin=0 policy=0 delegate_rc=0 offline_rc=0 online_while_off=1 reclaim_rc=0 online_rc=0 online_after=2 trigger_off=0 trigger_on=0 done=1 result=CYCLE_DONE
+[SHED-PM] cycle=5 cpu=0 delegate=1 pin=0 policy=0 delegate_rc=0 offline_rc=0 online_while_off=1 reclaim_rc=0 online_rc=0 online_after=2 trigger_off=0 trigger_on=0 done=1 result=CYCLE_DONE
+[SHED-PM] cycle=6 cpu=1 delegate=1 pin=0 policy=0 delegate_rc=0 offline_rc=0 online_while_off=1 reclaim_rc=0 online_rc=0 online_after=2 trigger_off=0 trigger_on=0 done=1 result=CYCLE_DONE
+[SHED-PM] cycle=7 cpu=0 delegate=1 pin=0 policy=0 delegate_rc=0 offline_rc=0 online_while_off=1 reclaim_rc=0 online_rc=0 online_after=2 trigger_off=0 trigger_on=0 done=1 result=CYCLE_DONE
+[SHED-PM] cycle=8 cpu=1 delegate=0 pin=0 policy=0 delegate_rc=-1000 offline_rc=0 online_while_off=1 reclaim_rc=-1000 online_rc=0 online_after=2 trigger_off=0 trigger_on=0 done=1 result=CYCLE_DONE
+[SHED-PM] cycle=9 cpu=0 delegate=0 pin=0 policy=0 delegate_rc=-1000 offline_rc=0 online_while_off=1 reclaim_rc=-1000 online_rc=0 online_after=2 trigger_off=0 trigger_on=0 done=1 result=CYCLE_DONE
+[SHED-PM] summary delegated cycles ok: cpu1=4/4 cpu0=4/4 first10_avg_ms=3032 last10_avg_ms=3032
+[SHED-VEH] phase=0 dur_ms=3022 sweeps=151 sweep_rate_per_s=50.0 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=19734
+[SHED-VEH] phase=1 dur_ms=3015 sweeps=150 sweep_rate_per_s=49.7 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=22556
+[SHED-VEH] phase=2 dur_ms=3021 sweeps=151 sweep_rate_per_s=50.0 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=3 dur_ms=3021 sweeps=152 sweep_rate_per_s=50.3 writes_ok=27 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=4 dur_ms=3018 sweeps=150 sweep_rate_per_s=49.7 writes_ok=25 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=5 dur_ms=3017 sweeps=151 sweep_rate_per_s=50.1 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=6 dur_ms=3020 sweeps=151 sweep_rate_per_s=50.0 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=7 dur_ms=3018 sweeps=151 sweep_rate_per_s=50.0 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=8 dur_ms=3017 sweeps=151 sweep_rate_per_s=50.1 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=9 dur_ms=3016 sweeps=151 sweep_rate_per_s=50.1 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=10 dur_ms=3016 sweeps=151 sweep_rate_per_s=50.1 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=11 dur_ms=3019 sweeps=151 sweep_rate_per_s=50.0 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=12 dur_ms=3019 sweeps=150 sweep_rate_per_s=49.7 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=13 dur_ms=3014 sweeps=151 sweep_rate_per_s=50.1 writes_ok=25 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=14 dur_ms=3019 sweeps=151 sweep_rate_per_s=50.0 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=15 dur_ms=3015 sweeps=151 sweep_rate_per_s=50.1 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=16 dur_ms=3017 sweeps=151 sweep_rate_per_s=50.1 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=17 dur_ms=3017 sweeps=151 sweep_rate_per_s=50.0 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=25271
+[SHED-VEH] phase=18 dur_ms=3018 sweeps=150 sweep_rate_per_s=49.7 writes_ok=26 writes_fail=0 max_active=3 max_late_so_far_us=27388
+[SHED-VEH] phase=19 dur_ms=3022 sweeps=1 sweep_rate_per_s=0.3 writes_ok=25 writes_fail=0 max_active=3 max_late_so_far_us=27388
+[SHED-VEH] phase=20 dur_ms=11660 sweeps=581 sweep_rate_per_s=49.8 writes_ok=100 writes_fail=0 max_active=3 max_late_so_far_us=37490
+[SHED-VEH] summary phases=21 min_sweep_rate_offline_phases=0.3 min_sweep_rate_other_phases=49.7 max_active=3 writes_fail=0
+[SHED-VEH] end active_after_600ms=0 total_evicted=592 max_evict_lateness_us=37490 sweeps=3530 writes_ok=618 writes_refused=0 phases=21
+[QNXRUN] vehicles rc=0
+[TD] resmgr log lines: 621
+=== TD END ===
+=== V2V MINI END ===
+
+To exit QEMU, type <ctrl>a x
+
+Process count:21
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le

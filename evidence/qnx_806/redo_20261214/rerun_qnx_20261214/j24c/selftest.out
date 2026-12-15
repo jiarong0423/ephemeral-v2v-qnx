@@ -1,0 +1,12 @@
+PASS dry:BOOT-MARK start=True end=True usb=no secpol_file=True resmgr_dev=True
+PASS dry:GA-UNIT j24c_ga:rc=0 j24c_ga_dev:rc=0 j24c_j23b:rc=0 j24c_neg_resv:OK j24c_neg_hash:OK j24c_neg_cell:OK j24c_neg_def:OK j24c_neg_down:OK
+PASS dry:GA-DOWN-QNX resv_down_in_log=True fb_or_down=True
+PASS dry:J24C-PROC rc=0 loop_p99_present=True
+PASS dry:GC-PROBE secpol=1 rp_bad=none tc_bad=none gate_alive=1 dummy_alive_before=1 dummy_exited=1
+FAIL dry:GC-BUDGET NOT-JUDGED J23D baseline missing (evidence/j24c_inputs/j23d_qnx_nopol.serial.clean.log is not in the repo) | n_low=20000 n_same=20000 p99_low=1050.0us p99_same=13625.0us (p99_sep=12.98x(>=2.0x) p999 same=30581.0us vs low=30446.0us)
+INFO dry: CHECK GT-HS2MAP PASS n=210(min=200,idx=207) T_switch p50=5ms p99=5ms max=5ms(budget=120ms) wo=0 post_commit_ill=0 ctr_delta=0 trans_ok=1
+INFO dry: CHECK GT-MAP2RET PASS n=210(min=200,idx=207) T_switch p50=8ms p99=8ms max=8ms(budget=120ms) wo=0 post_commit_ill=0 ctr_delta=0 trans_ok=1
+INFO dry: CHECK GT ALL PASS total_episodes=420
+PASS dry:GT-SW episodes=420 (4 configs x 105 target)
+CHECK dry FAILURES
+SELFTEST dry rc=1

@@ -349,6 +349,7 @@ static const row_t ROWS[] = {
 #ifdef V2V_J24C
     {"dev_gate_kill", "Y", "dev", K_GATE_KILL, 0, 1, 0, 1, "none", 0, 0, 0},              /* J24Y: J24C gate on /dev/v2v_ttl, gate killed */
     {"dev_resv_kill", "Y", "resv", K_RESV_KILL, 0, 1, 0, 1, "none", 0, 0, 0},             /* J24Y: the resource manager killed */
+    {"dev_net_peer_stale", "N", "dev+stale", K_NET_STALE, 0, 1, 0, 0, "none", 0, 0, 0},   /* one take: car B's J24C gate on /dev/v2v_ttl, car A (other VM) killed */
     {"commit_stall", "Y", "stall", K_CSTALL, 0, 1, 0, 0, "none", 0, 0, 0},                /* J24Y: new round, the commit never comes */
     {"commit_follow", "Y", "follow", K_CSTALL, 0, 1, 1, 0, "none", 0, 0, 0},              /* J24Y: its control, the commit follows */
 #endif
@@ -468,7 +469,7 @@ static int run_trial(const char *logdir, const row_t *rw, int k, tres_t *R) {
     snprintf(R->dir, sizeof(R->dir), "%s", D);
     make_rundir(D);
     const int arg = (rw->kind == K_PEER && !strcmp(rw->peer_fault, "skew") && (k % 2)) ? -rw->arg : rw->arg;
-    uint64_t t_f = (k % 2 == 0 ? 1800U : 3500U) + (uint64_t)(k / 2) * 400U;
+    uint64_t t_f = (k % 2 == 0 ? 1800U : 3500U) + (uint64_t)((k % 18) / 2) * 400U;   /* F1: cycle the 18 in-segment kill moments */
     if (rw->kind == K_INTRUDER) t_f = rw->early ? 300U : 6000U;   /* inside (J23C): ENTRY commit + 500 / 1400 ms below; T0 + 6 s only if no entry */
     #ifdef V2V_J24
     /* J24Y (round 3): row helpers. ym: 2 = J24C gate on /dev/v2v_ttl, 1 = J24C gate with the in-process reservation; both take the fault
@@ -530,6 +531,8 @@ static int run_trial(const char *logdir, const row_t *rw, int k, tres_t *R) {
     const int by_uid = strcmp(g_mode, "host") != 0;
     pid_t pg = 0, pa = 0, pp = 0, pc = 0, pr = 0, pq = 0, pl[3] = {0, 0, 0};
     pid_t rg = 0, rp_ = 0, rc = 0, rr = 0, rq = 0;
+    pid_t pc2 = 0, rc2 = 0;   /* one take: second communication process (radio forwarder) */
+    char lgc2[700] = "";
 #ifdef V2V_J24
     /* J24 A: gate FIFO 66 + timer pulse 66, actuation 65 (J24_A=0: 40 / 40 / 40); B off only in the row gate_kill_expiry (--no-death);
      * F9 load rows: the load SCHED_RR 40 (= the old gate priority) and the unprivileged roles at 40 RR with it (J24_LOAD_PRIO, J24_PEER_PRIO) */
@@ -564,6 +567,13 @@ static int run_trial(const char *logdir, const row_t *rw, int k, tres_t *R) {
         char *a[] = {"comm", "--log", lgp[J23B_R_COMM], ym ? "--j24y-commit" : (rw->load ? "--prio" : NULL), ym ? "--fkey" : j24p, ym ? ykey : "--rr",
                      ym ? "--gt-seg" : NULL, yseg, !strcmp(rw->name, "commit_follow") ? "--j24y-follow" : NULL, NULL}; pc = spawn_role(J23B_R_COMM, a, lgp[J23B_R_COMM]); rc = role_pid(lgp[J23B_R_COMM], pc);
         char *b[] = {rw->kind == K_NET_STALE ? "netrx" : "peer", "--fkey", K.fr, "--fault", (char *)rw->peer_fault, "--arg", as, "--log", lgp[J23B_R_RADIO], rw->load ? "--prio" : NULL, j24p, "--rr", NULL};
+        if (ym && rw->kind == K_NET_STALE) {
+            /* one take (dev_net_peer_stale): the commit sender above does not serve the j23b_comm name, so car A's beacons from netrx
+             * would reach no one. A second communication process (same role, plain radio forwarder) serves that name and hands each
+             * beacon to the gate as J23B_MT_PEER; the gate code is unchanged. */
+            snprintf(lgc2, sizeof(lgc2), "%s/comm_fwd.log", D); touch_log(lgc2, J23B_UID[J23B_R_COMM]);
+            char *f[] = {"comm", "--log", lgc2, NULL}; pc2 = spawn_role(J23B_R_COMM, f, lgc2); rc2 = role_pid(lgc2, pc2);
+        }
         pr = spawn_role(J23B_R_RADIO, b, lgp[J23B_R_RADIO]); rr = role_pid(lgp[J23B_R_RADIO], pr);
     }
     if (rw->load) for (int i = 0; i < 3; i++) {
@@ -762,7 +772,7 @@ static int run_trial(const char *logdir, const row_t *rw, int k, tres_t *R) {
     if (stall_state == 1) sigpid(rg, SIGCONT);
     j23b_cli_close(hc);
     R->gate_alive = pg > 0 && alive_pid(rg);
-    stop_pid(&pp, 0); stop_pid(&pr, rr); stop_pid(&pc, rc); stop_pid(&pq, rq);
+    stop_pid(&pp, 0); stop_pid(&pr, rr); stop_pid(&pc, rc); stop_pid(&pq, rq); stop_pid(&pc2, rc2);
     for (int i = 0; i < 3; i++) stop_pid(&pl[i], 0);
     sleep_ms(100);
     stop_pid(&pa, 0); stop_pid(&pg, rg);

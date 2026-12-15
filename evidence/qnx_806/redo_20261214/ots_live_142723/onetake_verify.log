@@ -1,0 +1,12 @@
+# net_verify <local-path> pairs=1 trials=4 host_rehearsal=False thresholds={"echo_sent": 500, "echo_lost_max": 5, "est_min_ms": 380, "est_max_ms": 650, "stop_after_kill_max_ms": 100, "nrx_pre_min": 5, "judged_share_min": 0.8}
+CHECK ROW net_echo pair1 PASS sent=500 rcvd=500 lost=0 dup=0 fin_ack=1 server_fin=1
+CHECK T-DENOM PASS (0 problems)
+CHECK ROW net_peer_stale PASS planned=4 judged=4 (100%, need 80%) ok=4 flagged=0 not_judged={} | est_ms median=504 min=494 max=506 | harness onset->brake ms median=508 max=512 (includes the request's way to car A)
+FINDING NET-REPLAY EXERCISED: car B's gate refused 39 duplicated or reordered frames as 'dup' in 2 impaired trials (injected in B's receiver, after the real network); frames refused as late over all trials: 0
+CHECK NET-VERIFY PASS {"net_echo": ["PASS"], "net_peer_stale": "PASS"}
+CHECK ONETAKE trial 0 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 1 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 2 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 3 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE-CHAIN PASS trials=4 dev_present=4 entered=4 procy_ok=4
+CHECK SECPOL-DENIALS PASS carA=0 carB=0

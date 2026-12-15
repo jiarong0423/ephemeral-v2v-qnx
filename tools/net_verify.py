@@ -23,10 +23,10 @@ from pathlib import Path
 
 TH = {"echo_sent": 500, "echo_lost_max": 5, "est_min_ms": 380, "est_max_ms": 650, "stop_after_kill_max_ms": 100,
       "nrx_pre_min": 5, "judged_share_min": 0.80}
-PROC = re.compile(r"\[PROC\]\s+net_peer_stale\s+\S+\s+trial\s+(\d+)\s.*?wo\(act/oracle\)\s+(\d+)/(\d+).*?"
+PROC = re.compile(r"\[PROC\]\s+(?:dev_)?net_peer_stale\s+\S+\s+trial\s+(\d+)\s.*?wo\(act/oracle\)\s+(\d+)/(\d+).*?"
                   r"fallback\s+(\d+)\s+\(([^)]*)\)\s+onset->brake\s+(-?\d+)\s+detect->safe\s+(-?\d+)\s+onset->safe\s+(-?\d+)")
 POS = re.compile(r"pos entries/mismatch/wo\s+(\d+)/(\d+)/(\d+)")
-PROCN = re.compile(r"\[PROCN\]\s+net_peer_stale\s+trial\s+(\d+)\s+(.*\S)")
+PROCN = re.compile(r"\[PROCN\]\s+(?:dev_)?net_peer_stale\s+trial\s+(\d+)\s+(.*\S)")
 KV = re.compile(r"(\w+)=(\S+)")
 NKEYS = ("onset", "fb_at", "reason", "last_seq", "last_ts", "last_rx", "nrx_pre", "killreq", "sig_rc", "peer_ok",
          "peer_late", "peer_dup", "pre_fallback", "fallback")

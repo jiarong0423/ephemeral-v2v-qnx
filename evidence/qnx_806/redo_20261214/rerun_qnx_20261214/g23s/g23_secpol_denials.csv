@@ -1,0 +1,7 @@
+tag,cond,load_id,pid,frames,overruns,pre_try,pre_ok,pre_eperm,pre_eacces,pre_other,post_try,post_ok,post_eperm,post_eacces,post_other,ended
+secpol,low,0,761878,300,0,1,0,1,0,0,300,0,300,0,0,0
+secpol,low,1,761881,360,0,1,0,1,0,0,360,0,360,0,0,0
+secpol,low,2,765978,672,0,1,0,1,0,0,672,0,672,0,0,1
+secpol,same,0,1425430,914,0,1,0,1,0,0,914,0,914,0,0,1
+secpol,same,1,1425433,915,0,1,0,1,0,0,915,0,915,0,0,1
+secpol,same,2,1429527,914,0,1,0,1,0,0,914,0,914,0,0,1

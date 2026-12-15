@@ -1,0 +1,37 @@
+2026-12-14 12:19:08,231 INFO public tree <local-path> | secpol A=True B=True net_rules=True
+2026-12-14 12:19:08,926 INFO compiling (source fingerprint 8d246cb6c94c4672)
+2026-12-14 12:19:56,699 INFO building the boot image
+2026-12-14 12:20:10,146 INFO compiling (source fingerprint 8d246cb6c94c4672)
+2026-12-14 12:20:57,305 INFO building the boot image
+2026-12-14 12:21:10,851 INFO car link: -netdev socket
+2026-12-14 12:22:15,095 INFO pair 1 running 64 s, 4 trial lines, RSS A/B 284/314 MB, memory free 70%
+2026-12-14 12:23:15,279 INFO pair 1 running 124 s, 10 trial lines, RSS A/B 284/330 MB, memory free 68%
+2026-12-14 12:24:15,479 INFO pair 1 running 185 s, 16 trial lines, RSS A/B 284/330 MB, memory free 72%
+2026-12-14 12:24:30,545 INFO pair 1 done: {"pair": 1, "status": "end", "seconds": 200, "link": "socket", "single_nic": true, "qemu_peak_rss_mb": {"A": 285, "B": 331}, "trial_lines": 18, "procn_lines": 18}
+2026-12-14 12:24:30,547 INFO car A: requested secpol=secure | mode secpol=secure yes | J23B-SECPOL-FILE present yes | denials=0
+2026-12-14 12:24:30,547 INFO car B: requested secpol=secure | mode secpol=secure yes | J23B-SECPOL-FILE present yes | denials=0
+2026-12-14 12:24:30,622 INFO CHECK ROW net_echo pair1 PASS sent=500 rcvd=500 lost=0 dup=0 fin_ack=1 server_fin=1
+2026-12-14 12:24:30,623 INFO CHECK T-DENOM PASS (0 problems)
+2026-12-14 12:24:30,623 INFO CHECK ROW net_peer_stale PASS planned=18 judged=18 (100%, need 80%) ok=18 flagged=0 not_judged={} | est_ms median=502 min=476 max=514 | harness onset->brake ms median=508 max=521 (includes the request's way to car A)
+2026-12-14 12:24:30,623 INFO CHECK NET-VERIFY PASS {"net_echo": ["PASS"], "net_peer_stale": "PASS"}
+2026-12-14 12:24:30,623 INFO CHECK ONETAKE trial 0 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,623 INFO CHECK ONETAKE trial 1 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,623 INFO CHECK ONETAKE trial 2 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,623 INFO CHECK ONETAKE trial 3 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,623 INFO CHECK ONETAKE trial 4 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,623 INFO CHECK ONETAKE trial 5 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,623 INFO CHECK ONETAKE trial 6 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,624 INFO CHECK ONETAKE trial 7 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,624 INFO CHECK ONETAKE trial 8 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,624 INFO CHECK ONETAKE trial 9 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,624 INFO CHECK ONETAKE trial 10 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,624 INFO CHECK ONETAKE trial 11 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,624 INFO CHECK ONETAKE trial 12 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,624 INFO CHECK ONETAKE trial 13 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,624 INFO CHECK ONETAKE trial 14 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,624 INFO CHECK ONETAKE trial 15 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,624 INFO CHECK ONETAKE trial 16 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,624 INFO CHECK ONETAKE trial 17 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+2026-12-14 12:24:30,624 INFO CHECK ONETAKE-CHAIN PASS trials=18 dev_present=18 entered=18 procy_ok=18
+2026-12-14 12:24:30,624 INFO CHECK SECPOL-DENIALS PASS carA=0 carB=0
+2026-12-14 12:24:30,624 INFO ONETAKE PASS: <local-path>

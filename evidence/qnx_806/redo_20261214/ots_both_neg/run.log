@@ -1,0 +1,18 @@
+2026-12-14 12:16:15,471 INFO public tree <local-path> | secpol A=True B=True net_rules=False
+2026-12-14 12:16:16,359 INFO compiling (source fingerprint 8d246cb6c94c4672)
+2026-12-14 12:17:05,784 INFO building the boot image
+2026-12-14 12:17:19,214 INFO compiling (source fingerprint 8d246cb6c94c4672)
+2026-12-14 12:18:06,711 INFO building the boot image
+2026-12-14 12:18:20,179 INFO car link: -netdev socket
+2026-12-14 12:18:59,367 INFO pair 1 done: {"pair": 1, "status": "end", "seconds": 39, "link": "socket", "single_nic": true, "qemu_peak_rss_mb": {"A": 292, "B": 305}, "trial_lines": 2, "procn_lines": 2}
+2026-12-14 12:18:59,369 INFO car A: requested secpol=secure | mode secpol=secure yes | J23B-SECPOL-FILE present yes | denials=0
+2026-12-14 12:18:59,369 INFO car B: requested secpol=secure | mode secpol=secure yes | J23B-SECPOL-FILE present yes | denials=0
+2026-12-14 12:18:59,443 INFO CHECK ROW net_echo pair1 PASS sent=500 rcvd=500 lost=0 dup=0 fin_ack=1 server_fin=1
+2026-12-14 12:18:59,443 INFO CHECK T-DENOM PASS (0 problems)
+2026-12-14 12:18:59,443 INFO CHECK ROW net_peer_stale INCONCLUSIVE planned=2 judged=0 (0%, need 80%) ok=0 flagged=0 not_judged={'car A shows no successful kill for this trial': 2}
+2026-12-14 12:18:59,443 INFO CHECK NET-VERIFY INCONCLUSIVE {"net_echo": ["PASS"], "net_peer_stale": "INCONCLUSIVE"}
+2026-12-14 12:18:59,443 INFO CHECK ONETAKE trial 0 FAIL dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=-
+2026-12-14 12:18:59,443 INFO CHECK ONETAKE trial 1 FAIL dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=-
+2026-12-14 12:18:59,443 INFO CHECK ONETAKE-CHAIN FAIL trials=2 dev_present=2 entered=2 procy_ok=0
+2026-12-14 12:18:59,443 INFO CHECK SECPOL-DENIALS PASS carA=0 carB=0
+2026-12-14 12:18:59,443 ERROR ERROR ONETAKE FAIL (net_verify=not PASS own=FAIL denials=PASS): <local-path>

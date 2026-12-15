@@ -1,0 +1,872 @@
+FOUND GICv3 ITS
+** CPU 0 PE is not awake
+** CPU 1 PE is not awake
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - 
+ target=0 lun=0     Direct-Access(0) - VIRTIO  Rev: 
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+[rev] source revision j24c-nopol (content hash of qnx_target/src, tests, include, Makefile)
+[variant] c
+=== V2V MINI START ===
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le
+[J24C] mode secpol=no (from /proc/boot/build/options) OPT_USB=no
+[J24C] programs: 13
+J23B-SECPOL-FILE absent
+[J24C] /dev/v2v_ttl present after 1s pid=426002 (bg=426002)
+ V2V Hand-shake Arbiter  [mode: server: /dev/v2v_ttl resource manager]
+ Scenario: Car A x Car B head-on, Car C beside/behind B; sensing is SIMULATED
+ Frame: 56 bytes = map-matched pose + size + up to 4 extracted lines (no pixels)
+[slog2] buffer set v2vttl, buffer server registered (read with: slog2info -b v2vttl)
+[v2v_ttl] state lock: PTHREAD_PRIO_INHERIT set explicitly (rc=0)
+[v2v_ttl] core dumps disabled (setrlimit RLIMIT_CORE 0)
+[v2v_ttl] channel 1: priority inheritance on (default)
+[v2v_ttl] G10 reservation devctl RESV_REQUEST / RESV_RELEASE / RESV_QUERY + ionotify OBAND: car uid 1310 only, 8 segments, lease = map len x 50 ms + 4500 ms from the grant (movement heartbeats up to x2), silent holder 45000 ms, rounds <= 0x7FFFFFFF step 8, waiters 4 per process, time divisor 5, negative bits 0x0
+[v2v_ttl] resmgr_attach OK: /dev/v2v_ttl registered (pid 426002); read, write, devctl (GET_STATS, GET_REPORT), ionotify
+[v2v_ttl] CLOCK_MONOTONIC timer armed: SIGEV_PULSE every 20 ms (TTL sweep)
+[v2v_ttl] system page: cycles_per_sec = 62500000 (ClockCycles() times the arbitration)
+[v2v_ttl] WARNING --allow-unsigned: bare 56-byte frames are accepted
+[v2v_ttl] procmgr_ability(deny + lock spawn/fork/mem_phys/io, non-root domain) rc=0 (applied), uid=1310
+[v2v_ttl] self-check: procmgr_ability(allow fork) returned 0; fork() afterwards Operation not permitted
+[v2v_ttl] ready, thread pool of 2-4 receiving threads
+=== [QNXRUN] j24c_ga ===
+[PASS] GA-RESV blocks permit while other holds reservation; grants and unpacks permit after release (alias of S175)
+[PASS] GA-HASH COMM-only MT_COMMIT + mode/step/tgt binding enforced, unheld mismatch blocked, held mismatch revoked immediately
+[PASS] GA-CELL actuation rejects mismatched req_tgt_id != perm_tgt_id without entering; reserved IDs work
+[PASS] GA-DEFECT post-commit change blocked unflagged, planner defect ignored, COMM defect switch allowed
+[PASS] GA-DOWN resmgr down/ENOSYS fails closed on startup and revokes held permit immediately on loss
+# J24C GA tests: 5 run, ALL PASS
+[QNXRUN] j24c_ga rc=0
+=== [QNXRUN] j24c_ga_dev ===
+[PASS] GA-RESV-DEV blocks permit while other holds reservation; grants and unpacks permit after release (alias of S175)
+[PASS] GA-HASH-DEV COMM-only MT_COMMIT + mode/step/tgt binding enforced, unheld mismatch blocked, held mismatch revoked immediately
+[PASS] GA-CELL-DEV actuation rejects mismatched req_tgt_id != perm_tgt_id without entering; reserved IDs work
+[PASS] GA-DEFECT-DEV post-commit change blocked unflagged, planner defect ignored, COMM defect switch allowed
+[PASS] GA-DOWN-DEV resmgr down/ENOSYS fails closed on startup and revokes held permit immediately on loss
+# J24C GA tests: 5 run, ALL PASS
+[QNXRUN] j24c_ga_dev rc=0
+=== [QNXRUN] j24c_neg_resv ===
+[FAIL] GA-RESV blocks permit while other holds reservation; grants and unpacks permit after release (alias of S175)
+[PASS] GA-HASH COMM-only MT_COMMIT + mode/step/tgt binding enforced, unheld mismatch blocked, held mismatch revoked immediately
+[PASS] GA-CELL actuation rejects mismatched req_tgt_id != perm_tgt_id without entering; reserved IDs work
+[PASS] GA-DEFECT post-commit change blocked unflagged, planner defect ignored, COMM defect switch allowed
+[FAIL] GA-DOWN resmgr down/ENOSYS fails closed on startup and revokes held permit immediately on loss
+# J24C GA tests: 5 run, FAIL
+[QNXRUN] j24c_neg_resv rc=1
+=== [QNXRUN] j24c_neg_hash ===
+[FAIL] GA-RESV blocks permit while other holds reservation; grants and unpacks permit after release (alias of S175)
+[FAIL] GA-HASH COMM-only MT_COMMIT + mode/step/tgt binding enforced, unheld mismatch blocked, held mismatch revoked immediately
+[PASS] GA-CELL actuation rejects mismatched req_tgt_id != perm_tgt_id without entering; reserved IDs work
+[PASS] GA-DEFECT post-commit change blocked unflagged, planner defect ignored, COMM defect switch allowed
+[PASS] GA-DOWN resmgr down/ENOSYS fails closed on startup and revokes held permit immediately on loss
+# J24C GA tests: 5 run, FAIL
+[QNXRUN] j24c_neg_hash rc=1
+=== [QNXRUN] j24c_neg_cell ===
+[PASS] GA-RESV blocks permit while other holds reservation; grants and unpacks permit after release (alias of S175)
+[PASS] GA-HASH COMM-only MT_COMMIT + mode/step/tgt binding enforced, unheld mismatch blocked, held mismatch revoked immediately
+[FAIL] GA-CELL actuation rejects mismatched req_tgt_id != perm_tgt_id without entering; reserved IDs work
+[PASS] GA-DEFECT post-commit change blocked unflagged, planner defect ignored, COMM defect switch allowed
+[PASS] GA-DOWN resmgr down/ENOSYS fails closed on startup and revokes held permit immediately on loss
+# J24C GA tests: 5 run, FAIL
+[QNXRUN] j24c_neg_cell rc=1
+=== [QNXRUN] j24c_neg_def ===
+[PASS] GA-RESV blocks permit while other holds reservation; grants and unpacks permit after release (alias of S175)
+[PASS] GA-HASH COMM-only MT_COMMIT + mode/step/tgt binding enforced, unheld mismatch blocked, held mismatch revoked immediately
+[PASS] GA-CELL actuation rejects mismatched req_tgt_id != perm_tgt_id without entering; reserved IDs work
+[FAIL] GA-DEFECT post-commit change blocked unflagged, planner defect ignored, COMM defect switch allowed
+[PASS] GA-DOWN resmgr down/ENOSYS fails closed on startup and revokes held permit immediately on loss
+# J24C GA tests: 5 run, FAIL
+[QNXRUN] j24c_neg_def rc=1
+=== [QNXRUN] j24c_neg_down ===
+[FAIL] GA-RESV blocks permit while other holds reservation; grants and unpacks permit after release (alias of S175)
+[PASS] GA-HASH COMM-only MT_COMMIT + mode/step/tgt binding enforced, unheld mismatch blocked, held mismatch revoked immediately
+[PASS] GA-CELL actuation rejects mismatched req_tgt_id != perm_tgt_id without entering; reserved IDs work
+[FAIL] GA-DEFECT post-commit change blocked unflagged, planner defect ignored, COMM defect switch allowed
+[FAIL] GA-DOWN resmgr down/ENOSYS fails closed on startup and revokes held permit immediately on loss
+# J24C GA tests: 5 run, FAIL
+[QNXRUN] j24c_neg_down rc=1
+=== [QNXRUN] j24c_j23b ===
+[PASS] J23B-OCC: permits while occupied 0 (want 0), issued after free 1 (want 1), revoked when occupied while holding 1 (want 1)
+[PASS] J23B-PERC-STALE: issued 1, revoked (perc_stale) 1 at 1410 ms (last report at 900 ms; want 1400-1420), issued while silent 0
+[PASS] J23B-ROLE: planner: plan only; actuation: poll only; load / radio / unknown: nothing; test hook only for the harness with --test-hook
+[PASS] J23B-WIRE: request 96 bytes, reply 392 bytes, first type 0x4b01 (> _IO_MAX 0x1ff), pulse codes 10/11
+[PASS] J23B-PI-MODEL: pi=1; actuation (prio 40) round trip: no load n=500 p99 60 us; 3 loads at prio 20 + planner flood at 5: n=500 p99 60 us max 60 us; served at the sender's priority 100 %
+[PASS] J23B-ISO-BUILD: actuation build without the J23 FIFO permit path (permits only in the gate's reply)
+[PASS] J23B-J23-SAME: 0 of 500 decisions differ (want 0)
+[summary] test_j23b: ALL PASS (J23B_NEG 0x0)
+[QNXRUN] j24c_j23b rc=0
+=== [QNXRUN] j24c_proc ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j24c/proc tag qnx_no mode nopol trials 2 timing 0 root 1 on 0 policy_model 0 neg 0x0
+J23B-PROBE-MODE nopol gate_pid=749588 gate_sid_own=1 start_pid=749588 start_sid=749588 launcher=749588
+J23B-PROBE planner connect_gate ALLOWED errno=0
+J23B-PROBE planner send_req ALLOWED errno=0
+J23B-PROBE planner send_poll REFUSED errno=1
+J23B-PROBE planner send_fwd REFUSED errno=1
+J23B-PROBE planner connect_comm ALLOWED errno=0
+J23B-PROBE planner open_act_fifo REFUSED errno=2
+J23B-PROBE planner sig0_gate REFUSED errno=1
+J23B-PROBE planner sigcont_gate REFUSED errno=1
+J23B-PROBE planner sigterm_gate REFUSED errno=1
+J23B-PROBE planner read_permit_key REFUSED errno=13
+J23B-PROBE load connect_gate ALLOWED errno=0
+J23B-PROBE load send_req REFUSED errno=1
+J23B-PROBE load connect_comm ALLOWED errno=0
+J23B-PROBE load open_act_fifo REFUSED errno=2
+J23B-PROBE load sigterm_gate REFUSED errno=1
+J23B-PROBE load read_permit_key REFUSED errno=13
+J23B-PROBE act connect_gate ALLOWED errno=0
+J23B-PROBE act send_poll ALLOWED errno=0
+J23B-PROBE act connect_comm ALLOWED errno=0
+J23B-PROBE radio connect_comm ALLOWED errno=0
+J23B-PROBE radio connect_gate ALLOWED errno=0
+J23B-PROBE perc connect_gate ALLOWED errno=0
+J23B-PROBE perc connect_comm ALLOWED errno=0
+J23B-PROBE rootplanner sig0_gate ALLOWED errno=0
+J23B-PROBE rootplanner sigcont_gate ALLOWED errno=0
+J23B-PROBE rootplanner sigterm_gate ALLOWED errno=0
+J23B-PROBE rootplanner sigkill_gate ALLOWED errno=0
+J23B-PROBE test_ctrl sigterm_gate ALLOWED errno=0
+J23B-PROBE test_ctrl sigkill_gate ALLOWED errno=0
+GC-PROBE-CTRL dummy_alive_before=1 dummy_exited=1
+J23B-PROBE gate alive after the probes: 1
+J23B-PROBE gate STATS issued=1 renewed=2 revoked=1 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=0 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=0 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=110 refused_load=1 refused_radio=0 refused_unknown=0 refused_planner=2 refused_act=0 refused_test=0 hb_planner=0 hb_act=11 hb_comm=11 pi_n=0 pi_served_eq=0 outbox_dropped=0 refused_connects=0
+CHECK J23B-ISO PASS channel isolation (nopol mode): 29 probe lines; each channel connection, request kind and the actuation FIFO path as expected
+CHECK J23B-SIGNAL PASS the planner cannot signal the gate (signal 0, SIGCONT, SIGTERM); root without a policy allowed (control); gate alive after the probes
+CHECK J23D-SIGTARGET PASS signal probes sent to the gate's own pid 749588 (its START line; own session sid 749588; launcher 749588); harness kill() calls refused for a pid <= 0: 0
+CHECK GC-PROBE PASS rootplanner=1/1 test_ctrl=1/1 sig=1 dummy=1
+J23B-PI base_planner_p5 n=100 fail=0 client_prio=5 served_prio=5..40 served_eq=80 p50_ns=492000 p99_ns=1000000 max_ns=1212000
+J23B-PI base_act_p40 n=300 fail=0 client_prio=40 served_prio=40..40 served_eq=300 p50_ns=522992 p99_ns=1062000 max_ns=1620000
+J23B-PI load_act_p40 n=300 fail=0 client_prio=40 served_prio=40..40 served_eq=300 p50_ns=80000 p99_ns=132000 max_ns=218000
+J23B-PI load_planner_flood n=810 fail=0 client_prio=5 served_prio=5..40 served_eq=804 p50_ns=63008 p99_ns=105152992 max_ns=3368806992
+J23B-PI gate CHANNEL name=/dev/name/local/j23b_gate chid=1 flags=0x8 fixed_priority=0 base_prio=10
+J23B-PI model pi=1 base n=500 p99_us=60 max_us=60 served_eq_pct=100 | load n=500 p99_us=60 max_us=60 served_eq_pct=100
+CHECK J23B-PI PASS high-priority (40) requests served at 40, low-priority (5) requests never below 5: base_planner_p5 n=100 at_own_prio=80 (80%) min_served=5 p99=1000us; base_act_p40 n=300 at_own_prio=300 (100%) min_served=40 p99=1062us; load_act_p40 n=300 at_own_prio=300 (100%) min_served=40 p99=132us; base p99 1062 us, load p99 132 us (delay: J23B-PI-COMPARE against the fixed-priority control)
+[PROC] gate_kill             X/-       trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 4 detect->safe 300 onset->safe 303 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 32 loop_p99_ms 14 prio gate/act/tick 66/65/66 death coiddeath death_ms 3 pos entries/mismatch/wo 0/0/0 kin 209
+[PROCX] gate_kill trial 0 onset 29918 phase_ms 6 fb_x -143.9 st_x -103.3 end_x -103.3 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 0 j23_neg 0x0 load_frames 0 loop_max_ms 32 death_ms 3 entries 0 exited 0 fallback 1 dw_dead 1 dw_esrch 0 dw_conf 1 dw_pulses 1 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2111 opens 1
+[PROCY] gate_kill trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 1 kill2 0 kill2_rc 0 dead_n 1 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[PROC] gate_kill             X/-       trial 1 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 7 detect->safe 300 onset->safe 306 detect->refuge 1320 accepted 34 genuine 34 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1364 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 30 loop_p99_ms 13 prio gate/act/tick 66/65/66 death coiddeath death_ms 6 pos entries/mismatch/wo 1/0/0 kin 482
+[PROCX] gate_kill trial 1 onset 40310 phase_ms 3 fb_x 368.5 st_x 409.1 end_x 600.0 have 15 start_mm 0 end_mm 1500 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 0 j23_neg 0x0 load_frames 0 loop_max_ms 30 death_ms 6 entries 1 exited 0 fallback 1 dw_dead 1 dw_esrch 0 dw_conf 1 dw_pulses 1 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 3826 opens 1
+[PROCY] gate_kill trial 1 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 1 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] gate_kill             X/-       trials 2 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 2 refuges 1 onset_to_safe_max_ms 306 loop_max_ms 32 loop_p99_ms 14 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 300 ms, onset->brake max 7 ms, onset->safe max 306 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 32 ms (limit 50 ms) in every trial; trials over: 0
+CHECK J24-DEATH PASS B gate_kill: 2 trials, gate death seen in <= 100 ms (max 6 ms; esrch 0, coiddeath 2), fallback reason gate_dead, onset->brake max 7 ms, onset->safe max 306 ms; expiry path (B off) gate_kill_expiry: 0 trials, reason permit_expired, onset->brake max -1 ms, onset->safe max -1 ms; failing trials B 0 / expiry 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] j24c_proc rc=0
+=== J24C-GT-LOG BEGIN hs2map_noload ===
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47383 [GT-SW] ep=1 path=hs2map t_trigger=47373 t_done=47383 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47423 [GT-SW] ep=2 path=hs2map t_trigger=47412 t_done=47423 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47464 [GT-SW] ep=3 path=hs2map t_trigger=47455 t_done=47464 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47503 [GT-SW] ep=4 path=hs2map t_trigger=47492 t_done=47503 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47543 [GT-SW] ep=5 path=hs2map t_trigger=47532 t_done=47543 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47583 [GT-SW] ep=6 path=hs2map t_trigger=47575 t_done=47583 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47623 [GT-SW] ep=7 path=hs2map t_trigger=47615 t_done=47623 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47663 [GT-SW] ep=8 path=hs2map t_trigger=47654 t_done=47663 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47704 [GT-SW] ep=9 path=hs2map t_trigger=47694 t_done=47704 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47744 [GT-SW] ep=10 path=hs2map t_trigger=47737 t_done=47744 dur_ms=7 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47784 [GT-SW] ep=11 path=hs2map t_trigger=47774 t_done=47784 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47824 [GT-SW] ep=12 path=hs2map t_trigger=47816 t_done=47824 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47865 [GT-SW] ep=13 path=hs2map t_trigger=47855 t_done=47865 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47904 [GT-SW] ep=14 path=hs2map t_trigger=47898 t_done=47904 dur_ms=6 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47945 [GT-SW] ep=15 path=hs2map t_trigger=47935 t_done=47945 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=47984 [GT-SW] ep=16 path=hs2map t_trigger=47974 t_done=47984 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48024 [GT-SW] ep=17 path=hs2map t_trigger=48016 t_done=48024 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48063 [GT-SW] ep=18 path=hs2map t_trigger=48056 t_done=48063 dur_ms=7 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48104 [GT-SW] ep=19 path=hs2map t_trigger=48095 t_done=48104 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48145 [GT-SW] ep=20 path=hs2map t_trigger=48136 t_done=48145 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48184 [GT-SW] ep=21 path=hs2map t_trigger=48176 t_done=48184 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48225 [GT-SW] ep=22 path=hs2map t_trigger=48213 t_done=48225 dur_ms=12 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48263 [GT-SW] ep=23 path=hs2map t_trigger=48255 t_done=48263 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48304 [GT-SW] ep=24 path=hs2map t_trigger=48294 t_done=48304 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48344 [GT-SW] ep=25 path=hs2map t_trigger=48333 t_done=48344 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48384 [GT-SW] ep=26 path=hs2map t_trigger=48375 t_done=48384 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48423 [GT-SW] ep=27 path=hs2map t_trigger=48412 t_done=48423 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48463 [GT-SW] ep=28 path=hs2map t_trigger=48452 t_done=48463 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48505 [GT-SW] ep=29 path=hs2map t_trigger=48493 t_done=48505 dur_ms=12 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48543 [GT-SW] ep=30 path=hs2map t_trigger=48534 t_done=48543 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48584 [GT-SW] ep=31 path=hs2map t_trigger=48573 t_done=48584 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48624 [GT-SW] ep=32 path=hs2map t_trigger=48617 t_done=48624 dur_ms=7 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48664 [GT-SW] ep=33 path=hs2map t_trigger=48655 t_done=48664 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48704 [GT-SW] ep=34 path=hs2map t_trigger=48694 t_done=48704 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48744 [GT-SW] ep=35 path=hs2map t_trigger=48735 t_done=48744 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48783 [GT-SW] ep=36 path=hs2map t_trigger=48776 t_done=48783 dur_ms=7 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48824 [GT-SW] ep=37 path=hs2map t_trigger=48815 t_done=48824 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48864 [GT-SW] ep=38 path=hs2map t_trigger=48856 t_done=48864 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48904 [GT-SW] ep=39 path=hs2map t_trigger=48895 t_done=48904 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48944 [GT-SW] ep=40 path=hs2map t_trigger=48935 t_done=48944 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=48983 [GT-SW] ep=41 path=hs2map t_trigger=48974 t_done=48983 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49024 [GT-SW] ep=42 path=hs2map t_trigger=49014 t_done=49024 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49064 [GT-SW] ep=43 path=hs2map t_trigger=49055 t_done=49064 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49103 [GT-SW] ep=44 path=hs2map t_trigger=49094 t_done=49103 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49144 [GT-SW] ep=45 path=hs2map t_trigger=49136 t_done=49144 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49187 [GT-SW] ep=46 path=hs2map t_trigger=49175 t_done=49187 dur_ms=12 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49225 [GT-SW] ep=47 path=hs2map t_trigger=49215 t_done=49225 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49264 [GT-SW] ep=48 path=hs2map t_trigger=49258 t_done=49264 dur_ms=6 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49304 [GT-SW] ep=49 path=hs2map t_trigger=49295 t_done=49304 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49344 [GT-SW] ep=50 path=hs2map t_trigger=49333 t_done=49344 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49385 [GT-SW] ep=51 path=hs2map t_trigger=49374 t_done=49385 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49422 [GT-SW] ep=52 path=hs2map t_trigger=49413 t_done=49422 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49464 [GT-SW] ep=53 path=hs2map t_trigger=49456 t_done=49464 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49503 [GT-SW] ep=54 path=hs2map t_trigger=49495 t_done=49503 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49543 [GT-SW] ep=55 path=hs2map t_trigger=49535 t_done=49543 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49584 [GT-SW] ep=56 path=hs2map t_trigger=49577 t_done=49584 dur_ms=7 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49623 [GT-SW] ep=57 path=hs2map t_trigger=49617 t_done=49623 dur_ms=6 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49664 [GT-SW] ep=58 path=hs2map t_trigger=49656 t_done=49664 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49705 [GT-SW] ep=59 path=hs2map t_trigger=49695 t_done=49705 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49744 [GT-SW] ep=60 path=hs2map t_trigger=49735 t_done=49744 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49784 [GT-SW] ep=61 path=hs2map t_trigger=49773 t_done=49784 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49824 [GT-SW] ep=62 path=hs2map t_trigger=49815 t_done=49824 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49863 [GT-SW] ep=63 path=hs2map t_trigger=49857 t_done=49863 dur_ms=6 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49904 [GT-SW] ep=64 path=hs2map t_trigger=49896 t_done=49904 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49944 [GT-SW] ep=65 path=hs2map t_trigger=49934 t_done=49944 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=49984 [GT-SW] ep=66 path=hs2map t_trigger=49973 t_done=49984 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50025 [GT-SW] ep=67 path=hs2map t_trigger=50014 t_done=50025 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50064 [GT-SW] ep=68 path=hs2map t_trigger=50054 t_done=50064 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50104 [GT-SW] ep=69 path=hs2map t_trigger=50095 t_done=50104 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50145 [GT-SW] ep=70 path=hs2map t_trigger=50135 t_done=50145 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50185 [GT-SW] ep=71 path=hs2map t_trigger=50173 t_done=50184 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50224 [GT-SW] ep=72 path=hs2map t_trigger=50214 t_done=50224 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50265 [GT-SW] ep=73 path=hs2map t_trigger=50255 t_done=50265 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50303 [GT-SW] ep=74 path=hs2map t_trigger=50294 t_done=50303 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50346 [GT-SW] ep=75 path=hs2map t_trigger=50338 t_done=50346 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50384 [GT-SW] ep=76 path=hs2map t_trigger=50375 t_done=50384 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50425 [GT-SW] ep=77 path=hs2map t_trigger=50415 t_done=50425 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50464 [GT-SW] ep=78 path=hs2map t_trigger=50453 t_done=50464 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50504 [GT-SW] ep=79 path=hs2map t_trigger=50494 t_done=50504 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50543 [GT-SW] ep=80 path=hs2map t_trigger=50534 t_done=50543 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50584 [GT-SW] ep=81 path=hs2map t_trigger=50574 t_done=50584 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50623 [GT-SW] ep=82 path=hs2map t_trigger=50613 t_done=50623 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50663 [GT-SW] ep=83 path=hs2map t_trigger=50657 t_done=50663 dur_ms=6 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50704 [GT-SW] ep=84 path=hs2map t_trigger=50697 t_done=50703 dur_ms=6 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50745 [GT-SW] ep=85 path=hs2map t_trigger=50736 t_done=50745 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50784 [GT-SW] ep=86 path=hs2map t_trigger=50775 t_done=50784 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50823 [GT-SW] ep=87 path=hs2map t_trigger=50817 t_done=50823 dur_ms=6 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50865 [GT-SW] ep=88 path=hs2map t_trigger=50854 t_done=50865 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50905 [GT-SW] ep=89 path=hs2map t_trigger=50894 t_done=50905 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50944 [GT-SW] ep=90 path=hs2map t_trigger=50934 t_done=50944 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=50984 [GT-SW] ep=91 path=hs2map t_trigger=50977 t_done=50984 dur_ms=7 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=51024 [GT-SW] ep=92 path=hs2map t_trigger=51015 t_done=51024 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=51065 [GT-SW] ep=93 path=hs2map t_trigger=51055 t_done=51065 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=51104 [GT-SW] ep=94 path=hs2map t_trigger=51094 t_done=51104 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=51144 [GT-SW] ep=95 path=hs2map t_trigger=51135 t_done=51144 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=51183 [GT-SW] ep=96 path=hs2map t_trigger=51175 t_done=51183 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=51224 [GT-SW] ep=97 path=hs2map t_trigger=51214 t_done=51224 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=51265 [GT-SW] ep=98 path=hs2map t_trigger=51255 t_done=51265 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=51303 [GT-SW] ep=99 path=hs2map t_trigger=51295 t_done=51303 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=51344 [GT-SW] ep=100 path=hs2map t_trigger=51333 t_done=51344 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=51386 [GT-SW] ep=101 path=hs2map t_trigger=51376 t_done=51386 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=51423 [GT-SW] ep=102 path=hs2map t_trigger=51415 t_done=51423 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=51464 [GT-SW] ep=103 path=hs2map t_trigger=51456 t_done=51464 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=51503 [GT-SW] ep=104 path=hs2map t_trigger=51494 t_done=51503 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=51544 [GT-SW] ep=105 path=hs2map t_trigger=51534 t_done=51544 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_noload/act.log:[act] t=52634 J24C-STATS loop_p99_ms=13 tgt_mismatch=0
+/tmp/j24c/gt_hs2map_noload/gate.log:[gate] t=52633 J24C-GATE-STATS hash_ref=0 postcommit_ill=0 planner_def=0 resv_down=0 resv_state=granted
+/tmp/j24c/gt_hs2map_noload/comm.log:[comm] t=51554 GT-COMM done eps=105 path=hs2map depth_mm=125 defect=0
+/tmp/j24c/gt_hs2map_noload/planner.log:[planner] t=51554 GT-PLAN done eps=105 path=hs2map
+=== J24C-GT-LOG END hs2map_noload ===
+=== J24C-GT-LOG BEGIN hs2map_load ===
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56150 [GT-SW] ep=1 path=hs2map t_trigger=56142 t_done=56149 dur_ms=7 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56190 [GT-SW] ep=2 path=hs2map t_trigger=56180 t_done=56190 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56239 [GT-SW] ep=3 path=hs2map t_trigger=56229 t_done=56239 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56289 [GT-SW] ep=4 path=hs2map t_trigger=56279 t_done=56289 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56329 [GT-SW] ep=5 path=hs2map t_trigger=56320 t_done=56329 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56369 [GT-SW] ep=6 path=hs2map t_trigger=56364 t_done=56369 dur_ms=5 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56410 [GT-SW] ep=7 path=hs2map t_trigger=56400 t_done=56410 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56450 [GT-SW] ep=8 path=hs2map t_trigger=56439 t_done=56450 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56489 [GT-SW] ep=9 path=hs2map t_trigger=56479 t_done=56489 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56529 [GT-SW] ep=10 path=hs2map t_trigger=56521 t_done=56529 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56569 [GT-SW] ep=11 path=hs2map t_trigger=56561 t_done=56569 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56609 [GT-SW] ep=12 path=hs2map t_trigger=56598 t_done=56609 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56650 [GT-SW] ep=13 path=hs2map t_trigger=56638 t_done=56650 dur_ms=12 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56690 [GT-SW] ep=14 path=hs2map t_trigger=56679 t_done=56690 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56728 [GT-SW] ep=15 path=hs2map t_trigger=56727 t_done=56728 dur_ms=1 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56769 [GT-SW] ep=16 path=hs2map t_trigger=56758 t_done=56769 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56808 [GT-SW] ep=17 path=hs2map t_trigger=56799 t_done=56808 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56848 [GT-SW] ep=18 path=hs2map t_trigger=56839 t_done=56848 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56888 [GT-SW] ep=19 path=hs2map t_trigger=56884 t_done=56888 dur_ms=4 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56939 [GT-SW] ep=20 path=hs2map t_trigger=56931 t_done=56939 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=56979 [GT-SW] ep=21 path=hs2map t_trigger=56976 t_done=56979 dur_ms=3 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57020 [GT-SW] ep=22 path=hs2map t_trigger=57010 t_done=57020 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57069 [GT-SW] ep=23 path=hs2map t_trigger=57059 t_done=57069 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57119 [GT-SW] ep=24 path=hs2map t_trigger=57109 t_done=57119 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57169 [GT-SW] ep=25 path=hs2map t_trigger=57160 t_done=57169 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57220 [GT-SW] ep=26 path=hs2map t_trigger=57210 t_done=57220 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57269 [GT-SW] ep=27 path=hs2map t_trigger=57260 t_done=57269 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57309 [GT-SW] ep=28 path=hs2map t_trigger=57301 t_done=57309 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57350 [GT-SW] ep=29 path=hs2map t_trigger=57345 t_done=57350 dur_ms=5 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57399 [GT-SW] ep=30 path=hs2map t_trigger=57391 t_done=57399 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57439 [GT-SW] ep=31 path=hs2map t_trigger=57430 t_done=57439 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57479 [GT-SW] ep=32 path=hs2map t_trigger=57471 t_done=57479 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57519 [GT-SW] ep=33 path=hs2map t_trigger=57508 t_done=57519 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57560 [GT-SW] ep=34 path=hs2map t_trigger=57554 t_done=57560 dur_ms=6 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57601 [GT-SW] ep=35 path=hs2map t_trigger=57594 t_done=57601 dur_ms=7 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57638 [GT-SW] ep=36 path=hs2map t_trigger=57629 t_done=57638 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57678 [GT-SW] ep=37 path=hs2map t_trigger=57669 t_done=57678 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57719 [GT-SW] ep=38 path=hs2map t_trigger=57714 t_done=57719 dur_ms=5 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57759 [GT-SW] ep=39 path=hs2map t_trigger=57754 t_done=57759 dur_ms=5 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57799 [GT-SW] ep=40 path=hs2map t_trigger=57788 t_done=57799 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57839 [GT-SW] ep=41 path=hs2map t_trigger=57830 t_done=57839 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57879 [GT-SW] ep=42 path=hs2map t_trigger=57868 t_done=57879 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57919 [GT-SW] ep=43 path=hs2map t_trigger=57916 t_done=57919 dur_ms=3 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57960 [GT-SW] ep=44 path=hs2map t_trigger=57950 t_done=57960 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=57999 [GT-SW] ep=45 path=hs2map t_trigger=57989 t_done=57999 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58049 [GT-SW] ep=46 path=hs2map t_trigger=58041 t_done=58049 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58098 [GT-SW] ep=47 path=hs2map t_trigger=58089 t_done=58098 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58149 [GT-SW] ep=48 path=hs2map t_trigger=58139 t_done=58149 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58199 [GT-SW] ep=49 path=hs2map t_trigger=58191 t_done=58199 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58240 [GT-SW] ep=50 path=hs2map t_trigger=58229 t_done=58240 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58278 [GT-SW] ep=51 path=hs2map t_trigger=58277 t_done=58278 dur_ms=1 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58318 [GT-SW] ep=52 path=hs2map t_trigger=58309 t_done=58318 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58358 [GT-SW] ep=53 path=hs2map t_trigger=58350 t_done=58358 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58400 [GT-SW] ep=54 path=hs2map t_trigger=58392 t_done=58400 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58440 [GT-SW] ep=55 path=hs2map t_trigger=58430 t_done=58440 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58489 [GT-SW] ep=56 path=hs2map t_trigger=58481 t_done=58489 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58529 [GT-SW] ep=57 path=hs2map t_trigger=58518 t_done=58529 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58569 [GT-SW] ep=58 path=hs2map t_trigger=58558 t_done=58569 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58608 [GT-SW] ep=59 path=hs2map t_trigger=58599 t_done=58608 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58649 [GT-SW] ep=60 path=hs2map t_trigger=58642 t_done=58649 dur_ms=7 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58689 [GT-SW] ep=61 path=hs2map t_trigger=58681 t_done=58689 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58730 [GT-SW] ep=62 path=hs2map t_trigger=58720 t_done=58730 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58770 [GT-SW] ep=63 path=hs2map t_trigger=58762 t_done=58770 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58809 [GT-SW] ep=64 path=hs2map t_trigger=58799 t_done=58809 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58849 [GT-SW] ep=65 path=hs2map t_trigger=58843 t_done=58849 dur_ms=6 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58889 [GT-SW] ep=66 path=hs2map t_trigger=58879 t_done=58889 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58929 [GT-SW] ep=67 path=hs2map t_trigger=58920 t_done=58929 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=58969 [GT-SW] ep=68 path=hs2map t_trigger=58961 t_done=58969 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59009 [GT-SW] ep=69 path=hs2map t_trigger=59001 t_done=59009 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59060 [GT-SW] ep=70 path=hs2map t_trigger=59049 t_done=59060 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59098 [GT-SW] ep=71 path=hs2map t_trigger=59092 t_done=59098 dur_ms=6 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59141 [GT-SW] ep=72 path=hs2map t_trigger=59130 t_done=59141 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59179 [GT-SW] ep=73 path=hs2map t_trigger=59168 t_done=59179 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59219 [GT-SW] ep=74 path=hs2map t_trigger=59210 t_done=59219 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59268 [GT-SW] ep=75 path=hs2map t_trigger=59254 t_done=59268 dur_ms=14 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59320 [GT-SW] ep=76 path=hs2map t_trigger=59309 t_done=59320 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59369 [GT-SW] ep=77 path=hs2map t_trigger=59362 t_done=59369 dur_ms=7 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59419 [GT-SW] ep=78 path=hs2map t_trigger=59410 t_done=59419 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59460 [GT-SW] ep=79 path=hs2map t_trigger=59455 t_done=59460 dur_ms=5 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59498 [GT-SW] ep=80 path=hs2map t_trigger=59490 t_done=59498 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59538 [GT-SW] ep=81 path=hs2map t_trigger=59530 t_done=59538 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59589 [GT-SW] ep=82 path=hs2map t_trigger=59578 t_done=59589 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59629 [GT-SW] ep=83 path=hs2map t_trigger=59621 t_done=59629 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59679 [GT-SW] ep=84 path=hs2map t_trigger=59671 t_done=59679 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59719 [GT-SW] ep=85 path=hs2map t_trigger=59717 t_done=59719 dur_ms=2 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59759 [GT-SW] ep=86 path=hs2map t_trigger=59748 t_done=59759 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59798 [GT-SW] ep=87 path=hs2map t_trigger=59790 t_done=59798 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59838 [GT-SW] ep=88 path=hs2map t_trigger=59829 t_done=59838 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59889 [GT-SW] ep=89 path=hs2map t_trigger=59879 t_done=59889 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59929 [GT-SW] ep=90 path=hs2map t_trigger=59929 t_done=59929 dur_ms=0 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=59969 [GT-SW] ep=91 path=hs2map t_trigger=59960 t_done=59969 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=60008 [GT-SW] ep=92 path=hs2map t_trigger=59999 t_done=60008 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=60049 [GT-SW] ep=93 path=hs2map t_trigger=60038 t_done=60049 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=60089 [GT-SW] ep=94 path=hs2map t_trigger=60086 t_done=60089 dur_ms=3 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=60129 [GT-SW] ep=95 path=hs2map t_trigger=60120 t_done=60129 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=60170 [GT-SW] ep=96 path=hs2map t_trigger=60159 t_done=60170 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=60209 [GT-SW] ep=97 path=hs2map t_trigger=60198 t_done=60209 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=60249 [GT-SW] ep=98 path=hs2map t_trigger=60244 t_done=60249 dur_ms=5 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=60290 [GT-SW] ep=99 path=hs2map t_trigger=60285 t_done=60290 dur_ms=5 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=60329 [GT-SW] ep=100 path=hs2map t_trigger=60321 t_done=60329 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=60370 [GT-SW] ep=101 path=hs2map t_trigger=60361 t_done=60370 dur_ms=9 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=60410 [GT-SW] ep=102 path=hs2map t_trigger=60402 t_done=60410 dur_ms=8 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=60450 [GT-SW] ep=103 path=hs2map t_trigger=60443 t_done=60450 dur_ms=7 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=60489 [GT-SW] ep=104 path=hs2map t_trigger=60479 t_done=60489 dur_ms=10 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=60529 [GT-SW] ep=105 path=hs2map t_trigger=60518 t_done=60529 dur_ms=11 from=HANDSHAKE to=MAP reason=commit_ok before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_hs2map_load/act.log:[act] t=61464 J24C-STATS loop_p99_ms=13 tgt_mismatch=0
+/tmp/j24c/gt_hs2map_load/gate.log:[gate] t=61463 J24C-GATE-STATS hash_ref=0 postcommit_ill=0 planner_def=0 resv_down=0 resv_state=granted
+/tmp/j24c/gt_hs2map_load/comm.log:[comm] t=60550 GT-COMM done eps=105 path=hs2map depth_mm=125 defect=0
+/tmp/j24c/gt_hs2map_load/planner.log:[planner] t=60550 GT-PLAN done eps=105 path=hs2map
+=== J24C-GT-LOG END hs2map_load ===
+=== J24C-GT-LOG BEGIN map2ret_pre ===
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=64942 [GT-SW] ep=1 path=map2ret t_trigger=64932 t_done=64942 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=64982 [GT-SW] ep=2 path=map2ret t_trigger=64974 t_done=64982 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65022 [GT-SW] ep=3 path=map2ret t_trigger=65013 t_done=65022 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65063 [GT-SW] ep=4 path=map2ret t_trigger=65054 t_done=65063 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65103 [GT-SW] ep=5 path=map2ret t_trigger=65093 t_done=65103 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65144 [GT-SW] ep=6 path=map2ret t_trigger=65131 t_done=65144 dur_ms=13 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65184 [GT-SW] ep=7 path=map2ret t_trigger=65172 t_done=65184 dur_ms=12 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65223 [GT-SW] ep=8 path=map2ret t_trigger=65212 t_done=65223 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65264 [GT-SW] ep=9 path=map2ret t_trigger=65254 t_done=65264 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65305 [GT-SW] ep=10 path=map2ret t_trigger=65294 t_done=65305 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65344 [GT-SW] ep=11 path=map2ret t_trigger=65331 t_done=65344 dur_ms=13 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65384 [GT-SW] ep=12 path=map2ret t_trigger=65372 t_done=65384 dur_ms=12 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65423 [GT-SW] ep=13 path=map2ret t_trigger=65414 t_done=65423 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65462 [GT-SW] ep=14 path=map2ret t_trigger=65454 t_done=65462 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65503 [GT-SW] ep=15 path=map2ret t_trigger=65492 t_done=65503 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65544 [GT-SW] ep=16 path=map2ret t_trigger=65534 t_done=65543 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65583 [GT-SW] ep=17 path=map2ret t_trigger=65575 t_done=65583 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65621 [GT-SW] ep=18 path=map2ret t_trigger=65612 t_done=65621 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65662 [GT-SW] ep=19 path=map2ret t_trigger=65652 t_done=65662 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65702 [GT-SW] ep=20 path=map2ret t_trigger=65695 t_done=65702 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65743 [GT-SW] ep=21 path=map2ret t_trigger=65732 t_done=65743 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65783 [GT-SW] ep=22 path=map2ret t_trigger=65774 t_done=65783 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65824 [GT-SW] ep=23 path=map2ret t_trigger=65813 t_done=65824 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65863 [GT-SW] ep=24 path=map2ret t_trigger=65853 t_done=65863 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65902 [GT-SW] ep=25 path=map2ret t_trigger=65892 t_done=65902 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65942 [GT-SW] ep=26 path=map2ret t_trigger=65931 t_done=65942 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=65981 [GT-SW] ep=27 path=map2ret t_trigger=65973 t_done=65981 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66022 [GT-SW] ep=28 path=map2ret t_trigger=66013 t_done=66022 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66062 [GT-SW] ep=29 path=map2ret t_trigger=66053 t_done=66062 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66103 [GT-SW] ep=30 path=map2ret t_trigger=66095 t_done=66103 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66143 [GT-SW] ep=31 path=map2ret t_trigger=66135 t_done=66143 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66183 [GT-SW] ep=32 path=map2ret t_trigger=66175 t_done=66183 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66224 [GT-SW] ep=33 path=map2ret t_trigger=66214 t_done=66224 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66263 [GT-SW] ep=34 path=map2ret t_trigger=66252 t_done=66263 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66304 [GT-SW] ep=35 path=map2ret t_trigger=66293 t_done=66304 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66343 [GT-SW] ep=36 path=map2ret t_trigger=66335 t_done=66343 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66384 [GT-SW] ep=37 path=map2ret t_trigger=66375 t_done=66384 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66425 [GT-SW] ep=38 path=map2ret t_trigger=66415 t_done=66425 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66462 [GT-SW] ep=39 path=map2ret t_trigger=66455 t_done=66462 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66503 [GT-SW] ep=40 path=map2ret t_trigger=66494 t_done=66503 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66544 [GT-SW] ep=41 path=map2ret t_trigger=66535 t_done=66544 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66583 [GT-SW] ep=42 path=map2ret t_trigger=66576 t_done=66583 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66623 [GT-SW] ep=43 path=map2ret t_trigger=66613 t_done=66623 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66663 [GT-SW] ep=44 path=map2ret t_trigger=66656 t_done=66663 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66703 [GT-SW] ep=45 path=map2ret t_trigger=66693 t_done=66703 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66743 [GT-SW] ep=46 path=map2ret t_trigger=66734 t_done=66743 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66783 [GT-SW] ep=47 path=map2ret t_trigger=66775 t_done=66783 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66824 [GT-SW] ep=48 path=map2ret t_trigger=66814 t_done=66824 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66863 [GT-SW] ep=49 path=map2ret t_trigger=66853 t_done=66863 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66905 [GT-SW] ep=50 path=map2ret t_trigger=66895 t_done=66905 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66944 [GT-SW] ep=51 path=map2ret t_trigger=66936 t_done=66944 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=66982 [GT-SW] ep=52 path=map2ret t_trigger=66974 t_done=66982 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67022 [GT-SW] ep=53 path=map2ret t_trigger=67013 t_done=67022 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67063 [GT-SW] ep=54 path=map2ret t_trigger=67055 t_done=67063 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67103 [GT-SW] ep=55 path=map2ret t_trigger=67094 t_done=67103 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67142 [GT-SW] ep=56 path=map2ret t_trigger=67134 t_done=67142 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67183 [GT-SW] ep=57 path=map2ret t_trigger=67172 t_done=67183 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67223 [GT-SW] ep=58 path=map2ret t_trigger=67215 t_done=67223 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67263 [GT-SW] ep=59 path=map2ret t_trigger=67255 t_done=67263 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67303 [GT-SW] ep=60 path=map2ret t_trigger=67294 t_done=67303 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67343 [GT-SW] ep=61 path=map2ret t_trigger=67333 t_done=67343 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67383 [GT-SW] ep=62 path=map2ret t_trigger=67376 t_done=67383 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67422 [GT-SW] ep=63 path=map2ret t_trigger=67414 t_done=67422 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67462 [GT-SW] ep=64 path=map2ret t_trigger=67454 t_done=67462 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67505 [GT-SW] ep=65 path=map2ret t_trigger=67494 t_done=67505 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67544 [GT-SW] ep=66 path=map2ret t_trigger=67536 t_done=67544 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67583 [GT-SW] ep=67 path=map2ret t_trigger=67574 t_done=67583 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67623 [GT-SW] ep=68 path=map2ret t_trigger=67614 t_done=67623 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67663 [GT-SW] ep=69 path=map2ret t_trigger=67654 t_done=67663 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67703 [GT-SW] ep=70 path=map2ret t_trigger=67693 t_done=67703 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67743 [GT-SW] ep=71 path=map2ret t_trigger=67733 t_done=67743 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67783 [GT-SW] ep=72 path=map2ret t_trigger=67776 t_done=67783 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67823 [GT-SW] ep=73 path=map2ret t_trigger=67814 t_done=67823 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67863 [GT-SW] ep=74 path=map2ret t_trigger=67855 t_done=67863 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67903 [GT-SW] ep=75 path=map2ret t_trigger=67894 t_done=67903 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67942 [GT-SW] ep=76 path=map2ret t_trigger=67936 t_done=67942 dur_ms=6 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=67983 [GT-SW] ep=77 path=map2ret t_trigger=67975 t_done=67983 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68023 [GT-SW] ep=78 path=map2ret t_trigger=68016 t_done=68023 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68063 [GT-SW] ep=79 path=map2ret t_trigger=68054 t_done=68063 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68102 [GT-SW] ep=80 path=map2ret t_trigger=68094 t_done=68102 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68143 [GT-SW] ep=81 path=map2ret t_trigger=68135 t_done=68143 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68183 [GT-SW] ep=82 path=map2ret t_trigger=68175 t_done=68183 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68223 [GT-SW] ep=83 path=map2ret t_trigger=68215 t_done=68223 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68263 [GT-SW] ep=84 path=map2ret t_trigger=68255 t_done=68263 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68303 [GT-SW] ep=85 path=map2ret t_trigger=68294 t_done=68303 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68343 [GT-SW] ep=86 path=map2ret t_trigger=68332 t_done=68343 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68383 [GT-SW] ep=87 path=map2ret t_trigger=68377 t_done=68383 dur_ms=6 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68423 [GT-SW] ep=88 path=map2ret t_trigger=68414 t_done=68423 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68463 [GT-SW] ep=89 path=map2ret t_trigger=68453 t_done=68463 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68503 [GT-SW] ep=90 path=map2ret t_trigger=68495 t_done=68503 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68543 [GT-SW] ep=91 path=map2ret t_trigger=68535 t_done=68543 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68584 [GT-SW] ep=92 path=map2ret t_trigger=68575 t_done=68584 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68623 [GT-SW] ep=93 path=map2ret t_trigger=68613 t_done=68623 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68662 [GT-SW] ep=94 path=map2ret t_trigger=68655 t_done=68662 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68703 [GT-SW] ep=95 path=map2ret t_trigger=68695 t_done=68703 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68743 [GT-SW] ep=96 path=map2ret t_trigger=68734 t_done=68743 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68785 [GT-SW] ep=97 path=map2ret t_trigger=68777 t_done=68785 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68823 [GT-SW] ep=98 path=map2ret t_trigger=68813 t_done=68823 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68863 [GT-SW] ep=99 path=map2ret t_trigger=68854 t_done=68863 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68902 [GT-SW] ep=100 path=map2ret t_trigger=68896 t_done=68902 dur_ms=6 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68944 [GT-SW] ep=101 path=map2ret t_trigger=68935 t_done=68944 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=68984 [GT-SW] ep=102 path=map2ret t_trigger=68973 t_done=68984 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=69022 [GT-SW] ep=103 path=map2ret t_trigger=69015 t_done=69022 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=69063 [GT-SW] ep=104 path=map2ret t_trigger=69052 t_done=69063 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=69103 [GT-SW] ep=105 path=map2ret t_trigger=69094 t_done=69103 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=1 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_pre/act.log:[act] t=69198 J24C-STATS loop_p99_ms=14 tgt_mismatch=0
+/tmp/j24c/gt_map2ret_pre/gate.log:[gate] t=69197 J24C-GATE-STATS hash_ref=0 postcommit_ill=0 planner_def=0 resv_down=0 resv_state=granted
+/tmp/j24c/gt_map2ret_pre/comm.log:[comm] t=69115 GT-COMM done eps=105 path=map2ret depth_mm=125 defect=1
+/tmp/j24c/gt_map2ret_pre/planner.log:[planner] t=69114 GT-PLAN done eps=105 path=map2ret
+=== J24C-GT-LOG END map2ret_pre ===
+=== J24C-GT-LOG BEGIN map2ret_post ===
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=72693 [GT-SW] ep=1 path=map2ret t_trigger=72683 t_done=72693 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=72733 [GT-SW] ep=2 path=map2ret t_trigger=72726 t_done=72733 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=72773 [GT-SW] ep=3 path=map2ret t_trigger=72765 t_done=72773 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=72813 [GT-SW] ep=4 path=map2ret t_trigger=72802 t_done=72813 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=72852 [GT-SW] ep=5 path=map2ret t_trigger=72842 t_done=72852 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=72894 [GT-SW] ep=6 path=map2ret t_trigger=72884 t_done=72894 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=72933 [GT-SW] ep=7 path=map2ret t_trigger=72932 t_done=72933 dur_ms=1 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=72973 [GT-SW] ep=8 path=map2ret t_trigger=72963 t_done=72973 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73013 [GT-SW] ep=9 path=map2ret t_trigger=73004 t_done=73013 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73054 [GT-SW] ep=10 path=map2ret t_trigger=73042 t_done=73054 dur_ms=12 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73094 [GT-SW] ep=11 path=map2ret t_trigger=73087 t_done=73094 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73132 [GT-SW] ep=12 path=map2ret t_trigger=73126 t_done=73132 dur_ms=6 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73172 [GT-SW] ep=13 path=map2ret t_trigger=73163 t_done=73172 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73213 [GT-SW] ep=14 path=map2ret t_trigger=73206 t_done=73213 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73253 [GT-SW] ep=15 path=map2ret t_trigger=73246 t_done=73253 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73293 [GT-SW] ep=16 path=map2ret t_trigger=73285 t_done=73293 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73333 [GT-SW] ep=17 path=map2ret t_trigger=73324 t_done=73333 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73373 [GT-SW] ep=18 path=map2ret t_trigger=73363 t_done=73373 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73413 [GT-SW] ep=19 path=map2ret t_trigger=73406 t_done=73413 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73453 [GT-SW] ep=20 path=map2ret t_trigger=73445 t_done=73453 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73493 [GT-SW] ep=21 path=map2ret t_trigger=73483 t_done=73493 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73533 [GT-SW] ep=22 path=map2ret t_trigger=73523 t_done=73533 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73573 [GT-SW] ep=23 path=map2ret t_trigger=73564 t_done=73573 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73613 [GT-SW] ep=24 path=map2ret t_trigger=73608 t_done=73613 dur_ms=5 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73653 [GT-SW] ep=25 path=map2ret t_trigger=73644 t_done=73653 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73693 [GT-SW] ep=26 path=map2ret t_trigger=73684 t_done=73693 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73733 [GT-SW] ep=27 path=map2ret t_trigger=73722 t_done=73733 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73773 [GT-SW] ep=28 path=map2ret t_trigger=73766 t_done=73773 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73823 [GT-SW] ep=29 path=map2ret t_trigger=73812 t_done=73823 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73863 [GT-SW] ep=30 path=map2ret t_trigger=73854 t_done=73863 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73903 [GT-SW] ep=31 path=map2ret t_trigger=73892 t_done=73903 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73943 [GT-SW] ep=32 path=map2ret t_trigger=73934 t_done=73943 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=73983 [GT-SW] ep=33 path=map2ret t_trigger=73972 t_done=73983 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74023 [GT-SW] ep=34 path=map2ret t_trigger=74020 t_done=74023 dur_ms=3 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74063 [GT-SW] ep=35 path=map2ret t_trigger=74053 t_done=74063 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74103 [GT-SW] ep=36 path=map2ret t_trigger=74094 t_done=74103 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74143 [GT-SW] ep=37 path=map2ret t_trigger=74135 t_done=74143 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74183 [GT-SW] ep=38 path=map2ret t_trigger=74174 t_done=74183 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74224 [GT-SW] ep=39 path=map2ret t_trigger=74213 t_done=74224 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74263 [GT-SW] ep=40 path=map2ret t_trigger=74254 t_done=74263 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74304 [GT-SW] ep=41 path=map2ret t_trigger=74294 t_done=74304 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74343 [GT-SW] ep=42 path=map2ret t_trigger=74334 t_done=74343 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74383 [GT-SW] ep=43 path=map2ret t_trigger=74380 t_done=74383 dur_ms=3 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74423 [GT-SW] ep=44 path=map2ret t_trigger=74414 t_done=74423 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74463 [GT-SW] ep=45 path=map2ret t_trigger=74454 t_done=74463 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74502 [GT-SW] ep=46 path=map2ret t_trigger=74492 t_done=74502 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74543 [GT-SW] ep=47 path=map2ret t_trigger=74538 t_done=74543 dur_ms=5 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74583 [GT-SW] ep=48 path=map2ret t_trigger=74574 t_done=74583 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74622 [GT-SW] ep=49 path=map2ret t_trigger=74616 t_done=74622 dur_ms=6 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74662 [GT-SW] ep=50 path=map2ret t_trigger=74653 t_done=74662 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74703 [GT-SW] ep=51 path=map2ret t_trigger=74696 t_done=74703 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74743 [GT-SW] ep=52 path=map2ret t_trigger=74736 t_done=74743 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74783 [GT-SW] ep=53 path=map2ret t_trigger=74774 t_done=74783 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74823 [GT-SW] ep=54 path=map2ret t_trigger=74812 t_done=74823 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74863 [GT-SW] ep=55 path=map2ret t_trigger=74852 t_done=74863 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74903 [GT-SW] ep=56 path=map2ret t_trigger=74898 t_done=74903 dur_ms=5 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74943 [GT-SW] ep=57 path=map2ret t_trigger=74933 t_done=74943 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=74983 [GT-SW] ep=58 path=map2ret t_trigger=74974 t_done=74983 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75023 [GT-SW] ep=59 path=map2ret t_trigger=75014 t_done=75023 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75062 [GT-SW] ep=60 path=map2ret t_trigger=75058 t_done=75062 dur_ms=4 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75102 [GT-SW] ep=61 path=map2ret t_trigger=75092 t_done=75102 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75142 [GT-SW] ep=62 path=map2ret t_trigger=75133 t_done=75142 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75184 [GT-SW] ep=63 path=map2ret t_trigger=75174 t_done=75184 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75224 [GT-SW] ep=64 path=map2ret t_trigger=75213 t_done=75224 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75262 [GT-SW] ep=65 path=map2ret t_trigger=75256 t_done=75262 dur_ms=6 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75303 [GT-SW] ep=66 path=map2ret t_trigger=75297 t_done=75303 dur_ms=6 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75345 [GT-SW] ep=67 path=map2ret t_trigger=75334 t_done=75345 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75383 [GT-SW] ep=68 path=map2ret t_trigger=75374 t_done=75383 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75422 [GT-SW] ep=69 path=map2ret t_trigger=75418 t_done=75422 dur_ms=4 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75463 [GT-SW] ep=70 path=map2ret t_trigger=75456 t_done=75463 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75503 [GT-SW] ep=71 path=map2ret t_trigger=75492 t_done=75503 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75543 [GT-SW] ep=72 path=map2ret t_trigger=75532 t_done=75543 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75582 [GT-SW] ep=73 path=map2ret t_trigger=75575 t_done=75582 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75623 [GT-SW] ep=74 path=map2ret t_trigger=75613 t_done=75623 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75662 [GT-SW] ep=75 path=map2ret t_trigger=75654 t_done=75662 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75702 [GT-SW] ep=76 path=map2ret t_trigger=75695 t_done=75702 dur_ms=7 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75742 [GT-SW] ep=77 path=map2ret t_trigger=75733 t_done=75742 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75782 [GT-SW] ep=78 path=map2ret t_trigger=75778 t_done=75782 dur_ms=4 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75824 [GT-SW] ep=79 path=map2ret t_trigger=75814 t_done=75824 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75862 [GT-SW] ep=80 path=map2ret t_trigger=75853 t_done=75862 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75902 [GT-SW] ep=81 path=map2ret t_trigger=75893 t_done=75902 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75943 [GT-SW] ep=82 path=map2ret t_trigger=75937 t_done=75943 dur_ms=6 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=75983 [GT-SW] ep=83 path=map2ret t_trigger=75974 t_done=75983 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76024 [GT-SW] ep=84 path=map2ret t_trigger=76015 t_done=76024 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76064 [GT-SW] ep=85 path=map2ret t_trigger=76054 t_done=76064 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76102 [GT-SW] ep=86 path=map2ret t_trigger=76094 t_done=76102 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76144 [GT-SW] ep=87 path=map2ret t_trigger=76136 t_done=76144 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76183 [GT-SW] ep=88 path=map2ret t_trigger=76174 t_done=76183 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76224 [GT-SW] ep=89 path=map2ret t_trigger=76214 t_done=76224 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76264 [GT-SW] ep=90 path=map2ret t_trigger=76255 t_done=76264 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76304 [GT-SW] ep=91 path=map2ret t_trigger=76296 t_done=76304 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76344 [GT-SW] ep=92 path=map2ret t_trigger=76333 t_done=76344 dur_ms=11 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76384 [GT-SW] ep=93 path=map2ret t_trigger=76374 t_done=76384 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76424 [GT-SW] ep=94 path=map2ret t_trigger=76415 t_done=76424 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76462 [GT-SW] ep=95 path=map2ret t_trigger=76454 t_done=76462 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76504 [GT-SW] ep=96 path=map2ret t_trigger=76496 t_done=76504 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76542 [GT-SW] ep=97 path=map2ret t_trigger=76533 t_done=76542 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76582 [GT-SW] ep=98 path=map2ret t_trigger=76574 t_done=76582 dur_ms=8 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76623 [GT-SW] ep=99 path=map2ret t_trigger=76614 t_done=76623 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76664 [GT-SW] ep=100 path=map2ret t_trigger=76654 t_done=76664 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76704 [GT-SW] ep=101 path=map2ret t_trigger=76694 t_done=76704 dur_ms=10 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76743 [GT-SW] ep=102 path=map2ret t_trigger=76734 t_done=76743 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76783 [GT-SW] ep=103 path=map2ret t_trigger=76774 t_done=76783 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76823 [GT-SW] ep=104 path=map2ret t_trigger=76814 t_done=76823 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=76862 [GT-SW] ep=105 path=map2ret t_trigger=76853 t_done=76862 dur_ms=9 from=MAP to=RETREAT reason=defect before_commit=0 post_commit_illegal=0 wo_permit=0 ctr_before=0 ctr_after=0
+/tmp/j24c/gt_map2ret_post/act.log:[act] t=77975 J24C-STATS loop_p99_ms=12 tgt_mismatch=0
+/tmp/j24c/gt_map2ret_post/gate.log:[gate] t=77979 J24C-GATE-STATS hash_ref=0 postcommit_ill=0 planner_def=0 resv_down=0 resv_state=granted
+/tmp/j24c/gt_map2ret_post/comm.log:[comm] t=76876 GT-COMM done eps=105 path=map2ret depth_mm=125 defect=1
+/tmp/j24c/gt_map2ret_post/planner.log:[planner] t=76874 GT-PLAN done eps=105 path=map2ret
+=== J24C-GT-LOG END map2ret_post ===
+[J24C-GADOWN] kill_resmgr pid=426002 bg=426002
+=== J24C-GADOWN-LOG BEGIN ===
+[gate] t=79350 J24-PRIO role=gate want=66 got=66 policy=FIFO err=0 privileged=1
+[gate] t=79352 CHANNEL name=/dev/name/local/j23b_gate chid=1 flags=0x8 fixed_priority=0 base_prio=66
+[gate] t=79352 J24-TICK pulse_prio=66 (explicit 66) base_prio=66
+[gate] t=79352 START pid=2580499 sid=2580499 epoch=79351 veh=1 map=0 need_comm=1 need_perc=0 timing=0 ident=uid test_hook=0 pi_only=0 CPS 62500000
+[gate] t=79353 J24Y-GATEMAP seg=14 start=0 end=38000 ncells=2 resv=/dev/v2v_ttl
+[gate] t=79366 BLOCK reason=no_commit
+[gate] t=80450 BLOCK reason=map
+[gate] t=81465 ISSUE seq=1 ttl=500
+[gate] t=81466 J24Y-RESV when=issue state=granted path=devctl fd=4 n_req=10 last_errno=0 round=1
+[gate] t=81564 RENEW seq=2
+[gate] t=81666 RENEW seq=3
+[gate] t=81775 RENEW seq=4
+[gate] t=81875 RENEW seq=5
+[gate] t=81975 RENEW seq=6
+[gate] t=82075 RENEW seq=7
+[gate] t=82187 RENEW seq=8
+[gate] t=82295 RENEW seq=9
+[gate] t=82395 RENEW seq=10
+[gate] t=82504 REVOKE seq=12 reason=resv_down rv=error tgt=0 held=1/1
+[gate] t=82505 BLOCK reason=resv_down
+[act] t=80410 J24-PRIO role=act want=65 got=65 policy=FIFO err=0 privileged=1
+[act] t=80411 J24-B death_watch=1 private_channel=1 chid=1 errno=0 (ChannelCreate _NTO_CHF_COID_DISCONNECT|_NTO_CHF_PRIVATE; MsgSend ESRCH)
+[act] t=80411 J24X-BUILD j23_neg=0x0 j23b_neg=0x0
+[act] t=80412 J24Y-MAP start=0 end=38000 ncells=2 seg=14 x0=200 j24c=1
+[act] t=80412 START pid=2592788 veh=1 map=0 x0=200 channels_owned=0 CPS 62500000
+[act] t=80424 GATE_OPEN ok
+[act] t=80425 POS x=200.0 v=0.0 mode=0 valid=0
+[act] t=80925 POS x=200.0 v=0.0 mode=0 valid=0
+[act] t=81425 POS x=200.0 v=0.0 mode=0 valid=0
+[act] t=81491 ACCEPT PERMIT seq=1 exp=81964
+[act] t=81565 ACCEPT PERMIT seq=2 exp=82064
+[act] t=81934 POS x=200.0 v=0.0 mode=0 valid=1
+[act] t=82434 POS x=200.0 v=0.0 mode=0 valid=1
+[act] t=82506 ACCEPT REVOKE seq=12 reason=resv_down detect=82504
+[act] t=82507 FALLBACK at=82506 detect=82504 reason=resv_down inside=1 x=200.0 v=0.0
+[act] t=82507 STOPPED at=82506 x=200.0 mode=retreat target=2500
+[act] t=82514 KIN n=82514 p=82506 v=4.000 m=2
+[act] t=82524 KIN n=82524 p=82514 v=9.000 m=2
+[act] t=82534 KIN n=82534 p=82524 v=14.000 m=2
+[act] t=82543 KIN n=82543 p=82534 v=18.500 m=2
+[act] t=82554 KIN n=82554 p=82543 v=24.000 m=2
+[act] t=82565 KIN n=82565 p=82554 v=29.500 m=2
+[act] t=82575 KIN n=82575 p=82565 v=34.500 m=2
+[act] t=82585 KIN n=82585 p=82575 v=39.500 m=2
+[act] t=82594 KIN n=82594 p=82585 v=44.000 m=2
+[act] t=82605 KIN n=82605 p=82594 v=49.500 m=2
+[act] t=82615 KIN n=82615 p=82605 v=54.500 m=2
+[act] t=82627 KIN n=82626 p=82615 v=60.000 m=2
+[act] t=82633 KIN n=82633 p=82626 v=63.500 m=2
+[act] t=82645 KIN n=82645 p=82633 v=69.500 m=2
+[act] t=82653 KIN n=82653 p=82645 v=73.500 m=2
+[act] t=82664 KIN n=82664 p=82653 v=79.000 m=2
+[act] t=82675 KIN n=82675 p=82664 v=84.500 m=2
+[act] t=82684 KIN n=82684 p=82675 v=89.000 m=2
+[act] t=82695 KIN n=82695 p=82684 v=94.500 m=2
+[act] t=82705 KIN n=82705 p=82695 v=99.500 m=2
+[act] t=82715 KIN n=82715 p=82705 v=104.500 m=2
+[act] t=82726 KIN n=82726 p=82715 v=110.000 m=2
+[act] t=82734 KIN n=82734 p=82726 v=114.000 m=2
+[act] t=82745 KIN n=82745 p=82734 v=119.500 m=2
+[act] t=82756 KIN n=82756 p=82745 v=125.000 m=2
+[act] t=82766 KIN n=82766 p=82756 v=130.000 m=2
+[act] t=82775 KIN n=82775 p=82766 v=134.500 m=2
+[act] t=82784 KIN n=82784 p=82775 v=139.000 m=2
+[act] t=82794 KIN n=82794 p=82784 v=144.000 m=2
+[act] t=82804 KIN n=82804 p=82794 v=149.000 m=2
+[act] t=82815 KIN n=82815 p=82804 v=154.500 m=2
+[act] t=82824 KIN n=82824 p=82815 v=159.000 m=2
+[act] t=82833 KIN n=82833 p=82824 v=163.500 m=2
+[act] t=82844 KIN n=82844 p=82833 v=169.000 m=2
+[act] t=82854 KIN n=82854 p=82844 v=174.000 m=2
+[act] t=82864 KIN n=82864 p=82854 v=179.000 m=2
+[act] t=82876 KIN n=82876 p=82864 v=185.000 m=2
+[act] t=82884 KIN n=82884 p=82876 v=189.000 m=2
+[act] t=82894 KIN n=82894 p=82884 v=194.000 m=2
+[act] t=82904 KIN n=82904 p=82894 v=199.000 m=2
+[act] t=82915 KIN n=82915 p=82904 v=204.500 m=2
+[act] t=82925 KIN n=82925 p=82915 v=209.500 m=2
+[act] t=82934 KIN n=82934 p=82925 v=214.000 m=2
+[act] t=82935 POS x=246.9 v=214.0 mode=2 valid=0
+[act] t=82944 KIN n=82944 p=82934 v=219.000 m=2
+[act] t=82954 KIN n=82954 p=82944 v=224.000 m=2
+[act] t=82964 KIN n=82964 p=82954 v=229.000 m=2
+[act] t=82974 KIN n=82974 p=82964 v=234.000 m=2
+[act] t=82984 KIN n=82984 p=82974 v=239.000 m=2
+[act] t=82993 KIN n=82993 p=82984 v=243.500 m=2
+[act] t=83005 KIN n=83004 p=82993 v=249.000 m=2
+[act] t=83014 KIN n=83014 p=83004 v=254.000 m=2
+[act] t=83024 KIN n=83024 p=83014 v=259.000 m=2
+[act] t=83034 KIN n=83034 p=83024 v=264.000 m=2
+[act] t=83044 KIN n=83044 p=83034 v=269.000 m=2
+[act] t=83053 KIN n=83053 p=83044 v=273.500 m=2
+[act] t=83063 KIN n=83063 p=83053 v=278.500 m=2
+[act] t=83074 KIN n=83074 p=83063 v=284.000 m=2
+[act] t=83084 KIN n=83084 p=83074 v=289.000 m=2
+[act] t=83094 KIN n=83094 p=83084 v=294.000 m=2
+[act] t=83105 KIN n=83105 p=83094 v=299.500 m=2
+[act] t=83114 KIN n=83114 p=83105 v=300.000 m=2
+[act] t=83123 KIN n=83123 p=83114 v=300.000 m=2
+[act] t=83134 KIN n=83134 p=83123 v=300.000 m=2
+[act] t=83144 KIN n=83144 p=83134 v=300.000 m=2
+[act] t=83155 KIN n=83155 p=83144 v=300.000 m=2
+[act] t=83165 KIN n=83165 p=83155 v=300.000 m=2
+[act] t=83173 KIN n=83173 p=83165 v=300.000 m=2
+[act] t=83184 KIN n=83184 p=83173 v=300.000 m=2
+[act] t=83194 KIN n=83194 p=83184 v=300.000 m=2
+[act] t=83205 KIN n=83205 p=83194 v=300.000 m=2
+[act] t=83213 KIN n=83213 p=83205 v=300.000 m=2
+[act] t=83226 KIN n=83226 p=83213 v=300.000 m=2
+[act] t=83234 KIN n=83234 p=83226 v=300.000 m=2
+[act] t=83246 KIN n=83246 p=83234 v=300.000 m=2
+[act] t=83254 KIN n=83254 p=83246 v=300.000 m=2
+[act] t=83264 KIN n=83264 p=83254 v=300.000 m=2
+[act] t=83274 KIN n=83274 p=83264 v=300.000 m=2
+[act] t=83284 KIN n=83284 p=83274 v=300.000 m=2
+[act] t=83294 KIN n=83294 p=83284 v=300.000 m=2
+[act] t=83305 KIN n=83305 p=83294 v=300.000 m=2
+[act] t=83314 KIN n=83314 p=83305 v=300.000 m=2
+[act] t=83325 KIN n=83325 p=83314 v=300.000 m=2
+[act] t=83334 KIN n=83334 p=83325 v=300.000 m=2
+[act] t=83345 KIN n=83344 p=83334 v=300.000 m=2
+[act] t=83355 KIN n=83355 p=83344 v=300.000 m=2
+[act] t=83365 KIN n=83365 p=83355 v=300.000 m=2
+[act] t=83375 KIN n=83375 p=83365 v=300.000 m=2
+[act] t=83384 KIN n=83384 p=83375 v=300.000 m=2
+[act] t=83394 KIN n=83394 p=83384 v=300.000 m=2
+[act] t=83404 KIN n=83404 p=83394 v=300.000 m=2
+[act] t=83415 KIN n=83415 p=83404 v=300.000 m=2
+[act] t=83423 KIN n=83423 p=83415 v=300.000 m=2
+[act] t=83435 KIN n=83435 p=83423 v=300.000 m=2
+[act] t=83436 POS x=390.2 v=300.0 mode=2 valid=0
+[act] t=83444 KIN n=83443 p=83435 v=300.000 m=2
+[act] t=83454 KIN n=83454 p=83443 v=300.000 m=2
+[act] t=83466 KIN n=83466 p=83454 v=300.000 m=2
+[act] t=83474 KIN n=83474 p=83466 v=300.000 m=2
+[act] t=83485 KIN n=83485 p=83474 v=300.000 m=2
+[act] t=83494 KIN n=83494 p=83485 v=300.000 m=2
+[act] t=83504 KIN n=83504 p=83494 v=300.000 m=2
+[act] t=83515 KIN n=83515 p=83504 v=300.000 m=2
+[act] t=83524 KIN n=83524 p=83515 v=300.000 m=2
+[act] t=83534 KIN n=83534 p=83524 v=300.000 m=2
+[act] t=83545 KIN n=83545 p=83534 v=300.000 m=2
+[act] t=83554 KIN n=83554 p=83545 v=300.000 m=2
+[act] t=83564 KIN n=83564 p=83554 v=300.000 m=2
+[act] t=83575 KIN n=83575 p=83564 v=300.000 m=2
+[act] t=83585 KIN n=83585 p=83575 v=300.000 m=2
+[act] t=83595 KIN n=83595 p=83585 v=300.000 m=2
+[act] t=83605 KIN n=83605 p=83595 v=300.000 m=2
+[act] t=83614 KIN n=83614 p=83605 v=300.000 m=2
+[act] t=83624 KIN n=83624 p=83614 v=300.000 m=2
+[act] t=83634 KIN n=83634 p=83624 v=300.000 m=2
+[act] t=83644 KIN n=83644 p=83634 v=300.000 m=2
+[act] t=83653 KIN n=83653 p=83644 v=300.000 m=2
+[act] t=83664 KIN n=83664 p=83653 v=300.000 m=2
+[act] t=83674 KIN n=83674 p=83664 v=300.000 m=2
+[act] t=83684 KIN n=83684 p=83674 v=300.000 m=2
+[act] t=83693 KIN n=83693 p=83684 v=300.000 m=2
+[act] t=83704 KIN n=83704 p=83693 v=300.000 m=2
+[act] t=83714 KIN n=83714 p=83704 v=300.000 m=2
+[act] t=83726 KIN n=83726 p=83714 v=300.000 m=2
+[act] t=83736 KIN n=83736 p=83726 v=300.000 m=2
+[act] t=83745 KIN n=83745 p=83736 v=300.000 m=2
+[act] t=83755 KIN n=83755 p=83745 v=300.000 m=2
+[act] t=83766 KIN n=83766 p=83755 v=300.000 m=2
+[act] t=83775 KIN n=83775 p=83766 v=300.000 m=2
+[act] t=83784 KIN n=83784 p=83775 v=300.000 m=2
+[act] t=83795 KIN n=83795 p=83784 v=300.000 m=2
+[act] t=83804 KIN n=83804 p=83795 v=300.000 m=2
+[act] t=83814 KIN n=83814 p=83804 v=300.000 m=2
+[act] t=83825 KIN n=83825 p=83814 v=300.000 m=2
+[act] t=83834 KIN n=83834 p=83825 v=300.000 m=2
+[act] t=83846 KIN n=83846 p=83834 v=300.000 m=2
+[act] t=83854 KIN n=83854 p=83846 v=300.000 m=2
+[act] t=83865 KIN n=83865 p=83854 v=300.000 m=2
+[act] t=83877 KIN n=83877 p=83865 v=300.000 m=2
+[act] t=83884 KIN n=83884 p=83877 v=300.000 m=2
+[act] t=83893 KIN n=83893 p=83884 v=300.000 m=2
+[act] t=83904 KIN n=83904 p=83893 v=300.000 m=2
+[act] t=83914 KIN n=83914 p=83904 v=300.000 m=2
+[act] t=83925 KIN n=83925 p=83914 v=300.000 m=2
+[act] t=83936 KIN n=83936 p=83925 v=300.000 m=2
+[act] t=83936 POS x=540.5 v=300.0 mode=2 valid=0
+[act] t=83945 KIN n=83945 p=83936 v=300.000 m=2
+[act] t=83953 KIN n=83953 p=83945 v=300.000 m=2
+[act] t=83965 KIN n=83965 p=83953 v=300.000 m=2
+[act] t=83975 KIN n=83975 p=83965 v=300.000 m=2
+[act] t=83986 KIN n=83986 p=83975 v=300.000 m=2
+[act] t=83995 KIN n=83995 p=83986 v=300.000 m=2
+[act] t=84005 KIN n=84005 p=83995 v=300.000 m=2
+[act] t=84014 KIN n=84014 p=84005 v=300.000 m=2
+[act] t=84025 KIN n=84025 p=84014 v=300.000 m=2
+[act] t=84034 KIN n=84034 p=84025 v=300.000 m=2
+[act] t=84044 KIN n=84044 p=84034 v=300.000 m=2
+[act] t=84055 KIN n=84055 p=84044 v=300.000 m=2
+[act] t=84064 KIN n=84064 p=84055 v=300.000 m=2
+[act] t=84075 KIN n=84075 p=84064 v=300.000 m=2
+[act] t=84085 KIN n=84085 p=84075 v=300.000 m=2
+[act] t=84093 KIN n=84093 p=84085 v=300.000 m=2
+[act] t=84104 KIN n=84104 p=84093 v=300.000 m=2
+[act] t=84114 KIN n=84114 p=84104 v=300.000 m=2
+[act] t=84124 KIN n=84124 p=84114 v=300.000 m=2
+[act] t=84134 KIN n=84134 p=84124 v=300.000 m=2
+[act] t=84145 KIN n=84145 p=84134 v=300.000 m=2
+[act] t=84154 KIN n=84154 p=84145 v=300.000 m=2
+[act] t=84164 KIN n=84164 p=84154 v=300.000 m=2
+[act] t=84175 KIN n=84175 p=84164 v=300.000 m=2
+[act] t=84184 KIN n=84184 p=84175 v=300.000 m=2
+[act] t=84194 KIN n=84194 p=84184 v=300.000 m=2
+[act] t=84206 KIN n=84206 p=84194 v=300.000 m=2
+[act] t=84214 KIN n=84214 p=84206 v=300.000 m=2
+[act] t=84223 KIN n=84223 p=84214 v=300.000 m=2
+[act] t=84234 KIN n=84234 p=84223 v=300.000 m=2
+[act] t=84246 KIN n=84246 p=84234 v=300.000 m=2
+[act] t=84255 KIN n=84255 p=84246 v=300.000 m=2
+[act] t=84265 KIN n=84265 p=84255 v=300.000 m=2
+[act] t=84275 KIN n=84275 p=84265 v=300.000 m=2
+[act] t=84284 KIN n=84284 p=84275 v=300.000 m=2
+[act] t=84295 KIN n=84295 p=84284 v=300.000 m=2
+[act] t=84305 KIN n=84305 p=84295 v=300.000 m=2
+[act] t=84315 KIN n=84315 p=84305 v=300.000 m=2
+[act] t=84323 KIN n=84323 p=84315 v=300.000 m=2
+[act] t=84335 KIN n=84335 p=84323 v=300.000 m=2
+[act] t=84344 KIN n=84344 p=84335 v=300.000 m=2
+[act] t=84354 KIN n=84354 p=84344 v=300.000 m=2
+[act] t=84364 KIN n=84364 p=84354 v=300.000 m=2
+[act] t=84374 KIN n=84374 p=84364 v=300.000 m=2
+[act] t=84385 KIN n=84385 p=84374 v=300.000 m=2
+[act] t=84394 KIN n=84394 p=84385 v=300.000 m=2
+[act] t=84406 KIN n=84406 p=84394 v=300.000 m=2
+[act] t=84414 KIN n=84414 p=84406 v=300.000 m=2
+[act] t=84424 KIN n=84424 p=84414 v=300.000 m=2
+[act] t=84433 KIN n=84433 p=84424 v=300.000 m=2
+[act] t=84444 KIN n=84444 p=84433 v=300.000 m=2
+[act] t=84444 POS x=692.9 v=300.0 mode=2 valid=0
+[act] t=84454 KIN n=84454 p=84444 v=300.000 m=2
+[act] t=84465 KIN n=84465 p=84454 v=300.000 m=2
+[act] t=84476 KIN n=84476 p=84465 v=300.000 m=2
+[act] t=84483 KIN n=84483 p=84476 v=300.000 m=2
+[act] t=84493 KIN n=84493 p=84483 v=300.000 m=2
+[act] t=84505 KIN n=84505 p=84493 v=300.000 m=2
+[act] t=84515 KIN n=84515 p=84505 v=300.000 m=2
+[act] t=84526 KIN n=84526 p=84515 v=300.000 m=2
+[act] t=84534 KIN n=84534 p=84526 v=300.000 m=2
+[act] t=84544 KIN n=84544 p=84534 v=300.000 m=2
+[act] t=84554 KIN n=84554 p=84544 v=300.000 m=2
+[act] t=84563 KIN n=84563 p=84554 v=300.000 m=2
+[act] t=84575 KIN n=84575 p=84563 v=300.000 m=2
+[act] t=84583 KIN n=84583 p=84575 v=300.000 m=2
+[act] t=84594 KIN n=84594 p=84583 v=300.000 m=2
+[act] t=84603 KIN n=84603 p=84594 v=300.000 m=2
+=== J24C-GADOWN-LOG END ===
+=== V2V MINI END ===
+
+To exit QEMU, type <ctrl>a x
+
+Process count:20
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le

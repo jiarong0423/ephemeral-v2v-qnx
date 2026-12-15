@@ -1,0 +1,5 @@
+tag,event,t_ns,ms_after_low_start,pid,rc,errno
+nopol,probe-launch,25571590992,-4631.281,,,
+nopol,kill,37293752992,7090.881,696342,0,0
+nopol,crash-trigger,40147910000,9945.038,696345,0,0
+nopol,crash,40151588000,9948.716,696345,,

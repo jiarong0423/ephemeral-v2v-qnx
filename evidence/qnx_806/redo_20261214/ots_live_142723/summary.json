@@ -1,0 +1,13 @@
+{
+ "pair": 1,
+ "status": "end",
+ "seconds": 54,
+ "link": "socket",
+ "single_nic": true,
+ "qemu_peak_rss_mb": {
+  "A": 291,
+  "B": 302
+ },
+ "trial_lines": 4,
+ "procn_lines": 4
+}

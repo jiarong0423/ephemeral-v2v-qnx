@@ -47,7 +47,8 @@ PY
 restore_all() {
   for f in options; do [ -f "${E}/bak_${f}" ] && cp "${E}/bak_${f}" "${OPTS}"; done
   for f in ifs_files.custom ifs_start.custom system_files.custom; do
-    [ -f "${E}/bak_${f}" ] && cp "${E}/bak_${f}" "${SNIP}/${f}"
+    if [ -f "${E}/bak_${f}" ]; then cp "${E}/bak_${f}" "${SNIP}/${f}"
+    else rm -f "${SNIP}/${f}"; fi   # 12-14 fix (Gemini review): a snippet this run created must not leak into the next image of the tree
   done
 }
 
@@ -69,6 +70,8 @@ if [ "${DRY}" = "1" ]; then
   return 0
 fi
 
+# 12-14 fix: qemu_image/local/options is not tracked; start from the defaults (the rounds below set OPT_SECPOL / OPT_USB / OPT_POLICY)
+[ -f "${OPTS}" ] || printf "OPT_SECPOL='no'\nOPT_USB='no'\n" > "${OPTS}"
 [ -f "${OPTS}" ] || { echo "ERROR no ${OPTS}"; return 2; }
 cp "${OPTS}" "${E}/bak_options"
 for f in ifs_files.custom ifs_start.custom system_files.custom; do

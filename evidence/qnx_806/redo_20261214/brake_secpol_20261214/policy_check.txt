@@ -1,0 +1,6 @@
+boot 1: requested secpol secure; device trials with /dev/v2v_ttl present 36, absent 0
+boot 1: mode secpol=secure yes; J23B-SECPOL-FILE present yes; J23B-SECPOL-FILE absent no
+boot 2: requested secpol secure; device trials with /dev/v2v_ttl present 36, absent 0
+boot 2: mode secpol=secure yes; J23B-SECPOL-FILE present yes; J23B-SECPOL-FILE absent no
+boot 3: requested secpol secure; device trials with /dev/v2v_ttl present 36, absent 0
+boot 3: mode secpol=secure yes; J23B-SECPOL-FILE present yes; J23B-SECPOL-FILE absent no

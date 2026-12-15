@@ -101,8 +101,10 @@ def check_log(log_path: str, rnd: str, mode: str) -> int:
         tf.write(body_pr)
         tf.close()
         ok_gc_probe, msg_gc_probe = GC.check_probe(tf.name, expect_secpol=(mode == "secure"), neg_probe=False)
-        j23d_in = os.path.join(here, "evidence", "j24c_inputs", "j23d_qnx_nopol.serial.clean.log")
-        g23_csv = os.path.join(here, "evidence", "j24c_inputs", "g23_secpol_stats.csv")
+        # 12-14: J24C_INPUTS_DIR lets a host re-judge a published log against published inputs (default: the work tree's evidence/j24c_inputs)
+        inp = os.environ.get("J24C_INPUTS_DIR") or os.path.join(here, "evidence", "j24c_inputs")
+        j23d_in = os.path.join(inp, "j23d_qnx_nopol.serial.clean.log")
+        g23_csv = os.path.join(inp, "g23_secpol_stats.csv")
         ok_b, msg_b = GC.check_budget(j23d_in, tf.name, False)
         ok_c, msg_c = GC.check_chk_sep(g23_csv, False)
     finally:
@@ -111,7 +113,8 @@ def check_log(log_path: str, rnd: str, mode: str) -> int:
     proc_ok = rc_pr == 0 and "J23B process test ALL PASS" in body_pr and has_p99
     ck("J24C-PROC", proc_ok, f"rc={rc_pr} loop_p99_present={has_p99}")
     ck("GC-PROBE", ok_gc_probe, msg_gc_probe)
-    ck("GC-BUDGET", ok_b and ok_c, f"{msg_b} | {msg_c}")
+    ck("GC-BUDGET", ok_b, msg_b)
+    ck("CHK-SEP", ok_c, msg_c)   # 12-14 fix (Gemini review): judged on its own line, no longer hidden behind GC-BUDGET
 
     # 5. GT-SW across all 4 QNX GT runs
     gt_blocks = re.findall(r"=== J24C-GT-LOG BEGIN \S+ ===(.*?)=== J24C-GT-LOG END \S+ ===", txt, re.S)

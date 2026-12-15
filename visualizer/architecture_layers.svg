@@ -1,113 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
-    </marker>
-    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
-    </marker>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-label="QNX-Ephemeral-V2V Architecture on QNX SDP 8.0.6">
+  <rect width="1200" height="540" rx="16" fill="#0b1120"/>
+  <text x="44" y="50" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="26" font-weight="800">QNX-Ephemeral-V2V · Microkernel Fault-Isolated Architecture</text>
+  <text x="44" y="76" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="13.5">Two QNX 8.0.6 VMs (QEMU) · security policy on in both cars · lane reservation · 500 ms permit · kernel death notice</text>
 
-  <rect width="1200" height="700" fill="#f8fafc"/>
-  <rect x="24" y="20" width="1152" height="76" rx="10" fill="#0f172a"/>
-  <text x="48" y="52" fill="#ffffff" font-size="22" font-weight="700">QNX-Ephemeral-V2V: three layers and a commitment boundary</text>
-  <text x="48" y="78" fill="#cbd5e1" font-size="13.5">Crawl-speed simulation prototype (&lt;= 0.3 m/s, up to 3 vehicles) - QNX 8.0.6 on QEMU aarch64le - not certified</text>
+  <!-- Car A -->
+  <rect x="44" y="106" width="330" height="390" rx="12" fill="#131c31" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="64" y="138" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="16" font-weight="800">Car A (QNX 8.0.6 · secpol=secure)</text>
+  <rect x="64" y="158" width="290" height="72" rx="8" fill="#0f172a" stroke="#475569"/>
+  <text x="80" y="185" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="14" font-weight="700">j23b_gate_t (uid 1310)</text>
+  <text x="80" y="208" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="12">Live gate process; beacons stop when it dies</text>
 
-  <!-- Layer 1 -->
-  <rect x="24" y="114" width="352" height="234" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <rect x="24" y="114" width="352" height="36" rx="10" fill="#e2e8f0"/>
-  <text x="40" y="137" fill="#0f172a" font-size="15" font-weight="700">Layer 1 · Shared map of the narrow segment</text>
-  <text x="40" y="172" fill="#334155" font-size="13" font-weight="600">Three alleys modelled on real streets</text>
-  <text x="40" y="196" fill="#475569" font-size="12.5">• M1: 380 cm MEASURED</text>
-  <text x="40" y="218" fill="#475569" font-size="12.5">• M2: 305 cm PHOTO_ESTIMATE</text>
-  <text x="40" y="240" fill="#475569" font-size="12.5">• M3: 17.1% slope, 450 cm MEASURED_UNCONFIRMED</text>
-  <text x="40" y="272" fill="#0f172a" font-size="12.5" font-weight="600">Rule inputs:</text>
-  <text x="40" y="294" fill="#475569" font-size="12.5">• Segment, passable width, passing bays</text>
-  <text x="40" y="316" fill="#475569" font-size="12.5">• Downhill yields to uphill</text>
+  <rect x="64" y="250" width="290" height="72" rx="8" fill="#0f172a" stroke="#475569"/>
+  <text x="80" y="277" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="14" font-weight="700">j23b_test_t (nettx test sender)</text>
+  <text x="80" y="300" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="12">UDP beacons via io-sock (port 47001)</text>
 
-  <!-- Layer 2 -->
-  <rect x="424" y="114" width="352" height="234" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
-  <rect x="424" y="114" width="352" height="36" rx="10" fill="#dbeafe"/>
-  <text x="440" y="137" fill="#1e3a8a" font-size="15" font-weight="700">Layer 2 · Hand-shake via /dev/v2v_ttl</text>
-  <text x="440" y="172" fill="#1e40af" font-size="13" font-weight="600">Our QNX resource manager /dev/v2v_ttl</text>
-  <text x="440" y="196" fill="#334155" font-size="12.5">• Each car sends a signed 138 B frame</text>
-  <text x="440" y="216" fill="#334155" font-size="12.5">• Each computes the plan, votes its hash (106 B)</text>
-  <text x="440" y="236" fill="#1e40af" font-size="12.5" font-weight="600">• All admitted cars match -&gt; move; else hold</text>
-  <text x="440" y="255" fill="#334155" font-size="12.5">• One direction per segment, bounded leases</text>
-  <text x="440" y="274" fill="#b45309" font-size="11.5" font-weight="600">On QNX the device relays votes only; radio is simulated</text>
-  <text x="440" y="297" fill="#1e3a8a" font-size="12.5" font-weight="600">Unauthorised opens refused by security policy</text>
-  <text x="440" y="316" fill="#475569" font-size="11.5">6/6 root (EPERM, policy effect) + 4,218/4,218</text>
-  <text x="440" y="334" fill="#64748b" font-size="11">post-drop (file permissions alone also refuse these)</text>
+  <rect x="64" y="344" width="290" height="128" rx="8" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
+  <text x="80" y="372" fill="#fb7185" font-family="system-ui,sans-serif" font-size="13.5" font-weight="800">Fault Injection Trigger</text>
+  <text x="80" y="396" fill="#fecdd3" font-family="system-ui,sans-serif" font-size="12.5">SIGKILL to Car A gate process</text>
+  <text x="80" y="418" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="12">Beacons stop immediately →</text>
+  <text x="80" y="440" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="12">Car B detects peer_stale &amp; brakes</text>
 
-  <!-- Layer 3 -->
-  <rect x="824" y="114" width="352" height="234" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
-  <rect x="824" y="114" width="352" height="36" rx="10" fill="#ccfbf1"/>
-  <text x="840" y="137" fill="#134e4a" font-size="15" font-weight="700">Layer 3 · QNX gate &amp; fault containment</text>
-  <text x="840" y="170" fill="#115e59" font-size="12.5" font-weight="600">Priority, Security, TimerDelegate &amp; Rust Core</text>
-  <text x="840" y="192" fill="#334155" font-size="11.5">• gate: SCHED_FIFO 66, actuation: SCHED_FIFO 65</text>
-  <text x="840" y="211" fill="#334155" font-size="11.5">• _PULSE_CODE_COIDDEATH + failed-poll (esrch) brake</text>
-  <text x="840" y="230" fill="#334155" font-size="11.5">• TimerDelegate + SchedCtl: ~50/s sweeps (CPU offline)</text>
-  <text x="840" y="249" fill="#334155" font-size="11.5">• slm restarts a killed planner and traffic resumes</text>
-  <text x="840" y="269" fill="#b91c1c" font-size="11.5" font-weight="600">• Security policy: unauthorised opens refused (EPERM);</text>
-  <text x="850" y="286" fill="#b91c1c" font-size="11.5" font-weight="600">planner cannot signal the gate even as root</text>
-  <text x="840" y="308" fill="#1e40af" font-size="11.5" font-weight="600">• C shell + no_std Rust staticlib (0/320,000 diff)</text>
-  <text x="840" y="329" fill="#115e59" font-size="12" font-weight="600">Commit-point invariant: 0 entries without a permit</text>
+  <!-- Network Arrow -->
+  <line x1="378" y1="286" x2="462" y2="286" stroke="#34d399" stroke-width="3" stroke-dasharray="6 4"/>
+  <polygon points="462,279 476,286 462,293" fill="#34d399"/>
+  <text x="424" y="268" text-anchor="middle" fill="#34d399" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700">UDP V2V</text>
+  <text x="424" y="308" text-anchor="middle" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">dup/reorder test</text>
 
-  <line x1="376" y1="226" x2="420" y2="226" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="776" y1="226" x2="820" y2="226" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <!-- Car B -->
+  <rect x="480" y="106" width="676" height="390" rx="12" fill="#131c31" stroke="#34d399" stroke-width="1.5"/>
+  <text x="504" y="138" fill="#34d399" font-family="system-ui,sans-serif" font-size="16" font-weight="800">Car B (QNX 8.0.6 · secpol=secure · Role Isolated)</text>
 
-  <!-- Bottom Runtime Flow Panel -->
-  <rect x="24" y="366" width="1152" height="276" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="44" y="386" fill="#0f172a" font-size="15.5" font-weight="700">QNX 8.0.6 Isolated Process Topology &amp; Commitment Boundary (separate recorded QNX boots)</text>
+  <rect x="504" y="158" width="295" height="92" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="520" y="185" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700">/dev/v2v_ttl (v2v_resmgr_t)</text>
+  <text x="520" y="207" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="11.5">Lane resv + 20 ms expiry sweep</text>
+  <text x="520" y="227" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">49.7–50.4 sweeps/s, CPU offline (separate suite)</text>
 
-  <rect x="44" y="434" width="210" height="84" rx="8" fill="#f1f5f9" stroke="#64748b"/>
-  <text x="149" y="460" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">planner</text>
-  <text x="149" y="480" text-anchor="middle" fill="#475569" font-size="12">Non-privileged role</text>
-  <text x="149" y="500" text-anchor="middle" fill="#b91c1c" font-size="11.5" font-weight="600">Cannot signal gate even as root</text>
+  <rect x="824" y="158" width="308" height="92" rx="8" fill="#0f172a" stroke="#fbbf24"/>
+  <text x="840" y="185" fill="#fbbf24" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700">j23b_gate_t (500 ms permit · PI)</text>
+  <text x="840" y="207" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="11.5">500 ms permit · 199 injected dup refused</text>
+  <text x="840" y="227" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">Flood test client p99: 0.27–0.72 ms (vs 1,041–1,207)</text>
 
-  <rect x="304" y="428" width="170" height="96" rx="8" fill="#f1f5f9" stroke="#64748b"/>
-  <text x="389" y="454" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">comm / perception</text>
-  <text x="389" y="474" text-anchor="middle" fill="#475569" font-size="12">Commit request</text>
-  <text x="389" y="494" text-anchor="middle" fill="#475569" font-size="11.5">Plan hash + target segment</text>
-  <text x="389" y="512" text-anchor="middle" fill="#b45309" font-size="11" font-weight="600">Not in the J24B boot</text>
+  <rect x="504" y="274" width="295" height="92" rx="8" fill="#0f172a" stroke="#475569"/>
+  <text x="520" y="301" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="14" font-weight="700">j23b_radio_t (netrx) + j23b_comm_t</text>
+  <text x="520" y="323" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="12">Network rules: radio and test roles</text>
+  <text x="520" y="343" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">No privport, no rawsocket, no net admin</text>
 
-  <rect x="524" y="428" width="240" height="96" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
-  <text x="644" y="454" text-anchor="middle" fill="#1e3a8a" font-size="14.5" font-weight="700">gate</text>
-  <text x="644" y="474" text-anchor="middle" fill="#1e40af" font-size="12.5">SCHED_FIFO 66 (+ timer pulse 66)</text>
-  <text x="644" y="494" text-anchor="middle" fill="#334155" font-size="11.5">Verifies permit &amp; reservation state</text>
-  <text x="644" y="512" text-anchor="middle" fill="#115e59" font-size="11.5" font-weight="600">Mode switch p99: 12 ms (420 eps)</text>
+  <rect x="824" y="274" width="308" height="92" rx="8" fill="#0f172a" stroke="#34d399"/>
+  <text x="840" y="301" fill="#34d399" font-family="system-ui,sans-serif" font-size="14" font-weight="700">j23b_act_t (prio 65 · COIDDEATH)</text>
+  <text x="840" y="323" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="12">Own gate dies → brake 5.0 / 8.0 ms median</text>
+  <text x="840" y="343" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">Peer stale → safe stop · 0 entries w/o permit</text>
 
-  <rect x="44" y="554" width="250" height="68" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.3"/>
-  <text x="169" y="582" text-anchor="middle" fill="#991b1b" font-size="13.5" font-weight="700">competing load programs</text>
-  <text x="169" y="602" text-anchor="middle" fill="#7f1d1d" font-size="11.5">Attempt unauthorised open()</text>
-
-  <rect x="524" y="554" width="240" height="68" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text x="644" y="580" text-anchor="middle" fill="#92400e" font-size="13.5" font-weight="700">/dev/v2v_ttl</text>
-  <text x="644" y="600" text-anchor="middle" fill="#78350f" font-size="11.5">devctl · leases · TimerDelegate · Rust core</text>
-
-  <rect x="816" y="428" width="336" height="96" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
-  <text x="984" y="454" text-anchor="middle" fill="#134e4a" font-size="14.5" font-weight="700">actuation &amp; Commitment Line</text>
-  <text x="984" y="474" text-anchor="middle" fill="#115e59" font-size="12.5">SCHED_FIFO 65 · Private COIDDEATH channel</text>
-  <text x="984" y="494" text-anchor="middle" fill="#334155" font-size="11">Gate death: secpol 480+480 braked, max 12 ms to brake start</text>
-  <text x="984" y="512" text-anchor="middle" fill="#b91c1c" font-size="11.5" font-weight="700">No valid permit -&gt; REVOKE -&gt; safe state</text>
-
-  <rect x="816" y="554" width="336" height="68" rx="8" fill="#f1f5f9" stroke="#64748b"/>
-  <text x="984" y="580" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">Boot Order &amp; slm Watchdog</text>
-  <text x="984" y="600" text-anchor="middle" fill="#475569" font-size="12">slm restarts a killed planner -&gt; new permit -&gt; resume</text>
-
-  <line x1="254" y1="474" x2="300" y2="474" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <line x1="474" y1="474" x2="520" y2="474" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <line x1="644" y1="524" x2="644" y2="550" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
-  <line x1="764" y1="476" x2="812" y2="476" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrowBlue)"/>
-
-  <path d="M 149 434 L 149 412 L 644 412 L 644 424" fill="none" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowRed)"/>
-  <text x="396" y="405" text-anchor="middle" fill="#b91c1c" font-size="11.5" font-weight="600">signal refused by policy (even as root)</text>
-
-  <path d="M 294 588 L 520 588" fill="none" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowRed)"/>
-  <text x="407" y="579" text-anchor="middle" fill="#b91c1c" font-size="11.5" font-weight="600">open refused (EPERM)</text>
-
-  <text x="24" y="672" fill="#0f172a" font-size="12.5" font-weight="600">Deterministic C + no_std Rust (0% AI at runtime). Separate boots: J24C exercises /dev/v2v_ttl + gate + act; AS1/J24B/repeat test gate + act directly; G23S/M5 test /dev/v2v_ttl.</text>
+  <rect x="504" y="388" width="628" height="84" rx="8" fill="rgba(52,211,153,0.09)" stroke="#34d399"/>
+  <text x="524" y="418" fill="#34d399" font-family="system-ui,sans-serif" font-size="14" font-weight="800">QNX SDP 8.0.6 Microkernel (procnto-smp-instr · secpol=secure)</text>
+  <text x="524" y="446" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="11">Type policies · Priority inheritance · _NTO_CHF_COID_DISCONNECT · TimerDelegate (separate suite)</text>
 </svg>

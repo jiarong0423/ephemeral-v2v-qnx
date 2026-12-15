@@ -73,7 +73,7 @@ restore_opts() { if [ -f "${OPTS_BAK}" ]; then cp "${OPTS_BAK}" "${OPTS}" && ech
 main() {
 echo "# G23 QNX runs $(date '+%Y-%m-%d %H:%M:%S') rounds '${ROUNDS}' SDK ${QNX_SDP_DIR}${QNX_SDP_MOUNT_OPTS} user ${QNX_USER_DIR} mkimg ${V2V_MKIMG_IMAGE:-ubuntu:22.04} maxsec ${G23_MAXSEC} lockwait ${G23_LOCK_WAIT}"
 [ -f "${QNX_SDP_DIR}/qnxsdp-env.sh" ] || { echo "ERROR no ${QNX_SDP_DIR}/qnxsdp-env.sh"; return 2; }
-[ -d "${QNX_USER_DIR}" ] || { echo "ERROR no QNX_USER_DIR ${QNX_USER_DIR}"; return 2; }
+[ -d "${QNX_USER_DIR}" ] || docker volume inspect "${QNX_USER_DIR}" >/dev/null 2>&1 || { echo "ERROR no QNX_USER_DIR ${QNX_USER_DIR} (a directory or a docker volume holding the QNX licence)"; return 2; }   # 12-14 fix: docker volume accepted
 [ -f "${OPTS}" ] || { echo "ERROR no ${OPTS#${HERE}/}: mkqnximage has not been run in qemu_image (run build_qnx_image.sh once, as for J16)"; return 2; }
 for r in ${ROUNDS}; do [ "$(mode_of "${r}")" != bad ] || { echo "ERROR unknown round ${r} (nopol, secpol)"; return 2; }; done
 echo "== 0 preflight: policy lint + merge"

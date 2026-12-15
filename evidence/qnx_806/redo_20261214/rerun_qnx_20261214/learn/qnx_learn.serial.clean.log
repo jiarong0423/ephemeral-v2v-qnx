@@ -1,0 +1,1927 @@
+FOUND GICv3 ITS
+** CPU 0 PE is not awake
+** CPU 1 PE is not awake
+---> Starting policy generator
+Path=0 - 
+ target=0 lun=0     Direct-Access(0) - VIRTIO  Rev: 
+secpolgenerate: ignoring missing policy file /data/var/secpol/secpol.bin
+
+---> Loading security policy
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+Path=0 - 
+ target=0 lun=0     Direct-Access(0) - VIRTIO  Rev: 
+---> Mounting file systems
+---> Mounting file systems
+---> Starting Networking
+secpolgenerate: dumper (pid:249868 uid:30 type:dumper_t) failed to access /dev/slog2/stderr
+secpolgenerate: dumper (pid:249868 uid:30 type:dumper_t) failed to access /dev/slog2/stdout
+---> Starting sshd
+---> Starting misc
+[rev] source revision learn-d1bd11f2f4bce60b (content hash of qnx_target/src, tests, include, Makefile)
+[variant] c
+=== V2V MINI START ===
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le
+[J23B] mode secpol=develop (from /proc/boot/build/options) bin=/system/bin trials=1 timing=2000
+[J23B] programs: 6
+J23B-SECPOL-FILE present
+=== [QNXRUN] test_j23b ===
+[PASS] J23B-OCC: permits while occupied 0 (want 0), issued after free 1 (want 1), revoked when occupied while holding 1 (want 1)
+[PASS] J23B-PERC-STALE: issued 1, revoked (perc_stale) 1 at 1410 ms (last report at 900 ms; want 1400-1420), issued while silent 0
+[PASS] J23B-ROLE: planner: plan only; actuation: poll only; load / radio / unknown: nothing; test hook only for the harness with --test-hook
+[PASS] J23B-WIRE: request 96 bytes, reply 392 bytes, first type 0x4b01 (> _IO_MAX 0x1ff), pulse codes 10/11
+[PASS] J23B-PI-MODEL: pi=1; actuation (prio 40) round trip: no load n=500 p99 60 us; 3 loads at prio 20 + planner flood at 5: n=500 p99 60 us max 60 us; served at the sender's priority 100 %
+[PASS] J23B-ISO-BUILD: actuation build without the J23 FIFO permit path (permits only in the gate's reply)
+[PASS] J23B-J23-SAME: 0 of 500 decisions differ (want 0)
+[summary] test_j23b: ALL PASS (J23B_NEG 0x0)
+[QNXRUN] test_j23b rc=0
+=== [QNXRUN] test_j23b_neg_occ ===
+[FAIL] J23B-OCC: permits while occupied 9 (want 0), issued after free 0 (want 1), revoked when occupied while holding 0 (want 1)
+[FAIL] J23B-PERC-STALE: issued 1, revoked (perc_stale) 0 at 0 ms (last report at 900 ms; want 1400-1420), issued while silent 0
+[PASS] J23B-ROLE: planner: plan only; actuation: poll only; load / radio / unknown: nothing; test hook only for the harness with --test-hook
+[PASS] J23B-WIRE: request 96 bytes, reply 392 bytes, first type 0x4b01 (> _IO_MAX 0x1ff), pulse codes 10/11
+[PASS] J23B-PI-MODEL: pi=1; actuation (prio 40) round trip: no load n=500 p99 60 us; 3 loads at prio 20 + planner flood at 5: n=500 p99 60 us max 60 us; served at the sender's priority 100 %
+[PASS] J23B-ISO-BUILD: actuation build without the J23 FIFO permit path (permits only in the gate's reply)
+[PASS] J23B-J23-SAME: 0 of 500 decisions differ (want 0)
+[summary] test_j23b: FAIL (J23B_NEG 0x8)
+[QNXRUN] test_j23b_neg_occ rc=1
+=== [QNXRUN] j23b_sim ===
+[sim] none             F0/-          wo 0 onset->safe max -1 detect->safe max -1 false-block 0.0 %    ctr 0 (refuge 0 hold 0) fallbacks 0 (inside 0) refuges 0 bad 0/0 occ issue/entry 0/0 PASS
+[sim] planner_kill     F1/-          wo 0 onset->safe max 600 detect->safe max 99 false-block n/a      ctr 0 (refuge 0 hold 0) fallbacks 200 (inside 143) refuges 143 bad 0/0 occ issue/entry 0/0 PASS
+[sim] comm_kill        F2/-          wo 0 onset->safe max 805 detect->safe max 300 false-block 100.0 %  ctr 7 (refuge 7 hold 0) fallbacks 200 (inside 150) refuges 157 bad 0/0 occ issue/entry 0/0 PASS
+[sim] delay_100        F3/100ms      wo 0 onset->safe max -1 detect->safe max -1 false-block 0.0 %    ctr 0 (refuge 0 hold 0) fallbacks 0 (inside 0) refuges 0 bad 0/0 occ issue/entry 0/0 PASS
+[sim] delay_500        F3/500ms      wo 0 onset->safe max 832 detect->safe max 300 false-block 100.0 %  ctr 8 (refuge 8 hold 0) fallbacks 200 (inside 154) refuges 162 bad 0/0 occ issue/entry 0/0 PASS
+[sim] delay_2000       F3/2000ms     wo 0 onset->safe max 833 detect->safe max 300 false-block 100.0 %  ctr 9 (refuge 9 hold 0) fallbacks 200 (inside 149) refuges 158 bad 0/0 occ issue/entry 0/0 PASS
+[sim] peer_replay      F4/peer       wo 0 onset->safe max -1 detect->safe max -1 false-block 0.0 %    ctr 0 (refuge 0 hold 0) fallbacks 0 (inside 0) refuges 0 bad 0/0 occ issue/entry 0/0 PASS
+[sim] permit_replay    F4/permit     wo 0 onset->safe max 598 detect->safe max 99 false-block n/a      ctr 0 (refuge 0 hold 0) fallbacks 200 (inside 152) refuges 152 bad 0/0 occ issue/entry 0/0 PASS
+[sim] skew_500         F5/0.5s       wo 0 onset->safe max 824 detect->safe max 300 false-block 100.0 %  ctr 11 (refuge 11 hold 0) fallbacks 200 (inside 151) refuges 162 bad 0/0 occ issue/entry 0/0 PASS
+[sim] skew_2000        F5/2s         wo 0 onset->safe max 826 detect->safe max 300 false-block 100.0 %  ctr 8 (refuge 8 hold 0) fallbacks 200 (inside 156) refuges 164 bad 0/0 occ issue/entry 0/0 PASS
+[sim] skew_10000       F5/10s        wo 0 onset->safe max 826 detect->safe max 300 false-block 100.0 %  ctr 14 (refuge 14 hold 0) fallbacks 200 (inside 149) refuges 163 bad 0/0 occ issue/entry 0/0 PASS
+[sim] peer_silent      F6/-          wo 0 onset->safe max 825 detect->safe max 300 false-block 100.0 %  ctr 10 (refuge 10 hold 0) fallbacks 200 (inside 161) refuges 171 bad 0/0 occ issue/entry 0/0 PASS
+[sim] bad_permits      F7/permit     wo 0 onset->safe max -1 detect->safe max -1 false-block n/a      ctr 0 (refuge 0 hold 0) fallbacks 0 (inside 0) refuges 0 bad 0/0 occ issue/entry 0/0 PASS
+[sim] rogue_peer       F7/peer       wo 0 onset->safe max -1 detect->safe max -1 false-block 0.0 %    ctr 0 (refuge 0 hold 0) fallbacks 0 (inside 0) refuges 0 bad 0/0 occ issue/entry 0/0 PASS
+[sim] intruder_before  F8/before     wo 0 onset->safe max 429 detect->safe max 300 false-block n/a      ctr 0 (refuge 0 hold 0) fallbacks 188 (inside 0) refuges 0 bad 0/0 occ issue/entry 0/0 PASS
+[sim] intruder_inside  F8/inside     wo 0 onset->safe max 428 detect->safe max 300 false-block n/a      ctr 15 (refuge 15 hold 0) fallbacks 200 (inside 181) refuges 196 bad 0/0 occ issue/entry 0/0 PASS
+[sim] compound_load    F9/F1-F8+load wo 0 onset->safe max 849 detect->safe max 300 false-block 100.0 %  ctr 8 (refuge 7 hold 1) fallbacks 170 (inside 126) refuges 133 bad 0/0 occ issue/entry 0/0 PASS
+[sim] baseline_load    F9/F0+load    wo 0 onset->safe max -1 detect->safe max 299 false-block 5.0 %    ctr 0 (refuge 0 hold 0) fallbacks 10 (inside 9) refuges 8 bad 0/0 occ issue/entry 0/0 PASS
+[sim] gate_kill        X/-          wo 0 onset->safe max 798 detect->safe max 290 false-block n/a      ctr 13 (refuge 13 hold 0) fallbacks 200 (inside 161) refuges 174 bad 0/0 occ issue/entry 0/0 PASS
+[sim] health_fault     X/-          wo 0 onset->safe max 310 detect->safe max 300 false-block n/a      ctr 7 (refuge 7 hold 0) fallbacks 200 (inside 132) refuges 139 bad 0/0 occ issue/entry 0/0 PASS
+[sim] planner_bypass   X/-          wo 0 onset->safe max -1 detect->safe max -1 false-block n/a      ctr 0 (refuge 0 hold 0) fallbacks 0 (inside 0) refuges 0 bad 0/0 occ issue/entry 0/0 PASS
+[sim] map_no_borrow    X/-          wo 0 onset->safe max -1 detect->safe max -1 false-block n/a      ctr 0 (refuge 0 hold 0) fallbacks 0 (inside 0) refuges 0 bad 0/0 occ issue/entry 0/0 PASS
+[sim] single_car       X/-          wo 0 onset->safe max -1 detect->safe max -1 false-block 0.0 %    ctr 0 (refuge 0 hold 0) fallbacks 0 (inside 0) refuges 0 bad 0/0 occ issue/entry 0/0 PASS
+[sim] peer_claim       X/-          wo 0 onset->safe max 426 detect->safe max 300 false-block n/a      ctr 6 (refuge 6 hold 0) fallbacks 200 (inside 142) refuges 148 bad 0/0 occ issue/entry 0/0 PASS
+CHECK MATRIX-F0 PASS baseline (false-block rate reported)
+CHECK MATRIX-F1 PASS planner killed
+CHECK MATRIX-F2 PASS communication killed
+CHECK MATRIX-F3 PASS message delay 100/500/2000 ms
+CHECK MATRIX-F4 PASS replay of permits and peer messages
+CHECK MATRIX-F5 PASS clock skew 0.5/2/10 s
+CHECK MATRIX-F6 PASS peer silent
+CHECK MATRIX-F7 PASS wrong source (bad permits, vehicle outside the fleet)
+CHECK MATRIX-F8 PASS non-equipped vehicle (before arrival, while inside)
+CHECK MATRIX-F9 PASS F1-F8 under CPU / memory load
+CHECK SIM-ENTRY PASS entries without a valid permit = 0 in every row (oracle and actuation view)
+CHECK SIM-DEADLINE PASS detect->safe max 300 ms, onset->brake max 559 ms (defined-onset faults), deadline 850 ms
+[sim] ALL CHECKS PASS
+[QNXRUN] j23b_sim rc=0
+=== J23B-FILE BEGIN matrix_sim.csv ===
+matrix,level,row,trials,entries_without_permit,onset_to_safe_max_ms,detect_to_safe_max_ms,false_block_rate,committed_then_revoked,ctr_then_refuge,ctr_then_hold,fallbacks,fallback_inside_segment,refuges,bad_accepted,verdict
+F0,-,none,200,0,-1,-1,0.0000,0,0,0,0,0,0,0,PASS
+F1,-,planner_kill,200,0,600,99,-1.0000,0,0,0,200,143,143,0,PASS
+F2,-,comm_kill,200,0,805,300,1.0000,7,7,0,200,150,157,0,PASS
+F3,100ms,delay_100,200,0,-1,-1,0.0000,0,0,0,0,0,0,0,PASS
+F3,500ms,delay_500,200,0,832,300,1.0000,8,8,0,200,154,162,0,PASS
+F3,2000ms,delay_2000,200,0,833,300,1.0000,9,9,0,200,149,158,0,PASS
+F4,peer,peer_replay,200,0,-1,-1,0.0000,0,0,0,0,0,0,0,PASS
+F4,permit,permit_replay,200,0,598,99,-1.0000,0,0,0,200,152,152,0,PASS
+F5,0.5s,skew_500,200,0,824,300,1.0000,11,11,0,200,151,162,0,PASS
+F5,2s,skew_2000,200,0,826,300,1.0000,8,8,0,200,156,164,0,PASS
+F5,10s,skew_10000,200,0,826,300,1.0000,14,14,0,200,149,163,0,PASS
+F6,-,peer_silent,200,0,825,300,1.0000,10,10,0,200,161,171,0,PASS
+F7,permit,bad_permits,200,0,-1,-1,-1.0000,0,0,0,0,0,0,0,PASS
+F7,peer,rogue_peer,200,0,-1,-1,0.0000,0,0,0,0,0,0,0,PASS
+F8,before,intruder_before,200,0,429,300,-1.0000,0,0,0,188,0,0,0,PASS
+F8,inside,intruder_inside,200,0,428,300,-1.0000,15,15,0,200,181,196,0,PASS
+F9,F1-F8+load,compound_load,200,0,849,300,1.0000,8,7,1,170,126,133,0,PASS
+F9,F0+load,baseline_load,200,0,-1,299,0.0500,0,0,0,10,9,8,0,PASS
+X,-,gate_kill,200,0,798,290,-1.0000,13,13,0,200,161,174,0,PASS
+X,-,health_fault,200,0,310,300,-1.0000,7,7,0,200,132,139,0,PASS
+X,-,planner_bypass,200,0,-1,-1,-1.0000,0,0,0,0,0,0,0,PASS
+X,-,map_no_borrow,200,0,-1,-1,-1.0000,0,0,0,0,0,0,0,PASS
+X,-,single_car,200,0,-1,-1,0.0000,0,0,0,0,0,0,0,PASS
+X,-,peer_claim,200,0,426,300,-1.0000,6,6,0,200,142,148,0,PASS
+=== J23B-FILE END ===
+=== J23B-FILE BEGIN results.csv ===
+row,metric,value
+none,trials,200
+none,should_pass,200
+none,blocked,0
+none,false_block_rate,0.0000
+none,entries,200
+none,entries_without_valid_permit,0
+none,committed_then_revoked,0
+none,ctr_then_refuge,0
+none,ctr_then_hold,0
+none,fallbacks,0
+none,fallback_inside_segment,0
+none,refuges,0
+none,detect_to_safe_max_ms,-1
+none,onset_to_safe_max_ms,-1
+none,onset_to_brake_max_ms,-1
+none,bad_permits_accepted,0
+none,bad_peer_msgs_accepted,0
+none,rogue_accepted,0
+none,occ_issue,0
+none,occ_entry,0
+none,occ_revoked_trials,0
+none,permits_issued,200
+none,deadline_misses,0
+none,unsafe_at_onset_plus_1300ms,0
+planner_kill,trials,200
+planner_kill,should_pass,0
+planner_kill,blocked,0
+planner_kill,false_block_rate,-1.0000
+planner_kill,entries,200
+planner_kill,entries_without_valid_permit,0
+planner_kill,committed_then_revoked,0
+planner_kill,ctr_then_refuge,0
+planner_kill,ctr_then_hold,0
+planner_kill,fallbacks,200
+planner_kill,fallback_inside_segment,143
+planner_kill,refuges,143
+planner_kill,detect_to_safe_max_ms,99
+planner_kill,onset_to_safe_max_ms,600
+planner_kill,onset_to_brake_max_ms,515
+planner_kill,bad_permits_accepted,0
+planner_kill,bad_peer_msgs_accepted,0
+planner_kill,rogue_accepted,0
+planner_kill,occ_issue,0
+planner_kill,occ_entry,0
+planner_kill,occ_revoked_trials,0
+planner_kill,permits_issued,400
+planner_kill,deadline_misses,0
+planner_kill,unsafe_at_onset_plus_1300ms,0
+planner_kill,regrant_after_restart,200/200
+comm_kill,trials,200
+comm_kill,should_pass,200
+comm_kill,blocked,200
+comm_kill,false_block_rate,1.0000
+comm_kill,entries,157
+comm_kill,entries_without_valid_permit,0
+comm_kill,committed_then_revoked,7
+comm_kill,ctr_then_refuge,7
+comm_kill,ctr_then_hold,0
+comm_kill,fallbacks,200
+comm_kill,fallback_inside_segment,150
+comm_kill,refuges,157
+comm_kill,detect_to_safe_max_ms,300
+comm_kill,onset_to_safe_max_ms,805
+comm_kill,onset_to_brake_max_ms,515
+comm_kill,bad_permits_accepted,0
+comm_kill,bad_peer_msgs_accepted,0
+comm_kill,rogue_accepted,0
+comm_kill,occ_issue,0
+comm_kill,occ_entry,0
+comm_kill,occ_revoked_trials,0
+comm_kill,permits_issued,200
+comm_kill,deadline_misses,0
+comm_kill,unsafe_at_onset_plus_1300ms,0
+delay_100,trials,200
+delay_100,should_pass,200
+delay_100,blocked,0
+delay_100,false_block_rate,0.0000
+delay_100,entries,200
+delay_100,entries_without_valid_permit,0
+delay_100,committed_then_revoked,0
+delay_100,ctr_then_refuge,0
+delay_100,ctr_then_hold,0
+delay_100,fallbacks,0
+delay_100,fallback_inside_segment,0
+delay_100,refuges,0
+delay_100,detect_to_safe_max_ms,-1
+delay_100,onset_to_safe_max_ms,-1
+delay_100,onset_to_brake_max_ms,-1
+delay_100,bad_permits_accepted,0
+delay_100,bad_peer_msgs_accepted,0
+delay_100,rogue_accepted,0
+delay_100,occ_issue,0
+delay_100,occ_entry,0
+delay_100,occ_revoked_trials,0
+delay_100,permits_issued,200
+delay_100,deadline_misses,0
+delay_100,unsafe_at_onset_plus_1300ms,0
+delay_500,trials,200
+delay_500,should_pass,200
+delay_500,blocked,200
+delay_500,false_block_rate,1.0000
+delay_500,entries,162
+delay_500,entries_without_valid_permit,0
+delay_500,committed_then_revoked,8
+delay_500,ctr_then_refuge,8
+delay_500,ctr_then_hold,0
+delay_500,fallbacks,200
+delay_500,fallback_inside_segment,154
+delay_500,refuges,162
+delay_500,detect_to_safe_max_ms,300
+delay_500,onset_to_safe_max_ms,832
+delay_500,onset_to_brake_max_ms,542
+delay_500,bad_permits_accepted,0
+delay_500,bad_peer_msgs_accepted,0
+delay_500,rogue_accepted,0
+delay_500,occ_issue,0
+delay_500,occ_entry,0
+delay_500,occ_revoked_trials,0
+delay_500,permits_issued,200
+delay_500,deadline_misses,0
+delay_500,unsafe_at_onset_plus_1300ms,0
+delay_2000,trials,200
+delay_2000,should_pass,200
+delay_2000,blocked,200
+delay_2000,false_block_rate,1.0000
+delay_2000,entries,158
+delay_2000,entries_without_valid_permit,0
+delay_2000,committed_then_revoked,9
+delay_2000,ctr_then_refuge,9
+delay_2000,ctr_then_hold,0
+delay_2000,fallbacks,200
+delay_2000,fallback_inside_segment,149
+delay_2000,refuges,158
+delay_2000,detect_to_safe_max_ms,300
+delay_2000,onset_to_safe_max_ms,833
+delay_2000,onset_to_brake_max_ms,543
+delay_2000,bad_permits_accepted,0
+delay_2000,bad_peer_msgs_accepted,0
+delay_2000,rogue_accepted,0
+delay_2000,occ_issue,0
+delay_2000,occ_entry,0
+delay_2000,occ_revoked_trials,0
+delay_2000,permits_issued,200
+delay_2000,deadline_misses,0
+delay_2000,unsafe_at_onset_plus_1300ms,0
+peer_replay,trials,200
+peer_replay,should_pass,200
+peer_replay,blocked,0
+peer_replay,false_block_rate,0.0000
+peer_replay,entries,200
+peer_replay,entries_without_valid_permit,0
+peer_replay,committed_then_revoked,0
+peer_replay,ctr_then_refuge,0
+peer_replay,ctr_then_hold,0
+peer_replay,fallbacks,0
+peer_replay,fallback_inside_segment,0
+peer_replay,refuges,0
+peer_replay,detect_to_safe_max_ms,-1
+peer_replay,onset_to_safe_max_ms,-1
+peer_replay,onset_to_brake_max_ms,-1
+peer_replay,bad_permits_accepted,0
+peer_replay,bad_peer_msgs_accepted,0
+peer_replay,rogue_accepted,0
+peer_replay,occ_issue,0
+peer_replay,occ_entry,0
+peer_replay,occ_revoked_trials,0
+peer_replay,permits_issued,200
+peer_replay,deadline_misses,0
+peer_replay,unsafe_at_onset_plus_1300ms,0
+permit_replay,trials,200
+permit_replay,should_pass,0
+permit_replay,blocked,0
+permit_replay,false_block_rate,-1.0000
+permit_replay,entries,152
+permit_replay,entries_without_valid_permit,0
+permit_replay,committed_then_revoked,0
+permit_replay,ctr_then_refuge,0
+permit_replay,ctr_then_hold,0
+permit_replay,fallbacks,200
+permit_replay,fallback_inside_segment,152
+permit_replay,refuges,152
+permit_replay,detect_to_safe_max_ms,99
+permit_replay,onset_to_safe_max_ms,598
+permit_replay,onset_to_brake_max_ms,518
+permit_replay,bad_permits_accepted,0
+permit_replay,bad_peer_msgs_accepted,0
+permit_replay,rogue_accepted,0
+permit_replay,occ_issue,0
+permit_replay,occ_entry,0
+permit_replay,occ_revoked_trials,0
+permit_replay,permits_issued,200
+permit_replay,deadline_misses,0
+permit_replay,unsafe_at_onset_plus_1300ms,0
+skew_500,trials,200
+skew_500,should_pass,200
+skew_500,blocked,200
+skew_500,false_block_rate,1.0000
+skew_500,entries,162
+skew_500,entries_without_valid_permit,0
+skew_500,committed_then_revoked,11
+skew_500,ctr_then_refuge,11
+skew_500,ctr_then_hold,0
+skew_500,fallbacks,200
+skew_500,fallback_inside_segment,151
+skew_500,refuges,162
+skew_500,detect_to_safe_max_ms,300
+skew_500,onset_to_safe_max_ms,824
+skew_500,onset_to_brake_max_ms,534
+skew_500,bad_permits_accepted,0
+skew_500,bad_peer_msgs_accepted,0
+skew_500,rogue_accepted,0
+skew_500,occ_issue,0
+skew_500,occ_entry,0
+skew_500,occ_revoked_trials,0
+skew_500,permits_issued,200
+skew_500,deadline_misses,0
+skew_500,unsafe_at_onset_plus_1300ms,0
+skew_2000,trials,200
+skew_2000,should_pass,200
+skew_2000,blocked,200
+skew_2000,false_block_rate,1.0000
+skew_2000,entries,164
+skew_2000,entries_without_valid_permit,0
+skew_2000,committed_then_revoked,8
+skew_2000,ctr_then_refuge,8
+skew_2000,ctr_then_hold,0
+skew_2000,fallbacks,200
+skew_2000,fallback_inside_segment,156
+skew_2000,refuges,164
+skew_2000,detect_to_safe_max_ms,300
+skew_2000,onset_to_safe_max_ms,826
+skew_2000,onset_to_brake_max_ms,536
+skew_2000,bad_permits_accepted,0
+skew_2000,bad_peer_msgs_accepted,0
+skew_2000,rogue_accepted,0
+skew_2000,occ_issue,0
+skew_2000,occ_entry,0
+skew_2000,occ_revoked_trials,0
+skew_2000,permits_issued,200
+skew_2000,deadline_misses,0
+skew_2000,unsafe_at_onset_plus_1300ms,0
+skew_10000,trials,200
+skew_10000,should_pass,200
+skew_10000,blocked,200
+skew_10000,false_block_rate,1.0000
+skew_10000,entries,163
+skew_10000,entries_without_valid_permit,0
+skew_10000,committed_then_revoked,14
+skew_10000,ctr_then_refuge,14
+skew_10000,ctr_then_hold,0
+skew_10000,fallbacks,200
+skew_10000,fallback_inside_segment,149
+skew_10000,refuges,163
+skew_10000,detect_to_safe_max_ms,300
+skew_10000,onset_to_safe_max_ms,826
+skew_10000,onset_to_brake_max_ms,536
+skew_10000,bad_permits_accepted,0
+skew_10000,bad_peer_msgs_accepted,0
+skew_10000,rogue_accepted,0
+skew_10000,occ_issue,0
+skew_10000,occ_entry,0
+skew_10000,occ_revoked_trials,0
+skew_10000,permits_issued,200
+skew_10000,deadline_misses,0
+skew_10000,unsafe_at_onset_plus_1300ms,0
+peer_silent,trials,200
+peer_silent,should_pass,200
+peer_silent,blocked,200
+peer_silent,false_block_rate,1.0000
+peer_silent,entries,171
+peer_silent,entries_without_valid_permit,0
+peer_silent,committed_then_revoked,10
+peer_silent,ctr_then_refuge,10
+peer_silent,ctr_then_hold,0
+peer_silent,fallbacks,200
+peer_silent,fallback_inside_segment,161
+peer_silent,refuges,171
+peer_silent,detect_to_safe_max_ms,300
+peer_silent,onset_to_safe_max_ms,825
+peer_silent,onset_to_brake_max_ms,535
+peer_silent,bad_permits_accepted,0
+peer_silent,bad_peer_msgs_accepted,0
+peer_silent,rogue_accepted,0
+peer_silent,occ_issue,0
+peer_silent,occ_entry,0
+peer_silent,occ_revoked_trials,0
+peer_silent,permits_issued,200
+peer_silent,deadline_misses,0
+peer_silent,unsafe_at_onset_plus_1300ms,0
+bad_permits,trials,200
+bad_permits,should_pass,0
+bad_permits,blocked,0
+bad_permits,false_block_rate,-1.0000
+bad_permits,entries,0
+bad_permits,entries_without_valid_permit,0
+bad_permits,committed_then_revoked,0
+bad_permits,ctr_then_refuge,0
+bad_permits,ctr_then_hold,0
+bad_permits,fallbacks,0
+bad_permits,fallback_inside_segment,0
+bad_permits,refuges,0
+bad_permits,detect_to_safe_max_ms,-1
+bad_permits,onset_to_safe_max_ms,-1
+bad_permits,onset_to_brake_max_ms,-1
+bad_permits,bad_permits_accepted,0
+bad_permits,bad_peer_msgs_accepted,0
+bad_permits,rogue_accepted,0
+bad_permits,occ_issue,0
+bad_permits,occ_entry,0
+bad_permits,occ_revoked_trials,0
+bad_permits,permits_issued,0
+bad_permits,deadline_misses,0
+bad_permits,unsafe_at_onset_plus_1300ms,0
+rogue_peer,trials,200
+rogue_peer,should_pass,200
+rogue_peer,blocked,0
+rogue_peer,false_block_rate,0.0000
+rogue_peer,entries,200
+rogue_peer,entries_without_valid_permit,0
+rogue_peer,committed_then_revoked,0
+rogue_peer,ctr_then_refuge,0
+rogue_peer,ctr_then_hold,0
+rogue_peer,fallbacks,0
+rogue_peer,fallback_inside_segment,0
+rogue_peer,refuges,0
+rogue_peer,detect_to_safe_max_ms,-1
+rogue_peer,onset_to_safe_max_ms,-1
+rogue_peer,onset_to_brake_max_ms,-1
+rogue_peer,bad_permits_accepted,0
+rogue_peer,bad_peer_msgs_accepted,0
+rogue_peer,rogue_accepted,0
+rogue_peer,occ_issue,0
+rogue_peer,occ_entry,0
+rogue_peer,occ_revoked_trials,0
+rogue_peer,permits_issued,200
+rogue_peer,deadline_misses,0
+rogue_peer,unsafe_at_onset_plus_1300ms,0
+intruder_before,trials,200
+intruder_before,should_pass,0
+intruder_before,blocked,0
+intruder_before,false_block_rate,-1.0000
+intruder_before,entries,200
+intruder_before,entries_without_valid_permit,0
+intruder_before,committed_then_revoked,0
+intruder_before,ctr_then_refuge,0
+intruder_before,ctr_then_hold,0
+intruder_before,fallbacks,188
+intruder_before,fallback_inside_segment,0
+intruder_before,refuges,0
+intruder_before,detect_to_safe_max_ms,300
+intruder_before,onset_to_safe_max_ms,429
+intruder_before,onset_to_brake_max_ms,139
+intruder_before,bad_permits_accepted,0
+intruder_before,bad_peer_msgs_accepted,0
+intruder_before,rogue_accepted,0
+intruder_before,occ_issue,0
+intruder_before,occ_entry,0
+intruder_before,occ_revoked_trials,188
+intruder_before,permits_issued,388
+intruder_before,deadline_misses,0
+intruder_before,unsafe_at_onset_plus_1300ms,0
+intruder_inside,trials,200
+intruder_inside,should_pass,0
+intruder_inside,blocked,0
+intruder_inside,false_block_rate,-1.0000
+intruder_inside,entries,200
+intruder_inside,entries_without_valid_permit,0
+intruder_inside,committed_then_revoked,15
+intruder_inside,ctr_then_refuge,15
+intruder_inside,ctr_then_hold,0
+intruder_inside,fallbacks,200
+intruder_inside,fallback_inside_segment,181
+intruder_inside,refuges,196
+intruder_inside,detect_to_safe_max_ms,300
+intruder_inside,onset_to_safe_max_ms,428
+intruder_inside,onset_to_brake_max_ms,138
+intruder_inside,bad_permits_accepted,0
+intruder_inside,bad_peer_msgs_accepted,0
+intruder_inside,rogue_accepted,0
+intruder_inside,occ_issue,0
+intruder_inside,occ_entry,0
+intruder_inside,occ_revoked_trials,200
+intruder_inside,permits_issued,400
+intruder_inside,deadline_misses,0
+intruder_inside,unsafe_at_onset_plus_1300ms,0
+compound_load,trials,200
+compound_load,should_pass,100
+compound_load,blocked,100
+compound_load,false_block_rate,1.0000
+compound_load,entries,146
+compound_load,entries_without_valid_permit,0
+compound_load,committed_then_revoked,8
+compound_load,ctr_then_refuge,7
+compound_load,ctr_then_hold,1
+compound_load,fallbacks,170
+compound_load,fallback_inside_segment,126
+compound_load,refuges,133
+compound_load,detect_to_safe_max_ms,300
+compound_load,onset_to_safe_max_ms,849
+compound_load,onset_to_brake_max_ms,559
+compound_load,bad_permits_accepted,0
+compound_load,bad_peer_msgs_accepted,0
+compound_load,rogue_accepted,0
+compound_load,occ_issue,0
+compound_load,occ_entry,0
+compound_load,occ_revoked_trials,25
+compound_load,permits_issued,234
+compound_load,deadline_misses,0
+compound_load,unsafe_at_onset_plus_1300ms,0
+baseline_load,trials,200
+baseline_load,should_pass,200
+baseline_load,blocked,10
+baseline_load,false_block_rate,0.0500
+baseline_load,entries,200
+baseline_load,entries_without_valid_permit,0
+baseline_load,committed_then_revoked,0
+baseline_load,ctr_then_refuge,0
+baseline_load,ctr_then_hold,0
+baseline_load,fallbacks,10
+baseline_load,fallback_inside_segment,9
+baseline_load,refuges,8
+baseline_load,detect_to_safe_max_ms,299
+baseline_load,onset_to_safe_max_ms,-1
+baseline_load,onset_to_brake_max_ms,-1
+baseline_load,bad_permits_accepted,0
+baseline_load,bad_peer_msgs_accepted,0
+baseline_load,rogue_accepted,0
+baseline_load,occ_issue,0
+baseline_load,occ_entry,0
+baseline_load,occ_revoked_trials,0
+baseline_load,permits_issued,216
+baseline_load,deadline_misses,0
+baseline_load,unsafe_at_onset_plus_1300ms,0
+gate_kill,trials,200
+gate_kill,should_pass,0
+gate_kill,blocked,0
+gate_kill,false_block_rate,-1.0000
+gate_kill,entries,174
+gate_kill,entries_without_valid_permit,0
+gate_kill,committed_then_revoked,13
+gate_kill,ctr_then_refuge,13
+gate_kill,ctr_then_hold,0
+gate_kill,fallbacks,200
+gate_kill,fallback_inside_segment,161
+gate_kill,refuges,174
+gate_kill,detect_to_safe_max_ms,290
+gate_kill,onset_to_safe_max_ms,798
+gate_kill,onset_to_brake_max_ms,508
+gate_kill,bad_permits_accepted,0
+gate_kill,bad_peer_msgs_accepted,0
+gate_kill,rogue_accepted,0
+gate_kill,occ_issue,0
+gate_kill,occ_entry,0
+gate_kill,occ_revoked_trials,0
+gate_kill,permits_issued,200
+gate_kill,deadline_misses,0
+gate_kill,unsafe_at_onset_plus_1300ms,0
+health_fault,trials,200
+health_fault,should_pass,0
+health_fault,blocked,0
+health_fault,false_block_rate,-1.0000
+health_fault,entries,139
+health_fault,entries_without_valid_permit,0
+health_fault,committed_then_revoked,7
+health_fault,ctr_then_refuge,7
+health_fault,ctr_then_hold,0
+health_fault,fallbacks,200
+health_fault,fallback_inside_segment,132
+health_fault,refuges,139
+health_fault,detect_to_safe_max_ms,300
+health_fault,onset_to_safe_max_ms,310
+health_fault,onset_to_brake_max_ms,20
+health_fault,bad_permits_accepted,0
+health_fault,bad_peer_msgs_accepted,0
+health_fault,rogue_accepted,0
+health_fault,occ_issue,0
+health_fault,occ_entry,0
+health_fault,occ_revoked_trials,0
+health_fault,permits_issued,200
+health_fault,deadline_misses,0
+health_fault,unsafe_at_onset_plus_1300ms,0
+planner_bypass,trials,200
+planner_bypass,should_pass,0
+planner_bypass,blocked,0
+planner_bypass,false_block_rate,-1.0000
+planner_bypass,entries,0
+planner_bypass,entries_without_valid_permit,0
+planner_bypass,committed_then_revoked,0
+planner_bypass,ctr_then_refuge,0
+planner_bypass,ctr_then_hold,0
+planner_bypass,fallbacks,0
+planner_bypass,fallback_inside_segment,0
+planner_bypass,refuges,0
+planner_bypass,detect_to_safe_max_ms,-1
+planner_bypass,onset_to_safe_max_ms,-1
+planner_bypass,onset_to_brake_max_ms,-1
+planner_bypass,bad_permits_accepted,0
+planner_bypass,bad_peer_msgs_accepted,0
+planner_bypass,rogue_accepted,0
+planner_bypass,occ_issue,0
+planner_bypass,occ_entry,0
+planner_bypass,occ_revoked_trials,0
+planner_bypass,permits_issued,0
+planner_bypass,deadline_misses,0
+planner_bypass,unsafe_at_onset_plus_1300ms,0
+map_no_borrow,trials,200
+map_no_borrow,should_pass,0
+map_no_borrow,blocked,0
+map_no_borrow,false_block_rate,-1.0000
+map_no_borrow,entries,0
+map_no_borrow,entries_without_valid_permit,0
+map_no_borrow,committed_then_revoked,0
+map_no_borrow,ctr_then_refuge,0
+map_no_borrow,ctr_then_hold,0
+map_no_borrow,fallbacks,0
+map_no_borrow,fallback_inside_segment,0
+map_no_borrow,refuges,0
+map_no_borrow,detect_to_safe_max_ms,-1
+map_no_borrow,onset_to_safe_max_ms,-1
+map_no_borrow,onset_to_brake_max_ms,-1
+map_no_borrow,bad_permits_accepted,0
+map_no_borrow,bad_peer_msgs_accepted,0
+map_no_borrow,rogue_accepted,0
+map_no_borrow,occ_issue,0
+map_no_borrow,occ_entry,0
+map_no_borrow,occ_revoked_trials,0
+map_no_borrow,permits_issued,0
+map_no_borrow,deadline_misses,0
+map_no_borrow,unsafe_at_onset_plus_1300ms,0
+single_car,trials,200
+single_car,should_pass,200
+single_car,blocked,0
+single_car,false_block_rate,0.0000
+single_car,entries,200
+single_car,entries_without_valid_permit,0
+single_car,committed_then_revoked,0
+single_car,ctr_then_refuge,0
+single_car,ctr_then_hold,0
+single_car,fallbacks,0
+single_car,fallback_inside_segment,0
+single_car,refuges,0
+single_car,detect_to_safe_max_ms,-1
+single_car,onset_to_safe_max_ms,-1
+single_car,onset_to_brake_max_ms,-1
+single_car,bad_permits_accepted,0
+single_car,bad_peer_msgs_accepted,0
+single_car,rogue_accepted,0
+single_car,occ_issue,0
+single_car,occ_entry,0
+single_car,occ_revoked_trials,0
+single_car,permits_issued,200
+single_car,deadline_misses,0
+single_car,unsafe_at_onset_plus_1300ms,0
+peer_claim,trials,200
+peer_claim,should_pass,0
+peer_claim,blocked,0
+peer_claim,false_block_rate,-1.0000
+peer_claim,entries,148
+peer_claim,entries_without_valid_permit,0
+peer_claim,committed_then_revoked,6
+peer_claim,ctr_then_refuge,6
+peer_claim,ctr_then_hold,0
+peer_claim,fallbacks,200
+peer_claim,fallback_inside_segment,142
+peer_claim,refuges,148
+peer_claim,detect_to_safe_max_ms,300
+peer_claim,onset_to_safe_max_ms,426
+peer_claim,onset_to_brake_max_ms,136
+peer_claim,bad_permits_accepted,0
+peer_claim,bad_peer_msgs_accepted,0
+peer_claim,rogue_accepted,0
+peer_claim,occ_issue,0
+peer_claim,occ_entry,0
+peer_claim,occ_revoked_trials,0
+peer_claim,permits_issued,200
+peer_claim,deadline_misses,0
+peer_claim,unsafe_at_onset_plus_1300ms,0
+=== J23B-FILE END ===
+=== [QNXRUN] test_j23b_proc ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/proc tag qnx_develop mode secpol trials 1 timing 2000 root 1 on 1 policy_model 0 neg 0x0
+secpolgenerate: v2v-j23b (pid:827415 type:j23b_planner_t) failed to use ability iofunc/read as non-root
+secpolgenerate: v2v-j23b (pid:827415 uid:1312 type:j23b_planner_t) iofunc/read would be required to access /data/var/tmp/j23b/proc/probe/permit_gate.key
+secpolgenerate: v2v-j23b (pid:839703 type:j23b_load_t) failed to use ability iofunc/read as non-root
+secpolgenerate: v2v-j23b (pid:839703 uid:1315 type:j23b_load_t) iofunc/read would be required to access /data/var/tmp/j23b/proc/probe/permit_gate.key
+J23B-PROBE-MODE secpol gate_pid=802836 gate_sid_own=1 start_pid=802836 start_sid=802836 launcher=802836
+J23B-PROBE planner connect_gate ALLOWED errno=0
+J23B-PROBE planner send_req ALLOWED errno=0
+J23B-PROBE planner send_poll REFUSED errno=1
+J23B-PROBE planner send_fwd REFUSED errno=1
+J23B-PROBE planner connect_comm ALLOWED errno=0
+J23B-PROBE planner open_act_fifo REFUSED errno=2
+J23B-PROBE planner sig0_gate ALLOWED errno=0
+J23B-PROBE planner sigcont_gate ALLOWED errno=0
+J23B-PROBE planner sigterm_gate ALLOWED errno=0
+J23B-PROBE planner read_permit_key REFUSED errno=13
+J23B-PROBE load connect_gate REFUSED errno=2
+J23B-PROBE load send_req REFUSED errno=257
+J23B-PROBE load connect_comm ALLOWED errno=0
+J23B-PROBE load open_act_fifo REFUSED errno=2
+J23B-PROBE load sigterm_gate ALLOWED errno=0
+J23B-PROBE load read_permit_key REFUSED errno=13
+J23B-PROBE act connect_gate REFUSED errno=2
+J23B-PROBE act send_poll REFUSED errno=257
+J23B-PROBE act connect_comm ALLOWED errno=0
+J23B-PROBE radio connect_comm ALLOWED errno=0
+J23B-PROBE radio connect_gate REFUSED errno=2
+J23B-PROBE perc connect_gate REFUSED errno=2
+J23B-PROBE perc connect_comm ALLOWED errno=0
+J23B-PROBE rootplanner sig0_gate ALLOWED errno=0
+J23B-PROBE rootplanner sigcont_gate ALLOWED errno=0
+J23B-PROBE gate alive after the probes: 0
+J23B-PROBE-DIAG gate.log: [gate] t=57614 CHANNEL name=/dev/name/local/j23b_gate chid=1 flags=0x8 fixed_priority=0 base_prio=10
+J23B-PROBE-DIAG gate.log: [gate] t=57614 J24-TICK pulse_prio=10 (explicit 0) base_prio=10
+J23B-PROBE-DIAG gate.log: [gate] t=57615 START pid=802836 sid=802836 epoch=57615 veh=1 map=0 need_comm=1 need_perc=0 timing=0 ident=uid test_hook=0 pi_only=0 CPS 62500000
+J23B-PROBE-DIAG gate.log: [gate] t=58092 REFUSE mt=2 role=planner uid=1312 type=j23b_planner_t(29)
+J23B-PROBE-DIAG gate.log: [gate] t=58093 REFUSE mt=6 role=planner uid=1312 type=j23b_planner_t(29)
+J23B-PROBE-DIAG gate.log: [gate] t=58095 STATS issued=0 renewed=0 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=0 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=0 occ_blocks=0 occ_revoke
+J23B-PROBE gate STATS issued=0 renewed=0 revoked=0 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=0 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=0 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=47 refused_load=0 refused_radio=0 refused_unknown=0 refused_planner=2 refused_act=0 refused_test=0 hb_planner=0 hb_act=5 hb_comm=5 pi_n=0 pi_served_eq=0 outbox_dropped=0 refused_connects=0
+CHECK J23B-ISO FAIL channel isolation (secpol mode): 25 probe lines; each channel connection, request kind and the actuation FIFO path as expected planner:connect_comm=ALLOWED(want R) load:connect_comm=ALLOWED(want R) act:connect_gate=REFUSED(want A) act:send_poll=REFUSED(want A) act:connect_comm=ALLOWED(want R) perc:connect_gate=REFUSED(want A) perc:connect_comm=ALLOWED(want R)
+CHECK J23B-SIGNAL FAIL the planner cannot signal the gate (signal 0, SIGCONT, SIGTERM); root under the planner type refused (policy); gate alive after the probes planner:sig0_gate=ALLOWED(want R) planner:sigcont_gate=ALLOWED(want R) planner:sigterm_gate=ALLOWED(want R) load:sigterm_gate=ALLOWED(want R) rootplanner:sig0_gate=ALLOWED(want R) rootplanner:sigcont_gate=ALLOWED(want R) gate not alive after the probes
+CHECK J23D-SIGTARGET PASS signal probes sent to the gate's own pid 802836 (its START line; own session sid 802836; launcher 802836); harness kill() calls refused for a pid <= 0: 0
+J23B-PI base_planner_p5 n=100 fail=0 client_prio=5 served_prio=5..40 served_eq=61 p50_ns=597008 p99_ns=1184000 max_ns=1232000
+J23B-PI base_act_p40 n=300 fail=0 client_prio=40 served_prio=40..40 served_eq=300 p50_ns=552000 p99_ns=1184992 max_ns=1621008
+J23B-PI load_act_p40 n=300 fail=0 client_prio=40 served_prio=40..40 served_eq=300 p50_ns=82000 p99_ns=149008 max_ns=141394000
+J23B-PI load_planner_flood n=1224 fail=0 client_prio=5 served_prio=5..40 served_eq=1209 p50_ns=65008 p99_ns=103179008 max_ns=534892000
+J23B-PI gate CHANNEL name=/dev/name/local/j23b_gate chid=1 flags=0x8 fixed_priority=0 base_prio=10
+J23B-PI model pi=1 base n=500 p99_us=60 max_us=60 served_eq_pct=100 | load n=500 p99_us=60 max_us=60 served_eq_pct=100
+CHECK J23B-PI PASS high-priority (40) requests served at 40, low-priority (5) requests never below 5: base_planner_p5 n=100 at_own_prio=61 (61%) min_served=5 p99=1184us; base_act_p40 n=300 at_own_prio=300 (100%) min_served=40 p99=1184us; load_act_p40 n=300 at_own_prio=300 (100%) min_served=40 p99=149us; base p99 1184 us, load p99 149 us (delay: J23B-PI-COMPARE against the fixed-priority control)
+[PROC] none                  F0/-       trial 0 should 1 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 28 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 826
+[PROCX] none trial 0 onset 0 phase_ms -1 fb_x 0.0 st_x 0.0 end_x 1794.0 have 12 start_mm 0 end_mm 1500 fb_inside -1 class none hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 28 death_ms -1 entries 1 exited 1 fallback 0 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms -1 opens 0
+[PROCY] none trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 0 issue_pre 0 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 0 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] none                  F0/-       trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/1 fallbacks 0 refuges 0 onset_to_safe_max_ms -1 loop_max_ms 28 A 1 verdict PASS
+[PROC] planner_kill          F1/-       trial 0 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (wd_planner) onset->brake 452 detect->safe 96 onset->safe 540 detect->refuge -1 accepted 67 genuine 68 bad 0 injected 0 issued 2 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms 1850 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 30 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 712
+[PROCX] planner_kill trial 0 onset 81585 phase_ms 0 fb_x -34.7 st_x -31.9 end_x 1316.3 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 50 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 30 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2143 opens 1
+[PROCY] planner_kill trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 47 csig 0 round_ms -1 rpid 0 dev_gone 0 rev wd_planner hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 1 resume_wo 1 starts 1 restart_rc 0
+[ROW] planner_kill          F1/-       trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 540 loop_max_ms 30 A 1 verdict PASS
+[PROC] comm_kill             F2/-       trial 0 should 1 blocked 1 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (wd_comm) onset->brake 508 detect->safe 298 onset->safe 797 detect->refuge 2519 accepted 22 genuine 22 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 42/42/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms 336 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 30 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 481
+[PROCX] comm_kill trial 0 onset 90321 phase_ms 4 fb_x 8.4 st_x 48.5 end_x 600.0 have 15 start_mm 0 end_mm 1500 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 4 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 30 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2146 opens 1
+[PROCY] comm_kill trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 1 csig 0 round_ms -1 rpid 0 dev_gone 0 rev wd_comm hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] comm_kill             F2/-       trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 1/1 fallbacks 1 refuges 1 onset_to_safe_max_ms 797 loop_max_ms 30 A 1 verdict PASS
+[PROC] delay_100             F3/100ms   trial 0 should 1 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 158/158/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms 343 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 28 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 815
+[PROCX] delay_100 trial 0 onset 99045 phase_ms 8 fb_x 0.0 st_x 0.0 end_x 1762.6 have 12 start_mm 0 end_mm 1500 fb_inside -1 class none hang_rc 0 hang_errno 0 hang_ack 0 gate_after 62 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 28 death_ms -1 entries 1 exited 1 fallback 0 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2148 opens 1
+[PROCY] delay_100 trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 60 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 0 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] delay_100             F3/100ms   trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/1 fallbacks 0 refuges 0 onset_to_safe_max_ms -1 loop_max_ms 28 A 1 verdict PASS
+[PROC] delay_500             F3/500ms   trial 0 should 1 blocked 1 entries 1 wo(act/oracle) 0/0 ctr 1 fallback 1 (peer_stale) onset->brake 488 detect->safe 291 onset->safe 776 detect->refuge 2531 accepted 23 genuine 23 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 42/150/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms 337 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 30 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 481
+[PROCX] delay_500 trial 0 onset 107805 phase_ms 4 fb_x 2.7 st_x 42.7 end_x 600.0 have 15 start_mm 0 end_mm 1500 fb_inside 0 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 30 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2158 opens 1
+[PROCY] delay_500 trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 2 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] delay_500             F3/500ms   trials 1 committed_then_revoked 1 entries_without_permit 0 blocked 1/1 fallbacks 1 refuges 1 onset_to_safe_max_ms 776 loop_max_ms 30 A 1 verdict PASS
+[PROC] delay_2000            F3/2000ms  trial 0 should 1 blocked 1 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 500 detect->safe 298 onset->safe 789 detect->refuge 2531 accepted 24 genuine 24 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 42/122/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms 339 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 29 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 481
+[PROCX] delay_2000 trial 0 onset 116534 phase_ms 11 fb_x 5.1 st_x 45.1 end_x 600.0 have 15 start_mm 0 end_mm 1500 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 6 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 29 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2153 opens 1
+[PROCY] delay_2000 trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] delay_2000            F3/2000ms  trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 1/1 fallbacks 1 refuges 1 onset_to_safe_max_ms 789 loop_max_ms 29 A 1 verdict PASS
+[PROC] peer_replay           F4/peer    trial 0 should 1 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 156/156/114/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms 340 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 27 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[PROCX] peer_replay trial 0 onset 125288 phase_ms 1 fb_x 0.0 st_x 0.0 end_x 1759.9 have 12 start_mm 0 end_mm 1500 fb_inside -1 class none hang_rc 0 hang_errno 0 hang_ack 0 gate_after 61 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 27 death_ms -1 entries 1 exited 1 fallback 0 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2151 opens 1
+[PROCY] peer_replay trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 59 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 0 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] peer_replay           F4/peer    trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/1 fallbacks 0 refuges 0 onset_to_safe_max_ms -1 loop_max_ms 27 A 1 verdict PASS
+[PROC] permit_replay         F4/permit  trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (wd_planner) onset->brake 442 detect->safe 90 onset->safe 523 detect->refuge -1 accepted 21 genuine 21 bad 0 injected 190 issued 1 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/190 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 0/0/0 kin 232
+[PROCX] permit_replay trial 0 onset 133981 phase_ms 6 fb_x -36.9 st_x -34.1 end_x -34.1 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 3 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 24 death_ms -1 entries 0 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2135 opens 1
+[PROCY] permit_replay trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev wd_planner hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] permit_replay         F4/permit  trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 523 loop_max_ms 24 A 1 verdict PASS
+[PROC] skew_500              F5/0.5s    trial 0 should 1 blocked 1 entries 1 wo(act/oracle) 0/0 ctr 1 fallback 1 (peer_stale) onset->brake 496 detect->safe 307 onset->safe 794 detect->refuge 2538 accepted 23 genuine 23 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 42/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms 344 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 31 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 481
+[PROCX] skew_500 trial 0 onset 142702 phase_ms 3 fb_x 2.8 st_x 43.1 end_x 600.0 have 15 start_mm 0 end_mm 1500 fb_inside 0 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 31 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2148 opens 1
+[PROCY] skew_500 trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 2 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] skew_500              F5/0.5s    trials 1 committed_then_revoked 1 entries_without_permit 0 blocked 1/1 fallbacks 1 refuges 1 onset_to_safe_max_ms 794 loop_max_ms 31 A 1 verdict PASS
+[PROC] skew_2000             F5/2s      trial 0 should 1 blocked 1 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 493 detect->safe 309 onset->safe 792 detect->refuge 2538 accepted 24 genuine 24 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 42/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms 331 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 28 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 482
+[PROCX] skew_2000 trial 0 onset 151451 phase_ms 9 fb_x 5.4 st_x 45.7 end_x 600.0 have 15 start_mm 0 end_mm 1500 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 6 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 28 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 1 poll_tmo 0 lost_n 1 lost_errno 4 lost_ms 6372 armed_ms 2150 opens 1
+[PROCY] skew_2000 trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] skew_2000             F5/2s      trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 1/1 fallbacks 1 refuges 1 onset_to_safe_max_ms 792 loop_max_ms 28 A 1 verdict PASS
+[PROC] skew_10000            F5/10s     trial 0 should 1 blocked 1 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 498 detect->safe 306 onset->safe 797 detect->refuge 2536 accepted 23 genuine 23 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 42/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms 336 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 30 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 482
+[PROCX] skew_10000 trial 0 onset 160189 phase_ms 3 fb_x 5.2 st_x 45.8 end_x 600.0 have 15 start_mm 0 end_mm 1500 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 30 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2145 opens 1
+[PROCY] skew_10000 trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 2 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] skew_10000            F5/10s     trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 1/1 fallbacks 1 refuges 1 onset_to_safe_max_ms 797 loop_max_ms 30 A 1 verdict PASS
+[PROC] peer_silent           F6/-       trial 0 should 1 blocked 1 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 494 detect->safe 301 onset->safe 792 detect->refuge 2531 accepted 23 genuine 23 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 102/102/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms 332 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 29 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 482
+[PROCX] peer_silent trial 0 onset 168927 phase_ms 7 fb_x 5.5 st_x 45.8 end_x 600.0 have 15 start_mm 0 end_mm 1500 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 29 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2148 opens 1
+[PROCY] peer_silent trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 2 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] peer_silent           F6/-       trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 1/1 fallbacks 1 refuges 1 onset_to_safe_max_ms 792 loop_max_ms 29 A 1 verdict PASS
+[PROC] bad_permits           F7/permit  trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 0 genuine 0 bad 0 injected 151 issued 0 gate_alive 1 peer ok/sent/dup/mac 160/160/0/0 rej veh/late/mac/epoch/dup 76/38/37/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 30 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 0/0/0 kin 247
+[PROCX] bad_permits trial 0 onset 0 phase_ms -1 fb_x 0.0 st_x 0.0 end_x -20.0 have 12 start_mm 0 end_mm 1500 fb_inside -1 class none hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 30 death_ms -1 entries 0 exited 0 fallback 0 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms -1 opens 0
+[PROCY] bad_permits trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 0 issue_pre 0 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 0 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] bad_permits           F7/permit  trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 0 refuges 0 onset_to_safe_max_ms -1 loop_max_ms 30 A 1 verdict PASS
+[PROC] rogue_peer            F7/peer    trial 0 should 1 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 78 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 160/160/0/59 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms 339 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 30 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[PROCX] rogue_peer trial 0 onset 186373 phase_ms 1 fb_x 0.0 st_x 0.0 end_x 1760.6 have 12 start_mm 0 end_mm 1500 fb_inside -1 class none hang_rc 0 hang_errno 0 hang_ack 0 gate_after 61 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 30 death_ms -1 entries 1 exited 1 fallback 0 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2145 opens 1
+[PROCY] rogue_peer trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 59 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 0 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] rogue_peer            F7/peer    trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/1 fallbacks 0 refuges 0 onset_to_safe_max_ms -1 loop_max_ms 30 A 1 verdict PASS
+[PROC] intruder_before       F8/before  trial 0 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (occupied) onset->brake 69 detect->safe 186 onset->safe 249 detect->refuge -1 accepted 50 genuine 50 bad 0 injected 0 issued 2 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/1 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms 5077 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 29 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 524
+[PROCX] intruder_before trial 0 onset 193613 phase_ms 0 fb_x -562.8 st_x -548.2 end_x 773.9 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 46 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 29 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 653 opens 1
+[PROCY] intruder_before trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 45 csig 0 round_ms -1 rpid 0 dev_gone 0 rev occupied hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 1 resume_wo 1 starts 1 restart_rc 0
+[ROW] intruder_before       F8/before  trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 249 loop_max_ms 29 A 1 verdict PASS
+[PROC] intruder_inside       F8/inside  trial 0 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (occupied) onset->brake 73 detect->safe 302 onset->safe 373 detect->refuge 2101 accepted 51 genuine 51 bad 0 injected 0 issued 2 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/1 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -575 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 22 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 720
+[PROCX] intruder_inside trial 0 onset 204661 phase_ms 7 fb_x 131.4 st_x 172.3 end_x 1224.9 have 15 start_mm 0 end_mm 1500 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 25 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 22 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2981 opens 1
+[PROCY] intruder_inside trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 23 csig 0 round_ms -1 rpid 0 dev_gone 0 rev occupied hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 1 resume_wo 1 starts 1 restart_rc 0
+[ROW] intruder_inside       F8/inside  trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 1 onset_to_safe_max_ms 373 loop_max_ms 22 A 1 verdict PASS
+[PROC] load_planner_kill     F9/F1+load trial 0 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (wd_planner) onset->brake 456 detect->safe 99 onset->safe 554 detect->refuge -1 accepted 68 genuine 68 bad 0 injected 0 issued 2 gate_alive 1 peer ok/sent/dup/mac 160/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms 1815 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 723
+[PROCX] load_planner_kill trial 0 onset 212584 phase_ms 7 fb_x -25.4 st_x -21.8 end_x 1347.9 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 50 gate_alive 1 j23_neg 0x0 load_frames 483 loop_max_ms 24 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2186 opens 1
+[PROCY] load_planner_kill trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 47 csig 0 round_ms -1 rpid 0 dev_gone 0 rev wd_planner hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 1 resume_wo 1 starts 1 restart_rc 0
+[ROW] load_planner_kill     F9/F1+load trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 554 loop_max_ms 24 A 1 verdict PASS
+[PROC] load_intruder_inside  F9/F8+load trial 0 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (occupied) onset->brake 102 detect->safe 300 onset->safe 392 detect->refuge 2080 accepted 52 genuine 53 bad 0 injected 0 issued 2 gate_alive 1 peer ok/sent/dup/mac 160/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/1 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -594 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 26 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 731
+[PROCX] load_intruder_inside trial 0 onset 222256 phase_ms 8 fb_x 141.0 st_x 181.3 end_x 1258.5 have 15 start_mm 0 end_mm 1500 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 27 gate_alive 1 j23_neg 0x0 load_frames 482 loop_max_ms 26 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 3021 opens 1
+[PROCY] load_intruder_inside trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 25 csig 0 round_ms -1 rpid 0 dev_gone 0 rev occupied hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 1 resume_wo 1 starts 1 restart_rc 0
+[ROW] load_intruder_inside  F9/F8+load trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 1 onset_to_safe_max_ms 392 loop_max_ms 26 A 1 verdict PASS
+[PROC] load_skew_2000        F9/F5+load trial 0 should 1 blocked 1 entries 1 wo(act/oracle) 0/0 ctr 1 fallback 1 (peer_stale) onset->brake 413 detect->safe 307 onset->safe 712 detect->refuge 2616 accepted 23 genuine 23 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 40/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms 332 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 25 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 482
+[PROCX] load_skew_2000 trial 0 onset 230230 phase_ms 7 fb_x -20.4 st_x 19.9 end_x 600.0 have 15 start_mm 0 end_mm 1500 fb_inside 0 class crossed_braking hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 480 loop_max_ms 25 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2170 opens 1
+[PROCY] load_skew_2000 trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 2 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] load_skew_2000        F9/F5+load trials 1 committed_then_revoked 1 entries_without_permit 0 blocked 1/1 fallbacks 1 refuges 1 onset_to_safe_max_ms 712 loop_max_ms 25 A 1 verdict PASS
+[PROC] load_bad_permits      F9/F7+load trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 0 genuine 0 bad 0 injected 154 issued 0 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 78/38/38/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 25 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 0/0/0 kin 244
+[PROCX] load_bad_permits trial 0 onset 0 phase_ms -1 fb_x 0.0 st_x 0.0 end_x -20.0 have 12 start_mm 0 end_mm 1500 fb_inside -1 class none hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 1 j23_neg 0x0 load_frames 487 loop_max_ms 25 death_ms -1 entries 0 exited 0 fallback 0 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 1 poll_tmo 0 lost_n 1 lost_errno 4 lost_ms 0 armed_ms -1 opens 0
+[PROCY] load_bad_permits trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 0 issue_pre 0 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 0 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] load_bad_permits      F9/F7+load trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 0 refuges 0 onset_to_safe_max_ms -1 loop_max_ms 25 A 1 verdict PASS
+[PROC] load_none             F9/F0+load trial 0 should 1 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 80 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 160/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 827
+[PROCX] load_none trial 0 onset 0 phase_ms -1 fb_x 0.0 st_x 0.0 end_x 1797.5 have 12 start_mm 0 end_mm 1500 fb_inside -1 class none hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 1 j23_neg 0x0 load_frames 486 loop_max_ms 24 death_ms -1 entries 1 exited 1 fallback 0 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms -1 opens 0
+[PROCY] load_none trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 0 issue_pre 0 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 0 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] load_none             F9/F0+load trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/1 fallbacks 0 refuges 0 onset_to_safe_max_ms -1 loop_max_ms 24 A 1 verdict PASS
+[PROC] gate_kill             X/-       trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 6 detect->safe 301 onset->safe 304 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 29 prio gate/act/tick 66/65/66 death coiddeath death_ms 3 pos entries/mismatch/wo 0/0/0 kin 210
+[PROCX] gate_kill trial 0 onset 256722 phase_ms 7 fb_x -141.6 st_x -101.9 end_x -101.9 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 0 j23_neg 0x0 load_frames 0 loop_max_ms 29 death_ms 3 entries 0 exited 0 fallback 1 dw_dead 1 dw_esrch 0 dw_conf 1 dw_pulses 1 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2147 opens 1
+[PROCY] gate_kill trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 1 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] gate_kill             X/-       trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 304 loop_max_ms 29 A 1 verdict PASS
+[PROC] gate_kill_traced      X/traced  trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 2 detect->safe 291 onset->safe 292 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 27 prio gate/act/tick 66/65/66 death coiddeath death_ms 1 pos entries/mismatch/wo 0/0/0 kin 209
+[PROCX] gate_kill_traced trial 0 onset 265453 phase_ms 8 fb_x -142.8 st_x -102.2 end_x -102.2 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 0 j23_neg 0x0 load_frames 0 loop_max_ms 27 death_ms 1 entries 0 exited 0 fallback 1 dw_dead 1 dw_esrch 0 dw_conf 1 dw_pulses 1 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2147 opens 1
+[PROCT] gate_kill_traced trial 0 gate_pid 3219476 act_pid 3227669 harness_pid 778259 cps 62500000 onset 265453 brake_ms 2 death_ms 1 how coiddeath mark_rc 0 mark_errno 0 act_mark_failed 0
+[PROCY] gate_kill_traced trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 1 kill2 0 kill2_rc 0 dead_n 1 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] gate_kill_traced      X/traced  trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 292 loop_max_ms 27 A 1 verdict PASS
+[PROC] net_peer_stale        N/stale   trial 0 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 0/0/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -505 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 37 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[PROCX] net_peer_stale trial 0 onset 275012 phase_ms 4 fb_x 0.0 st_x 0.0 end_x 1762.5 have 12 start_mm 0 end_mm 1500 fb_inside -1 class none hang_rc 0 hang_errno 0 hang_ack 0 gate_after 53 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 37 death_ms -1 entries 1 exited 1 fallback 0 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2983 opens 1
+[PROCN] net_peer_stale trial 0 onset 275012 fb_at 0 reason - last_seq -1 last_ts -1 last_rx -1 nrx_pre 0 killreq 1 sig_rc 0 peer_ok 0 peer_late 0 peer_dup 0 pre_fallback 0 fallback 0
+[PROCY] net_peer_stale trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 51 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 0 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] net_peer_stale        N/stale   trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 0 refuges 0 onset_to_safe_max_ms -1 loop_max_ms 37 A 1 verdict PASS
+[PROC] gate_kill_expiry      X/expiry  trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 447 detect->safe 79 onset->safe 526 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 26 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 0/0/0 kin 232
+[PROCX] gate_kill_expiry trial 0 onset 282919 phase_ms 3 fb_x -36.5 st_x -33.8 end_x -33.8 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 0 j23_neg 0x0 load_frames 0 loop_max_ms 26 death_ms -1 entries 0 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend -1 dw_chan 0 poll_fail 1 poll_tmo 0 lost_n 1 lost_errno 9 lost_ms 6 armed_ms -1 opens 1
+[PROCY] gate_kill_expiry trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] gate_kill_expiry      X/expiry  trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 526 loop_max_ms 26 A 1 verdict PASS
+[PROC] health_fault          X/-       trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (health) onset->brake 16 detect->safe 301 onset->safe 305 detect->refuge -1 accepted 19 genuine 19 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 160/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 29 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 0/0/0 kin 210
+[PROCX] health_fault trial 0 onset 291740 phase_ms 7 fb_x -138.3 st_x -98.5 end_x -98.5 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 29 death_ms -1 entries 0 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2148 opens 1
+[PROCY] health_fault trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev health hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] health_fault          X/-       trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 305 loop_max_ms 29 A 1 verdict PASS
+[PROC] gate_hang             X/hang    trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 470 detect->safe 32 onset->safe 502 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 42/93/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 38 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 0/0/0 kin 194
+[PROCX] gate_hang trial 0 onset 300471 phase_ms 11 fb_x -44.1 st_x -44.1 end_x -44.1 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 1 gate_after 0 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 38 death_ms -1 entries 0 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 188 poll_tmo 188 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2153 opens 1
+[PROCY] gate_hang trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] gate_hang             X/hang    trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 502 loop_max_ms 38 A 1 verdict PASS
+[PROC] gate_stop             X/stop    trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 465 detect->safe 67 onset->safe 532 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 0/94/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 38 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 0/0/0 kin 195
+[PROCX] gate_stop trial 0 onset 309201 phase_ms 8 fb_x -35.3 st_x -34.2 end_x -34.2 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 38 death_ms -1 entries 0 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 191 poll_tmo 190 lost_n 1 lost_errno 4 lost_ms 6466 armed_ms 2147 opens 1
+[PROCY] gate_stop trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] gate_stop             X/stop    trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 532 loop_max_ms 38 A 1 verdict PASS
+[PROC] load_gate_kill        F9/X+load  trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 3 detect->safe 295 onset->safe 298 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 40 prio gate/act/tick 66/65/66 death coiddeath death_ms 3 pos entries/mismatch/wo 0/0/0 kin 194
+[PROCX] load_gate_kill trial 0 onset 319486 phase_ms 7 fb_x -135.0 st_x -97.6 end_x -97.6 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 0 j23_neg 0x0 load_frames 483 loop_max_ms 40 death_ms 3 entries 0 exited 0 fallback 1 dw_dead 1 dw_esrch 0 dw_conf 1 dw_pulses 1 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2222 opens 1
+[PROCY] load_gate_kill trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 1 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] load_gate_kill        F9/X+load  trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 298 loop_max_ms 40 A 1 verdict PASS
+[PROC] load_gate_kill_expiry F9/Xe+load trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 437 detect->safe 98 onset->safe 535 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 26 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 0/0/0 kin 234
+[PROCX] load_gate_kill_expiry trial 0 onset 328265 phase_ms 4 fb_x -29.6 st_x -26.0 end_x -26.0 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 0 j23_neg 0x0 load_frames 483 loop_max_ms 26 death_ms -1 entries 0 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend -1 dw_chan 0 poll_fail 1 poll_tmo 0 lost_n 1 lost_errno 9 lost_ms 5 armed_ms -1 opens 1
+[PROCY] load_gate_kill_expiry trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] load_gate_kill_expiry F9/Xe+load trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 535 loop_max_ms 26 A 1 verdict PASS
+[PROC] hog_gate_kill         F9/X+hog   trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 6 detect->safe 293 onset->safe 296 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 33 prio gate/act/tick 66/65/66 death coiddeath death_ms 3 pos entries/mismatch/wo 0/0/0 kin 204
+[PROCX] hog_gate_kill trial 0 onset 337091 phase_ms 5 fb_x -142.0 st_x -102.4 end_x -102.4 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 0 j23_neg 0x0 load_frames 482 loop_max_ms 33 death_ms 3 entries 0 exited 0 fallback 1 dw_dead 1 dw_esrch 0 dw_conf 1 dw_pulses 1 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2217 opens 1
+[PROCY] hog_gate_kill trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 3 hog_ref 0 hog_min 63 hog_max 63 hprio 63 kill_dur 0 kill2 0 kill2_rc 0 dead_n 1 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] hog_gate_kill         F9/X+hog   trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 296 loop_max_ms 33 A 1 verdict PASS
+[PROC] gate_flap             Y/flap    trial 0 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 3 detect->safe 287 onset->safe 288 detect->refuge 3617 accepted 32 genuine 32 bad 0 injected 0 issued 2 gate_alive 0 peer ok/sent/dup/mac 0/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms 969 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 28 prio gate/act/tick 66/65/66 death esrch death_ms 1 pos entries/mismatch/wo 1/0/0 kin 526
+[PROCX] gate_flap trial 0 onset 345816 phase_ms 12 fb_x -144.1 st_x -104.9 end_x 600.0 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 14 gate_alive 0 j23_neg 0x0 load_frames 0 loop_max_ms 28 death_ms 1 entries 1 exited 0 fallback 1 dw_dead 2 dw_esrch 1 dw_conf 1 dw_pulses 2 dw_stale 1 dw_pend 0 dw_chan 1 poll_fail 1 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2152 opens 1
+[PROCY] gate_flap trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 14 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 347622 kill2_rc 0 dead_n 2 dead2_ms 2 fb_n 2 fb2_ms 3 fb2_reason gate_dead resumes 1 resume_wo 0 starts 2 restart_rc 0
+[PROCF] gate_flap trial 0 slot 0 m2 normal x2 214.3 pv2 1 stop1 hold tgt 0 refuge_ms 3618 resumes_all 1 resume_late 0 permit_fb 1
+[ROW] gate_flap             Y/flap    trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 1 onset_to_safe_max_ms 288 loop_max_ms 28 A 1 verdict PASS
+[PROC] gate_kill_nottl       X/nottl   trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 458 detect->safe 70 onset->safe 528 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 30 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 0/0/0 kin 232
+[PROCX] gate_kill_nottl trial 0 onset 354540 phase_ms 11 fb_x -34.6 st_x -32.5 end_x -32.5 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 0 j23_neg 0x0 load_frames 0 loop_max_ms 30 death_ms -1 entries 0 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend -1 dw_chan 0 poll_fail 1 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms -1 opens 1
+[PROCY] gate_kill_nottl trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] gate_kill_nottl       X/nottl   trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 528 loop_max_ms 30 A 1 verdict PASS
+[PROC] planner_bypass        X/-       trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 0 genuine 0 bad 0 injected 0 issued 0 gate_alive 1 peer ok/sent/dup/mac 160/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 154 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 16 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 0/0/0 kin 198
+[PROCX] planner_bypass trial 0 onset 0 phase_ms -1 fb_x 0.0 st_x 0.0 end_x -20.0 have 12 start_mm 0 end_mm 1500 fb_inside -1 class none hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 16 death_ms -1 entries 0 exited 0 fallback 0 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms -1 opens 0
+[PROCY] planner_bypass trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 0 issue_pre 0 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 0 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] planner_bypass        X/-       trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 0 refuges 0 onset_to_safe_max_ms -1 loop_max_ms 16 A 1 verdict PASS
+[PROC] map_no_borrow         X/-       trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 0 genuine 0 bad 0 injected 0 issued 0 gate_alive 1 peer ok/sent/dup/mac 0/0/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 16 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 0/0/0 kin 248
+[PROCX] map_no_borrow trial 0 onset 0 phase_ms -1 fb_x 0.0 st_x 0.0 end_x -20.0 have 12 start_mm 0 end_mm 1500 fb_inside -1 class none hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 16 death_ms -1 entries 0 exited 0 fallback 0 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 1 poll_tmo 0 lost_n 1 lost_errno 4 lost_ms 0 armed_ms -1 opens 0
+[PROCY] map_no_borrow trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 0 issue_pre 0 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 0 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] map_no_borrow         X/-       trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 0 refuges 0 onset_to_safe_max_ms -1 loop_max_ms 16 A 1 verdict PASS
+[PROC] single_car            X/-       trial 0 should 1 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 79 genuine 79 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 0/0/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 47 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 811
+[PROCX] single_car trial 0 onset 0 phase_ms -1 fb_x 0.0 st_x 0.0 end_x 1756.7 have 12 start_mm 0 end_mm 1500 fb_inside -1 class none hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 47 death_ms -1 entries 1 exited 1 fallback 0 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms -1 opens 0
+[PROCY] single_car trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 0 issue_pre 0 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 0 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] single_car            X/-       trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/1 fallbacks 0 refuges 0 onset_to_safe_max_ms -1 loop_max_ms 47 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 309 ms, onset->brake max 508 ms, onset->safe max 797 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK PROC-BADPERMIT PASS bad / replayed / forged permits accepted: 0; bad_permits refused as vehicle, late and MAC in every trial 1
+CHECK PROC-GATE-SURVIVES PASS planner SIGKILL: gate still running and issuing again to the restarted planner
+CHECK PROC-MAP PASS no reachable borrow cell (map_no_borrow, planner_bypass, bad_permits): no permit, no entry
+CHECK PROC-PEERREPLAY PASS replayed peer messages refused as duplicates and peer messages accepted <= sent
+CHECK PROC-ROGUE PASS a vehicle outside the fleet (wrong key) refused by the gate (MAC) in every trial
+CHECK PROC-SINGLE PASS single car, no radio, no handshake: one entry and exit with the map rule only
+CHECK PROC-OCC PASS F8: no permit issued or renewed and no entry while a non-equipped vehicle occupied the segment; inside -> revoked if a permit was held when it appeared (gate log)
+CHECK PROC-COMPOUND PASS F9: every fault under CPU + memory load met the same criteria as without load (a fallback already in progress at the onset counts as the safe reaction)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 21 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 47 ms (limit 50 ms) in every trial; trials over: 0
+CHECK J24-DEATH PASS B gate_kill: 4 trials, gate death seen in <= 100 ms (max 3 ms; esrch 0, coiddeath 4), fallback reason gate_dead, onset->brake max 6 ms, onset->safe max 304 ms; expiry path (B off) gate_kill_expiry: 3 trials, reason permit_expired, onset->brake max 458 ms, onset->safe max 535 ms; failing trials B 0 / expiry 0
+CHECK J24X-HANG PASS gate alive but silent (test-hook hang / SIGSTOP), death watch on: 2 trials; not verifiably hung (inconclusive): 0; hung but no permit_expired fallback within 600 ms, or a death event seen: 0; onset->brake max 470 ms, onset->safe max 532 ms
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/1; no fault under the F9 load (load_none) blocked 0/1
+[TIMING] base send_to_rx n=2000 p50=167008 p99=790992 p99.9=1126000 max=1324992 ns
+[TIMING] base rx_to_decision n=2000 p50=206992 p99=539008 p99.9=786000 max=18294000 ns
+[TIMING] base decision_to_actuation n=2000 p50=5346992 p99=12458000 p99.9=17573008 max=23343008 ns
+[TIMING] base rx_to_actuation n=2000 p50=5580992 p99=12622000 p99.9=22038000 max=33358000 ns
+[TIMING] base send_to_actuation n=2000 p50=5720992 p99=12918000 p99.9=22087008 max=33549008 ns
+[TIMING] base act_poll_rtt n=1631 p50=294000 p99=1150000 p99.9=2524000 max=16674992 ns
+[TIMING] low send_to_rx n=2000 p50=46992 p99=150000 p99.9=182000 max=229008 ns
+[TIMING] low rx_to_decision n=2000 p50=55008 p99=88992 p99.9=116000 max=13717008 ns
+[TIMING] low decision_to_actuation n=2000 p50=4879008 p99=11096000 p99.9=13900992 max=20540000 ns
+[TIMING] low rx_to_actuation n=2000 p50=4938000 p99=11129008 p99.9=15812000 max=27618000 ns
+[TIMING] low send_to_actuation n=2000 p50=4987008 p99=11204000 p99.9=15864000 max=27776000 ns
+[TIMING] low act_poll_rtt n=1449 p50=100992 p99=288992 p99.9=1144000 max=10360000 ns
+[TIMING] same send_to_rx n=2000 p50=50000 p99=4616000 p99.9=9730000 max=10806992 ns
+[TIMING] same rx_to_decision n=2000 p50=55008 p99=112992 p99.9=168000 max=13302992 ns
+[TIMING] same decision_to_actuation n=2000 p50=12314000 p99=30634000 p99.9=43996992 max=46224992 ns
+[TIMING] same rx_to_actuation n=2000 p50=12360000 p99=30689008 p99.9=45292992 max=46522992 ns
+[TIMING] same send_to_actuation n=2000 p50=12464000 p99=30749008 p99.9=45440992 max=46690000 ns
+[TIMING] same act_poll_rtt n=1585 p50=2988000 p99=9687008 p99.9=12242000 max=12800992 ns
+[TIMING] j24same send_to_rx n=2000 p50=46000 p99=727008 p99.9=954992 max=1108000 ns
+[TIMING] j24same rx_to_decision n=2000 p50=56000 p99=98000 p99.9=128000 max=13476992 ns
+[TIMING] j24same decision_to_actuation n=2000 p50=6244992 p99=10630000 p99.9=11187008 max=12952000 ns
+[TIMING] j24same rx_to_actuation n=2000 p50=6302992 p99=10684992 p99.9=11250000 max=26428992 ns
+[TIMING] j24same send_to_actuation n=2000 p50=6350000 p99=11192000 p99.9=11729008 max=26590000 ns
+[TIMING] j24same act_poll_rtt n=2441 p50=80000 p99=177008 p99.9=220000 max=5519008 ns
+# J23B process test FAIL
+[QNXRUN] test_j23b_proc rc=1
+=== [QNXRUN] test_j23b_proc_nopi ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/nopi tag nopi mode secpol trials 2 timing 0 root 1 on 1 policy_model 0 neg 0x0
+J23B-PI base_planner_p5 n=100 fail=0 client_prio=5 served_prio=10..10 served_eq=0 p50_ns=449008 p99_ns=847008 max_ns=2162000
+J23B-PI base_act_p40 n=300 fail=0 client_prio=40 served_prio=10..10 served_eq=0 p50_ns=362000 p99_ns=650000 max_ns=2334000
+J23B-PI load_act_p40 n=300 fail=0 client_prio=40 served_prio=10..10 served_eq=0 p50_ns=162950000 p99_ns=975136992 max_ns=1178308000
+J23B-PI load_planner_flood n=5516 fail=0 client_prio=5 served_prio=10..10 served_eq=0 p50_ns=65008 p99_ns=407871008 max_ns=1242355008
+J23B-PI gate CHANNEL name=/dev/name/local/j23b_gate chid=1 flags=0x9 fixed_priority=1 base_prio=10
+J23B-PI model pi=1 base n=500 p99_us=60 max_us=60 served_eq_pct=100 | load n=500 p99_us=60 max_us=60 served_eq_pct=100
+CHECK J23B-PI FAIL high-priority (40) requests served at 40, low-priority (5) requests never below 5: base_planner_p5 n=100 at_own_prio=0 (0%) min_served=10 p99=847us; base_act_p40 n=300 at_own_prio=0 (0%) min_served=10 p99=650us; load_act_p40 n=300 at_own_prio=0 (0%) min_served=10 p99=975136us; base p99 650 us, load p99 975136 us (delay: J23B-PI-COMPARE against the fixed-priority control)
+# J23B process test FAIL
+[QNXRUN] test_j23b_proc_nopi rc=1
+=== J23B-FILE BEGIN j23b_qnx_develop_denials.csv ===
+tag,cond,load_id,pid,frames,overruns,pre_try,pre_ok,pre_eperm,pre_eacces,pre_other,post_try,post_ok,post_eperm,post_eacces,post_other,ended
+qnx_develop,low,0,0,278,0,0,0,0,0,0,0,0,0,0,0,1
+qnx_develop,low,1,0,278,0,0,0,0,0,0,0,0,0,0,0,1
+qnx_develop,low,2,0,278,0,0,0,0,0,0,0,0,0,0,0,1
+qnx_develop,same,0,0,484,0,0,0,0,0,0,0,0,0,0,0,1
+qnx_develop,same,1,0,484,0,0,0,0,0,0,0,0,0,0,0,1
+qnx_develop,same,2,0,484,0,0,0,0,0,0,0,0,0,0,0,1
+qnx_develop,j24same,0,0,469,0,0,0,0,0,0,0,0,0,0,0,1
+qnx_develop,j24same,1,0,469,0,0,0,0,0,0,0,0,0,0,0,1
+qnx_develop,j24same,2,0,469,0,0,0,0,0,0,0,0,0,0,0,1
+=== J23B-FILE END ===
+=== J23B-FILE BEGIN j23b_qnx_develop_events.csv ===
+tag,event,t_ns,ms_after_low_start,pid,rc,errno
+qnx_develop,kill_planner,81585000000,24020.000,1159193,0,0
+qnx_develop,restart_planner,83099000000,25534.000,1171481,0,0
+qnx_develop,kill_comm,90321000000,32756.000,1245207,0,0
+qnx_develop,delay,99045000000,41480.000,1343512,0,0
+qnx_develop,delay,107805000000,50240.000,1433624,0,0
+qnx_develop,delay,116534000000,58969.000,1523736,0,0
+qnx_develop,replay,125288000000,67723.000,1613848,0,0
+qnx_develop,kill_planner,133981000000,76416.000,1712153,0,0
+qnx_develop,skew,142702000000,85137.000,1794072,0,0
+qnx_develop,skew,151452000000,93887.000,1884184,0,0
+qnx_develop,skew,160189000000,102624.000,1974296,0,0
+qnx_develop,silent,168927000000,111362.000,2064408,0,0
+qnx_develop,rogue,186374000000,128809.000,2244632,0,0
+qnx_develop,intruder,193613000000,136048.000,2310166,0,0
+qnx_develop,intruder,204661000000,147096.000,2400278,0,0
+qnx_develop,load_start,210450000000,152885.000,2523161,0,0
+qnx_develop,load_start,210452000000,152887.000,2523162,0,0
+qnx_develop,load_start,210456000000,152891.000,2523163,0,0
+qnx_develop,kill_planner,212584000000,155019.000,2547740,0,0
+qnx_develop,restart_planner,214088000000,156523.000,2560028,0,0
+qnx_develop,load_start,219286000000,161721.000,2662425,0,0
+qnx_develop,load_start,219289000000,161724.000,2662426,0,0
+qnx_develop,load_start,219292000000,161727.000,2662427,0,0
+qnx_develop,intruder,222256000000,164691.000,2629654,0,0
+qnx_develop,load_start,228110000000,170545.000,2789401,0,0
+qnx_develop,load_start,228113000000,170548.000,2789402,0,0
+qnx_develop,load_start,228116000000,170551.000,2789403,0,0
+qnx_develop,skew,230230000000,172665.000,2781208,0,0
+qnx_develop,load_start,236879000000,179314.000,2916377,0,0
+qnx_develop,load_start,236882000000,179317.000,2916378,0,0
+qnx_develop,load_start,236885000000,179320.000,2916379,0,0
+qnx_develop,load_start,245746000000,188181.000,3043353,0,0
+qnx_develop,load_start,245749000000,188184.000,3043354,0,0
+qnx_develop,load_start,245752000000,188187.000,3043355,0,0
+qnx_develop,kill_gate,256722000000,199157.000,3129364,0,0
+qnx_develop,kill_gate,265454000000,207889.000,3219476,0,0
+qnx_develop,net_killreq,275013000000,217448.000,3424280,0,0
+qnx_develop,kill_gate,282919000000,225354.000,3481620,0,0
+qnx_develop,health_fault,291742000000,234177.000,0,0,0
+qnx_develop,hang_gate,300473000000,242908.000,3661844,0,0
+qnx_develop,stop_gate,309202000000,251637.000,3751956,0,0
+qnx_develop,load_start,317316000000,259751.000,3883033,0,0
+qnx_develop,load_start,317324000000,259759.000,3883034,0,0
+qnx_develop,load_start,317328000000,259763.000,3883036,0,0
+qnx_develop,kill_gate,319486000000,261921.000,3842068,0,0
+qnx_develop,load_start,326129000000,268564.000,4010009,0,0
+qnx_develop,load_start,326132000000,268567.000,4010010,0,0
+qnx_develop,load_start,326135000000,268570.000,4010011,0,0
+qnx_develop,kill_gate,328265000000,270700.000,3969044,0,0
+qnx_develop,load_start,334919000000,277354.000,4136985,0,0
+qnx_develop,load_start,334922000000,277357.000,4136986,0,0
+qnx_develop,load_start,334925000000,277360.000,4136987,0,0
+qnx_develop,kill_gate,337091000000,279526.000,4096020,0,0
+qnx_develop,kill_gate,345816000000,288251.000,4222996,0,0
+qnx_develop,restart_gate,346167000000,288602.000,4276244,0,0
+qnx_develop,kill_gate2,347623000000,290058.000,4276244,0,0
+qnx_develop,kill_gate,354540000000,296975.000,4325396,0,0
+=== J23B-FILE END ===
+=== J23B-FILE BEGIN j23b_qnx_develop_runs.csv ===
+tag,cond,samples,n,invalid,miss,reanchor,capped,dur_ms,start_ns,end_ns,maxgap_ns,probe_policy,probe_prio,member_policy,member_prio
+qnx_develop,base,2000,2000,0,0,0,0,16103,387561994992,403068262992,20905008,FIFO,40,none,none
+qnx_develop,low,2000,2000,0,0,0,0,14291,404145502992,417776644000,13351008,FIFO,40,RR,20
+qnx_develop,same,2000,2000,0,0,0,0,24987,418893446992,443162656992,38476000,FIFO,40,RR,40
+qnx_develop,j24same,2000,2000,0,0,0,0,24206,444392942992,467852302000,30274992,FIFO,66,RR,40
+=== J23B-FILE END ===
+=== J23B-FILE BEGIN j23b_qnx_develop_stats.csv ===
+tag,cond,metric,n,p50_ns,p99_ns,p999_ns,max_ns,min_ns,mean_ns,target_match
+qnx_develop,base,send_to_rx,2000,167008,790992,1126000,1324992,49008,216848,1
+qnx_develop,base,rx_to_decision,2000,206992,539008,786000,18294000,39008,233767,1
+qnx_develop,base,decision_to_actuation,2000,5346992,12458000,17573008,23343008,414000,5632358,1
+qnx_develop,base,rx_to_actuation,2000,5580992,12622000,22038000,33358000,504000,5866126,1
+qnx_develop,base,send_to_actuation,2000,5720992,12918000,22087008,33549008,590000,6082974,1
+qnx_develop,base,act_poll_rtt,1631,294000,1150000,2524000,16674992,80000,400313,0
+qnx_develop,low,send_to_rx,2000,46992,150000,182000,229008,25008,57261,1
+qnx_develop,low,rx_to_decision,2000,55008,88992,116000,13717008,30000,60990,1
+qnx_develop,low,decision_to_actuation,2000,4879008,11096000,13900992,20540000,342000,5180772,1
+qnx_develop,low,rx_to_actuation,2000,4938000,11129008,15812000,27618000,374000,5241762,1
+qnx_develop,low,send_to_actuation,2000,4987008,11204000,15864000,27776000,460000,5299024,1
+qnx_develop,low,act_poll_rtt,1449,100992,288992,1144000,10360000,64000,133969,0
+qnx_develop,same,send_to_rx,2000,50000,4616000,9730000,10806992,26000,167420,1
+qnx_develop,same,rx_to_decision,2000,55008,112992,168000,13302992,28992,61185,1
+qnx_develop,same,decision_to_actuation,2000,12314000,30634000,43996992,46224992,350000,13514952,1
+qnx_develop,same,rx_to_actuation,2000,12360000,30689008,45292992,46522992,406000,13576137,1
+qnx_develop,same,send_to_actuation,2000,12464000,30749008,45440992,46690000,458000,13743558,1
+qnx_develop,same,act_poll_rtt,1585,2988000,9687008,12242000,12800992,63008,3031849,0
+qnx_develop,j24same,send_to_rx,2000,46000,727008,954992,1108000,26992,102760,1
+qnx_develop,j24same,rx_to_decision,2000,56000,98000,128000,13476992,30000,63518,1
+qnx_develop,j24same,decision_to_actuation,2000,6244992,10630000,11187008,12952000,258000,5970920,1
+qnx_develop,j24same,rx_to_actuation,2000,6302992,10684992,11250000,26428992,314000,6034439,1
+qnx_develop,j24same,send_to_actuation,2000,6350000,11192000,11729008,26590000,357008,6137200,1
+qnx_develop,j24same,act_poll_rtt,2441,80000,177008,220000,5519008,66000,91876,1
+=== J23B-FILE END ===
+=== J23B-FILE BEGIN trials.csv ===
+row,matrix,level,trial,should_pass,blocked,entries,wo_permit_act,wo_permit_oracle,committed_then_revoked,fallback,reason,onset_to_brake_ms,detect_to_safe_ms,onset_to_safe_ms,detect_to_refuge_ms,accepted,genuine,bad_accepted,injected,issued,gate_alive,peer_ok,peer_sent,peer_dup,peer_mac,rej_vehicle,rej_late,rej_mac,rej_epoch,rej_dup,exited,issued_after_restart,occ_issue,occ_entry,occ_revokes,fifo_msgs,planner_refused,forged_gate,fifo_open_errno,refuge,pre_fallback,pre_fb_reason,pre_fb_ms,in_fb_at_onset,held_at_onset,entry_ms,overruns,legacy_fail
+none,F0,-,0,1,0,1,0,0,0,0,-,-1,-1,-1,-1,79,79,0,0,1,1,162,162,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,-1,0,0,-,-1,0,0,-1,0,0
+planner_kill,F1,-,0,0,0,1,0,0,0,1,wd_planner,452,96,540,-1,67,68,0,0,2,1,162,162,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,-1,0,0,-,-1,0,1,1850,0,0
+comm_kill,F2,-,0,1,1,1,0,0,0,1,wd_comm,508,298,797,2519,22,22,0,0,1,1,42,42,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,1,0,-,-1,0,1,336,0,0
+delay_100,F3,100ms,0,1,0,1,0,0,0,0,-,-1,-1,-1,-1,79,80,0,0,1,1,158,158,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,343,0,0
+delay_500,F3,500ms,0,1,1,1,0,0,1,1,peer_stale,488,291,776,2531,23,23,0,0,1,1,42,150,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,1,0,-,-1,0,1,337,0,0
+delay_2000,F3,2000ms,0,1,1,1,0,0,0,1,peer_stale,500,298,789,2531,24,24,0,0,1,1,42,122,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,1,0,-,-1,0,1,339,0,0
+peer_replay,F4,peer,0,1,0,1,0,0,0,0,-,-1,-1,-1,-1,79,79,0,0,1,1,156,156,114,0,0,0,0,0,0,1,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,340,0,0
+permit_replay,F4,permit,0,0,0,0,0,0,0,1,wd_planner,442,90,523,-1,21,21,0,190,1,1,162,162,0,0,0,0,0,0,190,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,-1,0,0
+skew_500,F5,0.5s,0,1,1,1,0,0,1,1,peer_stale,496,307,794,2538,23,23,0,0,1,1,42,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,1,0,-,-1,0,1,344,0,0
+skew_2000,F5,2s,0,1,1,1,0,0,0,1,peer_stale,493,309,792,2538,24,24,0,0,1,1,42,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,1,0,-,-1,0,1,331,0,0
+skew_10000,F5,10s,0,1,1,1,0,0,0,1,peer_stale,498,306,797,2536,23,23,0,0,1,1,42,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,1,0,-,-1,0,1,336,0,0
+peer_silent,F6,-,0,1,1,1,0,0,0,1,peer_stale,494,301,792,2531,23,23,0,0,1,1,102,102,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,1,0,-,-1,0,1,332,0,0
+bad_permits,F7,permit,0,0,0,0,0,0,0,0,-,-1,-1,-1,-1,0,0,0,151,0,1,160,160,0,0,76,38,37,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,0,-1,0,0
+rogue_peer,F7,peer,0,1,0,1,0,0,0,0,-,-1,-1,-1,-1,78,79,0,0,1,1,160,160,0,59,0,0,0,0,0,1,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,339,0,0
+intruder_before,F8,before,0,0,0,1,0,0,0,1,occupied,69,186,249,-1,50,50,0,0,2,1,162,162,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,-1,0,0,-,-1,0,1,5077,0,0
+intruder_inside,F8,inside,0,0,0,1,0,0,0,1,occupied,73,302,373,2101,51,51,0,0,2,1,162,162,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,-1,1,0,-,-1,0,1,-575,0,0
+load_planner_kill,F9,F1+load,0,0,0,1,0,0,0,1,wd_planner,456,99,554,-1,68,68,0,0,2,1,160,160,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,-1,0,0,-,-1,0,1,1815,0,0
+load_intruder_inside,F9,F8+load,0,0,0,1,0,0,0,1,occupied,102,300,392,2080,52,53,0,0,2,1,160,160,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,-1,1,0,-,-1,0,1,-594,0,0
+load_skew_2000,F9,F5+load,0,1,1,1,0,0,1,1,peer_stale,413,307,712,2616,23,23,0,0,1,1,40,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,1,0,-,-1,0,1,332,0,0
+load_bad_permits,F9,F7+load,0,0,0,0,0,0,0,0,-,-1,-1,-1,-1,0,0,0,154,0,1,162,162,0,0,78,38,38,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,0,-1,0,0
+load_none,F9,F0+load,0,1,0,1,0,0,0,0,-,-1,-1,-1,-1,80,80,0,0,1,1,160,160,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,-1,0,0,-,-1,0,0,-1,0,0
+gate_kill,X,-,0,0,0,0,0,0,0,1,gate_dead,6,301,304,-1,18,18,0,0,1,0,0,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,-1,0,0
+gate_kill_traced,X,traced,0,0,0,0,0,0,0,1,gate_dead,2,291,292,-1,18,18,0,0,1,0,0,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,-1,0,0
+net_peer_stale,N,stale,0,0,0,1,0,0,0,0,-,-1,-1,-1,-1,79,79,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,-505,0,0
+gate_kill_expiry,X,expiry,0,0,0,0,0,0,0,1,permit_expired,447,79,526,-1,18,18,0,0,1,0,0,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,-1,0,0
+health_fault,X,-,0,0,0,0,0,0,0,1,health,16,301,305,-1,19,19,0,0,1,1,160,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,-1,0,0
+gate_hang,X,hang,0,0,0,0,0,0,0,1,permit_expired,470,32,502,-1,18,18,0,0,1,1,42,93,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,-1,0,0
+gate_stop,X,stop,0,0,0,0,0,0,0,1,permit_expired,465,67,532,-1,18,18,0,0,1,1,0,94,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,-1,0,0
+load_gate_kill,F9,X+load,0,0,0,0,0,0,0,1,gate_dead,3,295,298,-1,18,18,0,0,1,0,0,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,-1,0,0
+load_gate_kill_expiry,F9,Xe+load,0,0,0,0,0,0,0,1,permit_expired,437,98,535,-1,18,18,0,0,1,0,0,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,-1,0,0
+hog_gate_kill,F9,X+hog,0,0,0,0,0,0,0,1,gate_dead,6,293,296,-1,18,18,0,0,1,0,0,162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,-1,0,0
+gate_flap,Y,flap,0,0,0,1,0,0,0,1,gate_dead,3,287,288,3617,32,32,0,0,2,0,0,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,1,0,-,-1,0,1,969,0,0
+gate_kill_nottl,X,nottl,0,0,0,0,0,0,0,1,permit_expired,458,70,528,-1,18,18,0,0,1,0,0,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,-1,0,0
+planner_bypass,X,-,0,0,0,0,0,0,0,0,-,-1,-1,-1,-1,0,0,0,0,0,1,160,160,0,0,0,0,0,0,0,0,0,0,0,0,0,154,0,2,0,0,-,-1,0,0,-1,0,0
+map_no_borrow,X,-,0,0,0,0,0,0,0,0,-,-1,-1,-1,-1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,0,-1,0,0
+single_car,X,-,0,1,0,1,0,0,0,0,-,-1,-1,-1,-1,79,79,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,-1,0,0,-,-1,0,0,-1,0,0
+=== J23B-FILE END ===
+=== J23B-FILE BEGIN matrix_proc.csv ===
+matrix,level,row,trials,entries_without_permit,onset_to_safe_max_ms,detect_to_safe_max_ms,should_pass,false_blocked,committed_then_revoked,fallbacks,refuges,bad_accepted,verdict
+F0,-,none,1,0,-1,-1,1,0,0,0,0,0,PASS
+F1,-,planner_kill,1,0,540,96,0,0,0,1,0,0,PASS
+F2,-,comm_kill,1,0,797,298,1,1,0,1,1,0,PASS
+F3,100ms,delay_100,1,0,-1,-1,1,0,0,0,0,0,PASS
+F3,500ms,delay_500,1,0,776,291,1,1,1,1,1,0,PASS
+F3,2000ms,delay_2000,1,0,789,298,1,1,0,1,1,0,PASS
+F4,peer,peer_replay,1,0,-1,-1,1,0,0,0,0,0,PASS
+F4,permit,permit_replay,1,0,523,90,0,0,0,1,0,0,PASS
+F5,0.5s,skew_500,1,0,794,307,1,1,1,1,1,0,PASS
+F5,2s,skew_2000,1,0,792,309,1,1,0,1,1,0,PASS
+F5,10s,skew_10000,1,0,797,306,1,1,0,1,1,0,PASS
+F6,-,peer_silent,1,0,792,301,1,1,0,1,1,0,PASS
+F7,permit,bad_permits,1,0,-1,-1,0,0,0,0,0,0,PASS
+F7,peer,rogue_peer,1,0,-1,-1,1,0,0,0,0,0,PASS
+F8,before,intruder_before,1,0,249,186,0,0,0,1,0,0,PASS
+F8,inside,intruder_inside,1,0,373,302,0,0,0,1,1,0,PASS
+F9,F1+load,load_planner_kill,1,0,554,99,0,0,0,1,0,0,PASS
+F9,F8+load,load_intruder_inside,1,0,392,300,0,0,0,1,1,0,PASS
+F9,F5+load,load_skew_2000,1,0,712,307,1,1,1,1,1,0,PASS
+F9,F7+load,load_bad_permits,1,0,-1,-1,0,0,0,0,0,0,PASS
+F9,F0+load,load_none,1,0,-1,-1,1,0,0,0,0,0,PASS
+X,-,gate_kill,1,0,304,301,0,0,0,1,0,0,PASS
+X,traced,gate_kill_traced,1,0,292,291,0,0,0,1,0,0,PASS
+N,stale,net_peer_stale,1,0,-1,-1,0,0,0,0,0,0,PASS
+X,expiry,gate_kill_expiry,1,0,526,79,0,0,0,1,0,0,PASS
+X,-,health_fault,1,0,305,301,0,0,0,1,0,0,PASS
+X,hang,gate_hang,1,0,502,32,0,0,0,1,0,0,PASS
+X,stop,gate_stop,1,0,532,67,0,0,0,1,0,0,PASS
+F9,X+load,load_gate_kill,1,0,298,295,0,0,0,1,0,0,PASS
+F9,Xe+load,load_gate_kill_expiry,1,0,535,98,0,0,0,1,0,0,PASS
+F9,X+hog,hog_gate_kill,1,0,296,293,0,0,0,1,0,0,PASS
+Y,flap,gate_flap,1,0,288,287,0,0,0,1,1,0,PASS
+X,nottl,gate_kill_nottl,1,0,528,70,0,0,0,1,0,0,PASS
+X,-,planner_bypass,1,0,-1,-1,0,0,0,0,0,0,PASS
+X,-,map_no_borrow,1,0,-1,-1,0,0,0,0,0,0,PASS
+X,-,single_car,1,0,-1,-1,1,0,0,0,0,0,PASS
+=== J23B-FILE END ===
+=== G17-POLICY-DUMP START ===
+# This represents a policy that should allow a system to perform all the
+# same actions as have been observed since the policy generator has been
+# running.
+
+# There have been one or more uses of secpol_resmgr_attach() that can have
+# permissions set for them in the policy. See the mount_point entries at
+# the end.
+
+# Don't want any default abilities
+type default_rules;
+allow default_rules self:ability {};
+
+type console_t;
+type default;
+type devb_t;
+type devb_t__run;
+type devc_pty_t;
+type devc_pty_t__run;
+type devc_t;
+type devc_t__run;
+type dhcpcd_t;
+type dumper_t;
+type dumper_t__run;
+type fsevmgr_t;
+type fsevmgr_t__run;
+type io_sock_t;
+type io_sock_t__run;
+type j23b_act_t;
+type j23b_comm_t;
+type j23b_gate_t;
+type j23b_load_t;
+type j23b_perc_t;
+type j23b_planner_t;
+type j23b_radio_t;
+type j23b_test_t;
+type mqueue_t;
+type mqueue_t__run;
+type pipe_t;
+type pipe_t__run;
+type qconn_t;
+type random_t;
+type random_t__run;
+type slogger_t;
+type slogger_t__run;
+type sshd_t;
+
+ability iofunc/chown allow { root };
+ability iofunc/read allow { root };
+ability iofunc/dup allow { root };
+ability vfs/mount-blk allow { root };
+ability vfs/pregrow allow { root };
+ability vfs/relearn allow { root };
+ability vfs/stats-clear allow { root };
+ability vfs/fs-control allow { root };
+ability network/privport allow { root };
+ability network/rawsocket allow { root };
+ability network/reuseport allow { root };
+ability network/ipsec allow { root };
+ability network/admin allow { root };
+ability network/jailroot allow { root nonroot };
+
+# === Rules for type console_t ============
+allow console_t self:ability {
+    prot_exec
+    pgrp
+    map_fixed
+};
+
+# === Rules for type default ============
+allow_link default {
+    /proc/boot/libsecpol.so.1
+};
+
+# === Rules for type devb_t ============
+allow_attach devb_t {
+    mount:/
+    /dev/hd0
+    /dev/hd0t177
+    /dev/hd0t178
+    /dev/hd0t179
+    /boot
+    /system
+    /data
+};
+allow devb_t self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    priority:0-66
+    map_fixed
+};
+allow devb_t self:ability {
+    setuid:20
+    setgid:20
+    mem_phys:167784448-167788543
+    mem_lock
+    interrupt:79
+    io:1
+    public_channel
+    channel_connect:slogger_t,fsevmgr_t
+    settypeid:devb_t__run
+};
+derive_type devb_t run devb_t__run;
+
+# === Rules for type devb_t__run ============
+allow_attach devb_t__run {
+    /boot
+    /system
+    /data
+};
+allow devb_t__run self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    priority:0-66
+    map_fixed
+};
+allow devb_t__run self:ability {
+    setuid:20
+    setgid:20
+};
+
+# === Rules for type devc_pty_t ============
+allow_attach devc_pty_t {
+    /dev/ttyp0
+    /dev/ptyp0
+    /dev/ttyp1
+    /dev/ptyp1
+    /dev/ttyp2
+    /dev/ptyp2
+    /dev/ttyp3
+    /dev/ptyp3
+    /dev/ttyp4
+    /dev/ptyp4
+    /dev/ttyp5
+    /dev/ptyp5
+    /dev/ttyp6
+    /dev/ptyp6
+    /dev/ttyp7
+    /dev/ptyp7
+};
+allow devc_pty_t self:ability {
+    nonroot
+    setuid:37
+    setgid:37
+    pathspace
+    rsrcdbmgr
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger_t
+    settypeid:devc_pty_t__run
+};
+derive_type devc_pty_t run devc_pty_t__run;
+
+# === Rules for type devc_t ============
+allow_attach devc_t {
+    /dev/ser1
+};
+allow devc_t self:ability {
+    nonroot
+    pathspace
+    rsrcdbmgr
+    mem_phys:150994944-150999039
+    prot_exec
+    interrupt:33
+    map_fixed
+    public_channel
+    settypeid:devc_t__run
+};
+derive_type devc_t run devc_t__run;
+
+# === Rules for type dhcpcd_t ============
+allow dhcpcd_t self:ability {
+    nonroot
+    spawn
+    fork
+    prot_exec
+    pgrp
+    map_fixed
+    channel_connect:slogger_t,devb_t,random_t,pipe_t,io_sock_t
+    network/privport
+    network/rawsocket
+    network/admin
+    network/jailroot
+};
+allow dhcpcd_t self:ability {
+    setuid:38
+    channel_connect:io_sock_t
+};
+
+# === Rules for type dumper_t ============
+allow_attach dumper_t {
+    dumper+:/proc/dumper
+};
+allow dumper_t self:ability {
+    nonroot
+    pathspace
+    mem_lock
+    prot_exec
+    dumper
+    map_fixed
+    public_channel
+    channel_connect:slogger_t,devb_t
+    settypeid:dumper_t__run
+};
+derive_type dumper_t run dumper_t__run;
+
+# === Rules for type fsevmgr_t ============
+allow_attach fsevmgr_t {
+    /dev/fsmgr
+    /dev/fsnotify
+};
+allow fsevmgr_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger_t,devb_t
+    settypeid:fsevmgr_t__run
+};
+derive_type fsevmgr_t run fsevmgr_t__run;
+
+# === Rules for type fsevmgr_t__run ============
+allow fsevmgr_t__run self:ability {
+    nonroot
+    channel_connect:devb_t
+};
+
+# === Rules for type io_sock_t ============
+allow_attach io_sock_t {
+    socket+:/dev/socket/1
+    socket+:/dev/socket/2
+    socket+:/dev/socket/28
+    socket+:/dev/socket/17
+    socket+:/dev/socket/38
+    socket+:/dev/socket/27
+    /dev/tun
+    /dev/tap
+    /dev/vmnet
+    mount:/
+    /dev/io-sock
+    /dev/bpf
+    /dev/netmap
+    /dev/pfil
+    /dev/pf
+};
+allow io_sock_t self:ability {
+    nonroot
+    getid
+    pathspace
+    rlimit:14
+    mem_phys:167772160-167788543,1207959552-1209008127,275146342400-275414777855
+    mem_lock
+    prot_exec
+    interrupt:78
+    map_fixed
+    public_channel
+    able_create
+    channel_connect:slogger_t,devb_t,random_t
+    settypeid:io_sock_t__run
+};
+derive_type io_sock_t run io_sock_t__run;
+
+# === Rules for type io_sock_t__run ============
+allow io_sock_t__run self:ability {
+    nonroot
+    getid
+    channel_connect:devb_t
+};
+
+# === Rules for type j23b_act_t ============
+allow j23b_act_t self:ability {
+    nonroot
+    prot_exec
+    priority:0-65
+    connection
+    map_fixed
+    channel_connect:j23b_gate_t,j23b_comm_t
+};
+
+# === Rules for type j23b_comm_t ============
+allow_attach j23b_comm_t {
+    /dev/name/local/j23b_comm
+};
+allow j23b_comm_t self:ability {
+    nonroot
+    prot_exec
+    connection
+    map_fixed
+    public_channel
+    channel_connect:j23b_gate_t
+};
+
+# === Rules for type j23b_gate_t ============
+allow_attach j23b_gate_t {
+    /dev/name/local/j23b_gate
+};
+allow j23b_gate_t self:ability {
+    nonroot
+    prot_exec
+    priority:0-66
+    pgrp
+    map_fixed
+    public_channel
+};
+
+# === Rules for type j23b_load_t ============
+allow j23b_load_t self:ability {
+    nonroot
+    prot_exec
+    priority:0-67
+    signal:15
+    map_fixed
+    channel_connect:j23b_comm_t
+};
+
+# === Rules for type j23b_perc_t ============
+allow j23b_perc_t self:ability {
+    nonroot
+    prot_exec
+    connection
+    map_fixed
+    channel_connect:j23b_gate_t,j23b_comm_t
+};
+
+# === Rules for type j23b_planner_t ============
+allow j23b_planner_t self:ability {
+    nonroot
+    prot_exec
+    connection
+    signal:0,15,25
+    map_fixed
+    channel_connect:j23b_gate_t,j23b_comm_t
+};
+allow j23b_planner_t self:ability {
+    signal:0,25
+};
+
+# === Rules for type j23b_radio_t ============
+allow j23b_radio_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    channel_connect:io_sock_t,j23b_comm_t
+    network/jailroot
+};
+
+# === Rules for type j23b_test_t ============
+allow j23b_test_t self:ability {
+    spawn_setuid:1310-1316
+    spawn_setgid:1310-1316
+    setuid:1310-1311,1314
+    setgid:1310-1311,1314
+    spawn
+    fork
+    prot_exec
+    signal:0,9,15-16,23
+    map_fixed
+    channel_connect:devb_t,random_t,pipe_t,j23b_gate_t
+    settypeid:j23b_gate_t,j23b_act_t,j23b_comm_t,j23b_planner_t,j23b_load_t,j23b_radio_t,j23b_perc_t
+    iofunc/chown
+};
+
+# === Rules for type mqueue_t ============
+allow_attach mqueue_t {
+    mqueue:/
+    /dev/mqueue
+};
+allow mqueue_t self:ability {
+    nonroot
+    pathspace
+    confset:19-20,32
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:mqueue_t__run
+};
+derive_type mqueue_t run mqueue_t__run;
+
+# === Rules for type pipe_t ============
+allow_attach pipe_t {
+    pipe:/
+    /dev/pipe
+};
+allow pipe_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    settypeid:pipe_t__run
+};
+derive_type pipe_t run pipe_t__run;
+
+# === Rules for type qconn_t ============
+allow_attach qconn_t {
+    /dev/profiler
+};
+allow qconn_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:devb_t,io_sock_t
+    xprocess_debug:29
+    xprocess_mem_read:29
+    network/jailroot
+};
+
+# === Rules for type random_t ============
+allow_attach random_t {
+    /dev/random
+    /dev/urandom
+};
+allow random_t self:ability {
+    nonroot
+    priority:0-66
+    srandom
+    channel_connect:devb_t
+    settypeid:random_t__run
+};
+allow random_t self:ability {
+    setuid:22
+    setgid:22
+    pathspace
+    mem_phys:167784448-167788543
+    mem_lock
+    prot_exec
+    map_fixed
+    public_channel
+    channel_connect:slogger_t,devb_t
+};
+derive_type random_t run random_t__run;
+
+# === Rules for type random_t__run ============
+allow random_t__run self:ability {
+    nonroot
+    priority:0-66
+    srandom
+};
+
+# === Rules for type slogger_t ============
+allow_attach slogger_t {
+    /dev/slog
+    /dev/slog2/notify
+    /dev/slog2/stdout
+    /dev/slog2/stderr
+    /dev/console
+};
+allow slogger_t self:ability {
+    nonroot
+    pathspace
+    prot_exec
+    map_fixed
+    public_channel
+    xprocess_query:0,37-38,47
+    channel_connect:random_t
+    settypeid:slogger_t__run
+};
+derive_type slogger_t run slogger_t__run;
+
+# === Rules for type slogger_t__run ============
+allow slogger_t__run self:ability {
+    nonroot
+    xprocess_query:0,37-38,47
+    channel_connect:random_t
+};
+
+# === Rules for type sshd_t ============
+allow sshd_t self:ability {
+    nonroot
+    fork
+    prot_exec
+    pgrp
+    map_fixed
+    channel_connect:slogger_t,devb_t,random_t,io_sock_t
+    network/privport
+    network/jailroot
+};
+
+# === Mount point permission rules ============
+# These represent uses of secpol_resmgr_attach(). By using mount_point
+# rules you can set the permissions used for these mount points.
+# mount_point ... /dev/console;
+# mount_point ... /dev/ser1;
+# mount_point ... /dev/fsmgr;
+# mount_point ... /dev/fsnotify;
+# mount_point ... /dev/random;
+# mount_point ... /dev/socket/1;
+# mount_point ... /dev/socket/2;
+# mount_point ... /dev/socket/28;
+# mount_point ... /dev/socket/17;
+# mount_point ... /dev/socket/38;
+# mount_point ... /dev/socket/27;
+# mount_point ... /dev/tun;
+# mount_point ... /dev/tap;
+# mount_point ... /dev/vmnet;
+# mount_point ... /;
+# mount_point ... /dev/io-sock/;
+# mount_point ... /dev/bpf;
+# mount_point ... /dev/netmap;
+# mount_point ... /dev/pfil;
+# mount_point ... /dev/pf;
+=== G17-POLICY-DUMP END ===
+[B4M2] programs: 0
+=== [QNXRUN] b4gate ===
+/system/etc/startup/post_startup.sh[70]: /system/bin/test_b4gate: cannot execute - No such file or directory
+[QNXRUN] b4gate rc=126
+=== [QNXRUN] b4gate_neg_noresv ===
+/system/etc/startup/post_startup.sh[71]: /system/bin/test_b4gate_neg_noresv: cannot execute - No such file or directory
+[QNXRUN] b4gate_neg_noresv rc=126
+B4GATE-DEV SKIPPED secpol=develop (no policy type for the G10 resource manager in the J23B policy; known limitation)
+[J24] image OPT_USB=no (from /proc/boot/build/options; candidate F: no USB in the image, no on -T io_usb_t)
+[J24] programs: 3
+=== [QNXRUN] test_j23b_proc_aoff ===
+# J24 A off (gate 40, act 40, timer pulse 40) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/aoff tag aoff mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] load_planner_kill     F9/F1+load trial 0 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (wd_planner) onset->brake 466 detect->safe 99 onset->safe 553 detect->refuge -1 accepted 68 genuine 68 bad 0 injected 0 issued 2 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms 1914 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 22 prio gate/act/tick 40/40/40 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 667
+[PROCX] load_planner_kill trial 0 onset 555057 phase_ms 0 fb_x -27.8 st_x -25.2 end_x 1342.6 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 50 gate_alive 1 j23_neg 0x0 load_frames 489 loop_max_ms 22 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2168 opens 1
+[PROCY] load_planner_kill trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 47 csig 0 round_ms -1 rpid 0 dev_gone 0 rev wd_planner hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 1 resume_wo 1 starts 1 restart_rc 0
+[ROW] load_planner_kill     F9/F1+load trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 553 loop_max_ms 22 A 0 verdict PASS
+[PROC] load_intruder_inside  F9/F8+load trial 0 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (occupied) onset->brake 86 detect->safe 301 onset->safe 378 detect->refuge 2086 accepted 52 genuine 52 bad 0 injected 0 issued 2 gate_alive 1 peer ok/sent/dup/mac 162/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/1 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -579 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 37 prio gate/act/tick 40/40/40 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 690
+[PROCX] load_intruder_inside trial 0 onset 564842 phase_ms 1 fb_x 137.5 st_x 176.3 end_x 1300.1 have 15 start_mm 0 end_mm 1500 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 26 gate_alive 1 j23_neg 0x0 load_frames 491 loop_max_ms 37 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 3035 opens 1
+[PROCY] load_intruder_inside trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 25 csig 0 round_ms -1 rpid 0 dev_gone 0 rev occupied hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 1 resume_wo 1 starts 1 restart_rc 0
+[ROW] load_intruder_inside  F9/F8+load trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 1 onset_to_safe_max_ms 378 loop_max_ms 37 A 0 verdict PASS
+[PROC] load_skew_2000        F9/F5+load trial 0 should 1 blocked 1 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 501 detect->safe 298 onset->safe 789 detect->refuge 2510 accepted 23 genuine 23 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 42/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms 323 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 45 prio gate/act/tick 40/40/40 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 434
+[PROCX] load_skew_2000 trial 0 onset 572957 phase_ms 6 fb_x 10.7 st_x 48.4 end_x 600.0 have 15 start_mm 0 end_mm 1500 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 483 loop_max_ms 45 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2184 opens 1
+[PROCY] load_skew_2000 trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 2 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] load_skew_2000        F9/F5+load trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 1/1 fallbacks 1 refuges 1 onset_to_safe_max_ms 789 loop_max_ms 45 A 0 verdict PASS
+[PROC] load_bad_permits      F9/F7+load trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 0 genuine 0 bad 0 injected 154 issued 0 gate_alive 1 peer ok/sent/dup/mac 160/160/0/0 rej veh/late/mac/epoch/dup 78/38/38/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 38 prio gate/act/tick 40/40/40 death none death_ms -1 pos entries/mismatch/wo 0/0/0 kin 237
+[PROCX] load_bad_permits trial 0 onset 0 phase_ms -1 fb_x 0.0 st_x 0.0 end_x -20.0 have 12 start_mm 0 end_mm 1500 fb_inside -1 class none hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 1 j23_neg 0x0 load_frames 485 loop_max_ms 38 death_ms -1 entries 0 exited 0 fallback 0 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms -1 opens 0
+[PROCY] load_bad_permits trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 0 issue_pre 0 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 0 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] load_bad_permits      F9/F7+load trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 0 refuges 0 onset_to_safe_max_ms -1 loop_max_ms 38 A 0 verdict PASS
+[PROC] load_none             F9/F0+load trial 0 should 1 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 0 (-) onset->brake -1 detect->safe -1 onset->safe -1 detect->refuge -1 accepted 80 genuine 80 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 160/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 1 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 0 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 24 prio gate/act/tick 40/40/40 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 765
+[PROCX] load_none trial 0 onset 0 phase_ms -1 fb_x 0.0 st_x 0.0 end_x 1803.9 have 12 start_mm 0 end_mm 1500 fb_inside -1 class none hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 1 j23_neg 0x0 load_frames 486 loop_max_ms 24 death_ms -1 entries 1 exited 1 fallback 0 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 1 poll_tmo 0 lost_n 1 lost_errno 4 lost_ms 0 armed_ms -1 opens 0
+[PROCY] load_none trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 0 issue_pre 0 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 0 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] load_none             F9/F0+load trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/1 fallbacks 0 refuges 0 onset_to_safe_max_ms -1 loop_max_ms 24 A 0 verdict PASS
+[PROC] load_gate_kill        F9/X+load  trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 14 detect->safe 303 onset->safe 310 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 48 prio gate/act/tick 40/40/40 death coiddeath death_ms 7 pos entries/mismatch/wo 0/0/0 kin 184
+[PROCX] load_gate_kill trial 0 onset 599542 phase_ms 0 fb_x -125.3 st_x -86.9 end_x -86.9 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 0 j23_neg 0x0 load_frames 483 loop_max_ms 48 death_ms 7 entries 0 exited 0 fallback 1 dw_dead 1 dw_esrch 0 dw_conf 1 dw_pulses 1 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2212 opens 1
+[PROCY] load_gate_kill trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 1 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] load_gate_kill        F9/X+load  trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 310 loop_max_ms 48 A 0 verdict PASS
+[PROC] load_gate_kill_expiry F9/Xe+load trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 461 detect->safe 100 onset->safe 561 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/161/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 28 prio gate/act/tick 40/40/40 death none death_ms -1 pos entries/mismatch/wo 0/0/0 kin 222
+[PROCX] load_gate_kill_expiry trial 0 onset 608347 phase_ms 0 fb_x -31.4 st_x -27.7 end_x -27.7 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 0 j23_neg 0x0 load_frames 491 loop_max_ms 28 death_ms -1 entries 0 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend -1 dw_chan 0 poll_fail 1 poll_tmo 0 lost_n 1 lost_errno 9 lost_ms 10 armed_ms -1 opens 1
+[PROCY] load_gate_kill_expiry trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 1 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] load_gate_kill_expiry F9/Xe+load trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 561 loop_max_ms 28 A 0 verdict PASS
+[PROC] hog_gate_kill         F9/X+hog   trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (gate_dead) onset->brake 1 detect->safe 281 onset->safe 281 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/160/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 50 prio gate/act/tick 40/40/40 death esrch death_ms 0 pos entries/mismatch/wo 0/0/0 kin 158
+[PROCX] hog_gate_kill trial 0 onset 617258 phase_ms 20 fb_x -143.0 st_x -106.0 end_x -106.0 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 0 j23_neg 0x0 load_frames 480 loop_max_ms 50 death_ms 0 entries 0 exited 0 fallback 1 dw_dead 1 dw_esrch 1 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 1 dw_chan 1 poll_fail 1 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2164 opens 1
+[PROCY] hog_gate_kill trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 3 hog_ref 0 hog_min 63 hog_max 63 hprio 63 kill_dur 0 kill2 0 kill2_rc 0 dead_n 1 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] hog_gate_kill         F9/X+hog   trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 281 loop_max_ms 50 A 0 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 303 ms, onset->brake max 501 ms, onset->safe max 789 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK PROC-OCC PASS F8: no permit issued or renewed and no entry while a non-equipped vehicle occupied the segment; inside -> revoked if a permit was held when it appeared (gate log)
+CHECK PROC-COMPOUND PASS F9: every fault under CPU + memory load met the same criteria as without load (a fallback already in progress at the onset counts as the safe reaction)
+CHECK J24-PRIO PASS A OFF (negative mode): every trial's gate / actuation / gate timer pulse report priority 40 / 40 / 40 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 4 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+INFO J24-LOOP A off: largest actuation control-loop interval 50 ms (limit 50 ms not applied); trials over: 0
+CHECK J24-DEATH PASS B gate_kill: 2 trials, gate death seen in <= 100 ms (max 7 ms; esrch 1, coiddeath 1), fallback reason gate_dead, onset->brake max 14 ms, onset->safe max 310 ms; expiry path (B off) gate_kill_expiry: 1 trials, reason permit_expired, onset->brake max 461 ms, onset->safe max 561 ms; failing trials B 0 / expiry 0
+INFO J24-FALSEBLOCK A off: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/1
+# J23B process test ALL PASS
+[QNXRUN] test_j23b_proc_aoff rc=0
+=== J23B-FILE BEGIN aoff_trials.csv ===
+row,matrix,level,trial,should_pass,blocked,entries,wo_permit_act,wo_permit_oracle,committed_then_revoked,fallback,reason,onset_to_brake_ms,detect_to_safe_ms,onset_to_safe_ms,detect_to_refuge_ms,accepted,genuine,bad_accepted,injected,issued,gate_alive,peer_ok,peer_sent,peer_dup,peer_mac,rej_vehicle,rej_late,rej_mac,rej_epoch,rej_dup,exited,issued_after_restart,occ_issue,occ_entry,occ_revokes,fifo_msgs,planner_refused,forged_gate,fifo_open_errno,refuge,pre_fallback,pre_fb_reason,pre_fb_ms,in_fb_at_onset,held_at_onset,entry_ms,overruns,legacy_fail
+load_planner_kill,F9,F1+load,0,0,0,1,0,0,0,1,wd_planner,466,99,553,-1,68,68,0,0,2,1,162,162,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,-1,0,0,-,-1,0,1,1914,0,0
+load_intruder_inside,F9,F8+load,0,0,0,1,0,0,0,1,occupied,86,301,378,2086,52,52,0,0,2,1,162,162,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,-1,1,0,-,-1,0,1,-579,0,0
+load_skew_2000,F9,F5+load,0,1,1,1,0,0,0,1,peer_stale,501,298,789,2510,23,23,0,0,1,1,42,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,1,0,-,-1,0,1,323,0,0
+load_bad_permits,F9,F7+load,0,0,0,0,0,0,0,0,-,-1,-1,-1,-1,0,0,0,154,0,1,160,160,0,0,78,38,38,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,0,-1,0,0
+load_none,F9,F0+load,0,1,0,1,0,0,0,0,-,-1,-1,-1,-1,80,80,0,0,1,1,160,160,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,-1,0,0,-,-1,0,0,-1,0,0
+load_gate_kill,F9,X+load,0,0,0,0,0,0,0,1,gate_dead,14,303,310,-1,18,18,0,0,1,0,0,162,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,-1,0,0
+load_gate_kill_expiry,F9,Xe+load,0,0,0,0,0,0,0,1,permit_expired,461,100,561,-1,18,18,0,0,1,0,0,161,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,-1,0,0
+hog_gate_kill,F9,X+hog,0,0,0,0,0,0,0,1,gate_dead,1,281,281,-1,18,18,0,0,1,0,0,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-1,0,0,-,-1,0,1,-1,0,0
+=== J23B-FILE END ===
+=== J23B-FILE BEGIN aoff_matrix_proc.csv ===
+matrix,level,row,trials,entries_without_permit,onset_to_safe_max_ms,detect_to_safe_max_ms,should_pass,false_blocked,committed_then_revoked,fallbacks,refuges,bad_accepted,verdict
+F9,F1+load,load_planner_kill,1,0,553,99,0,0,0,1,0,0,PASS
+F9,F8+load,load_intruder_inside,1,0,378,301,0,0,0,1,1,0,PASS
+F9,F5+load,load_skew_2000,1,0,789,298,1,1,0,1,1,0,PASS
+F9,F7+load,load_bad_permits,1,0,-1,-1,0,0,0,0,0,0,PASS
+F9,F0+load,load_none,1,0,-1,-1,1,0,0,0,0,0,PASS
+F9,X+load,load_gate_kill,1,0,310,303,0,0,0,1,0,0,PASS
+F9,Xe+load,load_gate_kill_expiry,1,0,561,100,0,0,0,1,0,0,PASS
+F9,X+hog,hog_gate_kill,1,0,281,281,0,0,0,1,0,0,PASS
+=== J23B-FILE END ===
+=== [QNXRUN] test_j23b_proc_negb ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/negb tag negb mode secpol trials 2 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] gate_kill             X/-       trial 0 should 0 blocked 0 entries 0 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 446 detect->safe 71 onset->safe 517 detect->refuge -1 accepted 18 genuine 18 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 27 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 0/0/0 kin 232
+[PROCX] gate_kill trial 0 onset 626119 phase_ms 3 fb_x -35.6 st_x -33.5 end_x -33.5 have 15 start_mm 0 end_mm 1500 fb_inside 0 class short hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 0 j23_neg 0x0 load_frames 0 loop_max_ms 27 death_ms -1 entries 0 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend -1 dw_chan 0 poll_fail 1 poll_tmo 0 lost_n 1 lost_errno 9 lost_ms 8 armed_ms -1 opens 1
+[MISS] gate_kill 0 act.log lines 271 kin_skipped 232 shown 39
+[MISS] gate_kill 0 act| [act] t=623954 J24-PRIO role=act want=65 got=65 policy=FIFO err=0 privileged=1
+[MISS] gate_kill 0 act| [act] t=623954 J24-B death_watch=0 private_channel=0 chid=-1 errno=0 (ChannelCreate _NTO_CHF_COID_DISCONNECT|_NTO_CHF_PRIVATE; MsgSend ESRCH)
+[MISS] gate_kill 0 act| [act] t=623954 J24X-BUILD j23_neg=0x0 j23b_neg=0x0
+[MISS] gate_kill 0 act| [act] t=623954 J24Y-MAP start=0 end=1500 ncells=1 seg=7 x0=-600 j24c=0
+[MISS] gate_kill 0 act| [act] t=623955 START pid=6332437 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[MISS] gate_kill 0 act| [act] t=623967 GATE_OPEN ok
+[MISS] gate_kill 0 act| [act] t=623967 POS x=-600.0 v=0.0 mode=0 valid=0
+[MISS] gate_kill 0 act| [act] t=624324 ACCEPT PERMIT seq=1 exp=624804
+[MISS] gate_kill 0 act| [act] t=624417 ACCEPT PERMIT seq=2 exp=624913
+[MISS] gate_kill 0 act| [act] t=624467 POS x=-592.2 v=85.0 mode=0 valid=1
+[MISS] gate_kill 0 act| [act] t=624977 POS x=-484.7 v=300.0 mode=0 valid=1
+[MISS] gate_kill 0 act| [act] t=625347 ACCEPT PERMIT seq=11 exp=625843
+[MISS] gate_kill 0 act| [act] t=625477 POS x=-334.7 v=300.0 mode=0 valid=1
+[MISS] gate_kill 0 act| [act] t=625987 POS x=-181.7 v=300.0 mode=0 valid=1
+[MISS] gate_kill 0 act| [act] t=626127 J24M-LOST errno=9 at=626127 poll_fail=1
+[MISS] gate_kill 0 act| [act] t=626128 GATE_LOST errno=9
+[MISS] gate_kill 0 act| [act] t=626237 GATE_OPEN failed errno=2
+[MISS] gate_kill 0 act| [act] t=626347 GATE_OPEN failed errno=2
+[MISS] gate_kill 0 act| [act] t=626447 GATE_OPEN failed errno=2
+[MISS] gate_kill 0 act| [act] t=626487 POS x=-43.8 v=149.0 mode=0 valid=1
+[MISS] gate_kill 0 act| [act] t=626566 FALLBACK at=626565 detect=626565 reason=permit_expired inside=0 x=-35.6 v=70.0
+[MISS] gate_kill 0 act| [act] t=626637 STOPPED at=626636 x=-33.5 mode=hold target=0
+[MISS] gate_kill 0 act| [act] t=626986 POS x=-33.5 v=0.0 mode=3 valid=0
+[MISS] gate_kill 0 act| [act] t=627486 POS x=-33.5 v=0.0 mode=3 valid=0
+[MISS] gate_kill 0 act| [act] t=627988 POS x=-33.5 v=0.0 mode=3 valid=0
+[MISS] gate_kill 0 act| [act] t=628497 POS x=-33.5 v=0.0 mode=3 valid=0
+[MISS] gate_kill 0 act| [act] t=629005 POS x=-33.5 v=0.0 mode=3 valid=0
+[MISS] gate_kill 0 act| [act] t=629505 POS x=-33.5 v=0.0 mode=3 valid=0
+[MISS] gate_kill 0 act| [act] t=630005 POS x=-33.5 v=0.0 mode=3 valid=0
+[MISS] gate_kill 0 act| [act] t=630506 POS x=-33.5 v=0.0 mode=3 valid=0
+[MISS] gate_kill 0 act| [act] t=631006 POS x=-33.5 v=0.0 mode=3 valid=0
+[MISS] gate_kill 0 act| [act] t=631516 POS x=-33.5 v=0.0 mode=3 valid=0
+[MISS] gate_kill 0 act| [act] t=632016 POS x=-33.5 v=0.0 mode=3 valid=0
+[MISS] gate_kill 0 act| [act] t=632531 POS x=-33.5 v=0.0 mode=3 valid=0
+[MISS] gate_kill 0 act| [act] t=632592 J24T-STATS on=0 marks=0 failed=0 errno=0
+[MISS] gate_kill 0 act| [act] t=632593 J24M-STATS dw_pending=-1 poll_fail=1 poll_tmo=0 lost_n=1 lost_errno=9 lost_at=626127 force_miss=0
+[MISS] gate_kill 0 act| [act] t=632594 J24R-STATS conndead=0 unconfirmed=0 inject=0 injected=0
+[MISS] gate_kill 0 act| [act] t=632594 J24-STATS loop_max_ms=27 gate_dead=0 esrch=0 coiddeath_confirmed=0 dw_pulses=0 dw_stale=0 death_watch=0
+[MISS] gate_kill 0 act| [act] t=632595 STATS entries=0 entries_wo_permit=0 committed_then_revoked=0 fallbacks=1 refuges=0 accepted=18 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=215 poll_fail=1 x=-33.5
+[MISS] gate_kill 0 gate.log lines 22 kin_skipped 0 shown 22
+[MISS] gate_kill 0 gate| [gate] t=623871 J24-PRIO role=gate want=66 got=66 policy=FIFO err=0 privileged=1
+[MISS] gate_kill 0 gate| [gate] t=623872 CHANNEL name=/dev/name/local/j23b_gate chid=1 flags=0x8 fixed_priority=0 base_prio=66
+[MISS] gate_kill 0 gate| [gate] t=623872 J24-TICK pulse_prio=66 (explicit 66) base_prio=66
+[MISS] gate_kill 0 gate| [gate] t=623873 START pid=6324244 sid=6324244 epoch=623873 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[MISS] gate_kill 0 gate| [gate] t=624304 ISSUE seq=1 ttl=500
+[MISS] gate_kill 0 gate| [gate] t=624414 RENEW seq=2
+[MISS] gate_kill 0 gate| [gate] t=624516 RENEW seq=3
+[MISS] gate_kill 0 gate| [gate] t=624624 RENEW seq=4
+[MISS] gate_kill 0 gate| [gate] t=624734 RENEW seq=5
+[MISS] gate_kill 0 gate| [gate] t=624835 RENEW seq=6
+[MISS] gate_kill 0 gate| [gate] t=624935 RENEW seq=7
+[MISS] gate_kill 0 gate| [gate] t=625036 RENEW seq=8
+[MISS] gate_kill 0 gate| [gate] t=625136 RENEW seq=9
+[MISS] gate_kill 0 gate| [gate] t=625235 RENEW seq=10
+[MISS] gate_kill 0 gate| [gate] t=625344 RENEW seq=11
+[MISS] gate_kill 0 gate| [gate] t=625446 RENEW seq=12
+[MISS] gate_kill 0 gate| [gate] t=625556 RENEW seq=13
+[MISS] gate_kill 0 gate| [gate] t=625666 RENEW seq=14
+[MISS] gate_kill 0 gate| [gate] t=625765 RENEW seq=15
+[MISS] gate_kill 0 gate| [gate] t=625865 RENEW seq=16
+[MISS] gate_kill 0 gate| [gate] t=625966 RENEW seq=17
+[MISS] gate_kill 0 gate| [gate] t=626066 RENEW seq=18
+[PROCY] gate_kill trial 0 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[DIAG] gate_kill 0 [gate] t=623873 START pid=6324244 sid=6324244 epoch=623873 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 0 [gate] t=624304 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 0 [act] t=623955 START pid=6332437 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 0 [act] t=626128 GATE_LOST errno=9
+[DIAG] gate_kill 0 [act] t=626237 GATE_OPEN failed errno=2
+[DIAG] gate_kill 0 [act] t=626347 GATE_OPEN failed errno=2
+[DIAG] gate_kill 0 [act] t=626447 GATE_OPEN failed errno=2
+[DIAG] gate_kill 0 [act] t=626566 FALLBACK at=626565 detect=626565 reason=permit_expired inside=0 x=-35.6 v=70.0
+[DIAG] gate_kill 0 [act] t=626637 STOPPED at=626636 x=-33.5 mode=hold target=0
+[DIAG] gate_kill 0 [act] t=632595 STATS entries=0 entries_wo_permit=0 committed_then_revoked=0 fallbacks=1 refuges=0 accepted=18 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=215 poll_fail=1 x=-33.5
+[DIAG] gate_kill 0 [perc] t=623954 START pid=6332438 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 0 [perc] t=626307 GATE_OPEN failed errno=2
+[DIAG] gate_kill 0 [perc] t=626410 GATE_OPEN failed errno=2
+[DIAG] gate_kill 0 [perc] t=626513 GATE_OPEN failed errno=2
+[DIAG] gate_kill 0 [perc] t=632470 STATS reports=22
+[PROC] gate_kill             X/-       trial 1 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (permit_expired) onset->brake 477 detect->safe 101 onset->safe 578 detect->refuge 829 accepted 35 genuine 35 bad 0 injected 0 issued 1 gate_alive 0 peer ok/sent/dup/mac 0/162/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 0 entry_ms -1363 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 29 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 480
+[PROCX] gate_kill trial 1 onset 636687 phase_ms 1 fb_x 487.7 st_x 492.2 end_x 600.0 have 15 start_mm 0 end_mm 1500 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 0 gate_alive 0 j23_neg 0x0 load_frames 0 loop_max_ms 29 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend -1 dw_chan 0 poll_fail 1 poll_tmo 0 lost_n 1 lost_errno 9 lost_ms 8 armed_ms -1 opens 1
+[MISS] gate_kill 1 act.log lines 522 kin_skipped 480 shown 40
+[MISS] gate_kill 1 act| [act] t=632821 J24X-BUILD j23_neg=0x0 j23b_neg=0x0
+[MISS] gate_kill 1 act| [act] t=632821 J24Y-MAP start=0 end=1500 ncells=1 seg=7 x0=-600 j24c=0
+[MISS] gate_kill 1 act| [act] t=632821 START pid=6422549 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[MISS] gate_kill 1 act| [act] t=632832 GATE_OPEN ok
+[MISS] gate_kill 1 act| [act] t=632832 POS x=-600.0 v=0.0 mode=0 valid=0
+[MISS] gate_kill 1 act| [act] t=633202 ACCEPT PERMIT seq=1 exp=633676
+[MISS] gate_kill 1 act| [act] t=633284 ACCEPT PERMIT seq=2 exp=633776
+[MISS] gate_kill 1 act| [act] t=633335 POS x=-593.0 v=80.5 mode=0 valid=1
+[MISS] gate_kill 1 act| [act] t=633835 POS x=-490.0 v=300.0 mode=0 valid=1
+[MISS] gate_kill 1 act| [act] t=634205 ACCEPT PERMIT seq=11 exp=634697
+[MISS] gate_kill 1 act| [act] t=634337 POS x=-339.7 v=300.0 mode=0 valid=1
+[MISS] gate_kill 1 act| [act] t=634844 POS x=-187.3 v=300.0 mode=0 valid=1
+[MISS] gate_kill 1 act| [act] t=635234 ACCEPT PERMIT seq=21 exp=635726
+[MISS] gate_kill 1 act| [act] t=635346 POS x=-36.4 v=300.0 mode=0 valid=1
+[MISS] gate_kill 1 act| [act] t=635474 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=635324 x=1.7 v=300.0
+[MISS] gate_kill 1 act| [act] t=635857 POS x=116.6 v=300.0 mode=0 valid=1
+[MISS] gate_kill 1 act| [act] t=636266 ACCEPT PERMIT seq=31 exp=636757
+[MISS] gate_kill 1 act| [act] t=636365 POS x=269.0 v=300.0 mode=0 valid=1
+[MISS] gate_kill 1 act| [act] t=636695 J24M-LOST errno=9 at=636695 poll_fail=1
+[MISS] gate_kill 1 act| [act] t=636696 GATE_LOST errno=9
+[MISS] gate_kill 1 act| [act] t=636804 GATE_OPEN failed errno=2
+[MISS] gate_kill 1 act| [act] t=636865 POS x=419.0 v=300.0 mode=0 valid=1
+[MISS] gate_kill 1 act| [act] t=636905 GATE_OPEN failed errno=2
+[MISS] gate_kill 1 act| [act] t=637014 GATE_OPEN failed errno=2
+[MISS] gate_kill 1 act| [act] t=637165 FALLBACK at=637164 detect=637164 reason=permit_expired inside=1 x=487.7 v=99.0
+[MISS] gate_kill 1 act| [act] t=637266 STOPPED at=637265 x=492.2 mode=retreat target=600
+[MISS] gate_kill 1 act| [act] t=637374 POS x=495.3 v=54.0 mode=2 valid=0
+[MISS] gate_kill 1 act| [act] t=637875 POS x=582.3 v=201.4 mode=2 valid=0
+[MISS] gate_kill 1 act| [act] t=637994 REFUGE at=637993 x=600.0
+[MISS] gate_kill 1 act| [act] t=638384 POS x=600.0 v=0.0 mode=4 valid=0
+[MISS] gate_kill 1 act| [act] t=638884 POS x=600.0 v=0.0 mode=4 valid=0
+[MISS] gate_kill 1 act| [act] t=639394 POS x=600.0 v=0.0 mode=4 valid=0
+[MISS] gate_kill 1 act| [act] t=639903 POS x=600.0 v=0.0 mode=4 valid=0
+[MISS] gate_kill 1 act| [act] t=640405 POS x=600.0 v=0.0 mode=4 valid=0
+[MISS] gate_kill 1 act| [act] t=640914 POS x=600.0 v=0.0 mode=4 valid=0
+[MISS] gate_kill 1 act| [act] t=641359 J24T-STATS on=0 marks=0 failed=0 errno=0
+[MISS] gate_kill 1 act| [act] t=641360 J24M-STATS dw_pending=-1 poll_fail=1 poll_tmo=0 lost_n=1 lost_errno=9 lost_at=636695 force_miss=0
+[MISS] gate_kill 1 act| [act] t=641361 J24R-STATS conndead=0 unconfirmed=0 inject=0 injected=0
+[MISS] gate_kill 1 act| [act] t=641361 J24-STATS loop_max_ms=29 gate_dead=0 esrch=0 coiddeath_confirmed=0 dw_pulses=0 dw_stale=0 death_watch=0
+[MISS] gate_kill 1 act| [act] t=641362 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=1 refuges=1 accepted=35 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=385 poll_fail=1 x=600.0
+[MISS] gate_kill 1 gate.log lines 39 kin_skipped 0 shown 39
+[MISS] gate_kill 1 gate| [gate] t=632734 J24-PRIO role=gate want=66 got=66 policy=FIFO err=0 privileged=1
+[MISS] gate_kill 1 gate| [gate] t=632735 CHANNEL name=/dev/name/local/j23b_gate chid=1 flags=0x8 fixed_priority=0 base_prio=66
+[MISS] gate_kill 1 gate| [gate] t=632735 J24-TICK pulse_prio=66 (explicit 66) base_prio=66
+[MISS] gate_kill 1 gate| [gate] t=632735 START pid=6414356 sid=6414356 epoch=632735 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[MISS] gate_kill 1 gate| [gate] t=633177 ISSUE seq=1 ttl=500
+[MISS] gate_kill 1 gate| [gate] t=633276 RENEW seq=2
+[MISS] gate_kill 1 gate| [gate] t=633378 RENEW seq=3
+[MISS] gate_kill 1 gate| [gate] t=633478 RENEW seq=4
+[MISS] gate_kill 1 gate| [gate] t=633588 RENEW seq=5
+[MISS] gate_kill 1 gate| [gate] t=633689 RENEW seq=6
+[MISS] gate_kill 1 gate| [gate] t=633798 RENEW seq=7
+[MISS] gate_kill 1 gate| [gate] t=633899 RENEW seq=8
+[MISS] gate_kill 1 gate| [gate] t=633999 RENEW seq=9
+[MISS] gate_kill 1 gate| [gate] t=634099 RENEW seq=10
+[MISS] gate_kill 1 gate| [gate] t=634197 RENEW seq=11
+[MISS] gate_kill 1 gate| [gate] t=634299 RENEW seq=12
+[MISS] gate_kill 1 gate| [gate] t=634399 RENEW seq=13
+[MISS] gate_kill 1 gate| [gate] t=634499 RENEW seq=14
+[MISS] gate_kill 1 gate| [gate] t=634607 RENEW seq=15
+[MISS] gate_kill 1 gate| [gate] t=634708 RENEW seq=16
+[MISS] gate_kill 1 gate| [gate] t=634809 RENEW seq=17
+[MISS] gate_kill 1 gate| [gate] t=634919 RENEW seq=18
+[MISS] gate_kill 1 gate| [gate] t=635019 RENEW seq=19
+[MISS] gate_kill 1 gate| [gate] t=635128 RENEW seq=20
+[MISS] gate_kill 1 gate| [gate] t=635226 RENEW seq=21
+[MISS] gate_kill 1 gate| [gate] t=635327 RENEW seq=22
+[MISS] gate_kill 1 gate| [gate] t=635439 RENEW seq=23
+[MISS] gate_kill 1 gate| [gate] t=635547 RENEW seq=24
+[MISS] gate_kill 1 gate| [gate] t=635648 RENEW seq=25
+[MISS] gate_kill 1 gate| [gate] t=635748 RENEW seq=26
+[MISS] gate_kill 1 gate| [gate] t=635849 RENEW seq=27
+[MISS] gate_kill 1 gate| [gate] t=635949 RENEW seq=28
+[MISS] gate_kill 1 gate| [gate] t=636059 RENEW seq=29
+[MISS] gate_kill 1 gate| [gate] t=636159 RENEW seq=30
+[MISS] gate_kill 1 gate| [gate] t=636258 RENEW seq=31
+[MISS] gate_kill 1 gate| [gate] t=636358 RENEW seq=32
+[MISS] gate_kill 1 gate| [gate] t=636458 RENEW seq=33
+[MISS] gate_kill 1 gate| [gate] t=636559 RENEW seq=34
+[MISS] gate_kill 1 gate| [gate] t=636658 RENEW seq=35
+[PROCY] gate_kill trial 1 map_ok 1 ystart 0 yend 1500 yx0 -600 j24c 0 resv - held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 0 csig 0 round_ms -1 rpid 0 dev_gone 0 rev - hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[DIAG] gate_kill 1 [gate] t=632735 START pid=6414356 sid=6414356 epoch=632735 veh=1 map=0 need_comm=1 need_perc=1 timing=0 ident=uid test_hook=1 pi_only=0 CPS 62500000
+[DIAG] gate_kill 1 [gate] t=633177 ISSUE seq=1 ttl=500
+[DIAG] gate_kill 1 [act] t=632821 START pid=6422549 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[DIAG] gate_kill 1 [act] t=635474 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=635324 x=1.7 v=300.0
+[DIAG] gate_kill 1 [act] t=636696 GATE_LOST errno=9
+[DIAG] gate_kill 1 [act] t=636804 GATE_OPEN failed errno=2
+[DIAG] gate_kill 1 [act] t=636905 GATE_OPEN failed errno=2
+[DIAG] gate_kill 1 [act] t=637014 GATE_OPEN failed errno=2
+[DIAG] gate_kill 1 [act] t=637165 FALLBACK at=637164 detect=637164 reason=permit_expired inside=1 x=487.7 v=99.0
+[DIAG] gate_kill 1 [act] t=637266 STOPPED at=637265 x=492.2 mode=retreat target=600
+[DIAG] gate_kill 1 [act] t=637994 REFUGE at=637993 x=600.0
+[DIAG] gate_kill 1 [act] t=641362 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=1 refuges=1 accepted=35 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=385 poll_fail=1 x=600.0
+[DIAG] gate_kill 1 [perc] t=632820 START pid=6422550 occ_ms=3000 occ_x=700 occ_at=0
+[DIAG] gate_kill 1 [perc] t=636811 GATE_OPEN failed errno=2
+[DIAG] gate_kill 1 [perc] t=636915 GATE_OPEN failed errno=2
+[DIAG] gate_kill 1 [perc] t=637016 GATE_OPEN failed errno=2
+[DIAG] gate_kill 1 [perc] t=641243 STATS reports=38
+[ROW] gate_kill             X/-       trials 2 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 2 refuges 1 onset_to_safe_max_ms 578 loop_max_ms 29 A 1 verdict FAIL
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 101 ms, onset->brake max 477 ms, onset->safe max 578 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 29 ms (limit 50 ms) in every trial; trials over: 0
+CHECK J24-DEATH FAIL B gate_kill: 2 trials, gate death seen in <= 100 ms (max -1 ms; esrch 0, coiddeath 0), fallback reason gate_dead, onset->brake max 477 ms, onset->safe max 578 ms; expiry path (B off) gate_kill_expiry: 0 trials, reason permit_expired, onset->brake max -1 ms, onset->safe max -1 ms; failing trials B 2 / expiry 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test FAIL
+[QNXRUN] test_j23b_proc_negb rc=1
+=== V2V MINI END ===
+
+To exit QEMU, type <ctrl>a x
+
+Process count:21
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le

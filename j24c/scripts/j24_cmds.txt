@@ -52,6 +52,8 @@ for f in $J/csv/*.csv $J/proc/trials.csv $J/proc/matrix_proc.csv; do
   echo "=== J23B-FILE BEGIN $(basename $f) ==="; cat "$f"; echo "=== J23B-FILE END ==="
 done
 if [ "$J23B_SECPOL" = develop ]; then echo "=== G17-POLICY-DUMP START ==="; cat /dev/secpolgenerate/policy; echo "=== G17-POLICY-DUMP END ==="; fi
+# 12-14 fix: free /tmp RAMdisk after dumping CSVs so later sections (aoff / negb) do not hit ENOSPC/ENOENT in make_keys
+rm -rf $J/sim $J/proc $J/nopi $J/csv
 # ---- B4M2 (gate wired to the reservation on the single map, include/v2v_map.h): the device code in process, the negative control, and the
 # real /dev/v2v_ttl (G10 resource manager built with -DV2V_B4MAP) through devctl. The devctl part runs in the no-policy boot only: the J23B
 # policy has no type for the G10 resource manager (known limitation, KNOWN_LIMITATIONS.md B4M2-QNX-DEV); the secure boot prints SKIPPED.
@@ -59,10 +61,10 @@ echo "[B4M2] programs: $(ls $B 2>/dev/null | grep -c -E '^(v2v-g10-resmgr-b4|tes
 run b4gate $B/test_b4gate
 run b4gate_neg_noresv $B/test_b4gate_neg_noresv
 if [ "$J23B_SECPOL" = no ] || [ "$J23B_SECPOL" = host ]; then
-  $B/v2v-g10-resmgr-b4 --server --drop-uid 1000 --path /dev/v2v_ttl --allow-unsigned --quiet --car-uid 1000 --resv-time-div 50 &
+  $B/v2v-g10-resmgr-b4 --server --drop-uid 1000 --path /dev/v2v_ttl --allow-unsigned --quiet --car-uid 1000 --resv-time-div 5 &
   B4RP=$!; i=0; while [ ! -e /dev/v2v_ttl ] && [ $i -lt 20 ]; do sleep 1; i=$((i+1)); done
   echo "[B4M2] /dev/v2v_ttl $( [ -e /dev/v2v_ttl ] && echo present || echo ABSENT ) after $i s (server pid $B4RP)"
-  run b4gate_dev $B/test_b4gate --devctl /dev/v2v_ttl --div 50
+  run b4gate_dev $B/test_b4gate --devctl /dev/v2v_ttl --div 5
   kill $B4RP 2>/dev/null
 else
   echo "B4GATE-DEV SKIPPED secpol=$J23B_SECPOL (no policy type for the G10 resource manager in the J23B policy; known limitation)"
@@ -78,5 +80,6 @@ for f in $J/aoff/trials.csv $J/aoff/matrix_proc.csv; do
   [ -f "$f" ] || continue
   echo "=== J23B-FILE BEGIN aoff_$(basename $f) ==="; cat "$f"; echo "=== J23B-FILE END ==="
 done
+rm -rf $J/aoff
 # B negative control on the target: the roles built with J24_NEG 0x01 (v2v-j23b-negb: death watch off) must FAIL J24-DEATH on the gate_kill row
 run test_j23b_proc_negb ont j23b_test_t env J23B_PROG=v2v-j23b-negb $B/test_j23b_proc $B $J/negb --tag negb --trials 2 --only gate_kill

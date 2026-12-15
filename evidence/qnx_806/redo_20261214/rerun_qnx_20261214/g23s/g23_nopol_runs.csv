@@ -1,0 +1,4 @@
+tag,cond,samples,n,invalid,miss,reanchor,capped,dur_ms,start_ns,end_ns,maxgap_ns,probe_policy,probe_prio,member_policy,member_prio
+nopol,base,20000,20000,0,0,0,0,7820,9860098000,17680438992,1136000,FIFO,40,FIFO,40
+nopol,low,20000,20000,0,0,0,0,13873,30202872000,44076066992,41024992,FIFO,40,FIFO,40
+nopol,same,20000,20000,0,0,0,0,26992,76691332992,103683632000,46620992,FIFO,40,FIFO,40

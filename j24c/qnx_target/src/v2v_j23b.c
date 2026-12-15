@@ -254,6 +254,9 @@ static int role_gate(int argc, char **argv) {
                         }
                     } else if (!(j24c_on && jg && gt_sw)) { p.cyc1 = c1; p.cyc2 = j23_cyc(); }
 #else
+                    /* 12-14 fix: without V2V_J24C the message was never built (uninitialised j23_msg_t -> every permit refused as FORMAT) */
+                    if (d.kind == 3) j23_gate_build_revoke(g, d.reason, t, key, sizeof(key), &p);
+                    else j23_gate_build(g, &d, t, key, sizeof(key), &p);
                     p.cyc1 = c1; p.cyc2 = j23_cyc();
 #endif
                     ob_push(&ob, &p);
@@ -568,7 +571,7 @@ static int role_act(int argc, char **argv) {
                 }
 #endif
 #ifdef V2V_J24
-                if (j24b && errno == ESRCH) { j24_esrch++; j24_gate_dead(&a, now, J24_DEATH_ESRCH, &j24_dead); }
+                if (j24b && errno == ESRCH) { j24_esrch++; j24_gate_dead(&a, j23_now_ms(), J24_DEATH_ESRCH, &j24_dead);   /* brake run F2: stamp when ESRCH returns */ }
                 else if (j24b && errno != ETIMEDOUT) {
                     /* J24R: e.g. EBADF (observed: load_gate_kill boot 3 trial 39). Dead only if the kernel says this connection has
                      * no server any more; a MsgError reply or EINTR from a live gate leaves the connection valid -> not dead.
@@ -1207,13 +1210,39 @@ static void nettx_ns_cleanup(void) {
 static pid_t nettx_spawn_gate(const char *bin, const char *dir, const char *ident) {
     static char k[600], f[600], l[600];
     snprintf(k, sizeof(k), "%s/permit.key", dir); snprintf(f, sizeof(f), "%s/fleet.key", dir); snprintf(l, sizeof(l), "%s/gate_a.log", dir);
+    unlink(l);
     nettx_ns_cleanup();
+    const char *on_env = getenv("J23B_ON");
+    const int use_on = (on_env != NULL && on_env[0] == '1');
     fflush(NULL);
     const pid_t p = fork();
     if (p == 0) {
+        if (use_on) {
+            char *av[] = {"on", "-T", "j23b_gate_t", "-u", "1310:1310", (char *)bin, "gate", "--key", k, "--fkey", f, "--veh", "2", "--map", "0", "--no-comm", "--log", l, "--ident", (char *)ident, NULL};
+            execvp("on", av);
+            _exit(127);
+        }
         char *av[] = {(char *)bin, "gate", "--key", k, "--fkey", f, "--veh", "2", "--map", "0", "--no-comm", "--log", l, "--ident", (char *)ident, NULL};
         execv(bin, av);
         _exit(127);
+    }
+    if (use_on && p > 0) {
+        for (int i = 0; i < 100; i++) {
+            FILE *fp = fopen(l, "r");
+            if (fp != NULL) {
+                char buf[512];
+                while (fgets(buf, sizeof(buf), fp) != NULL) {
+                    char *sp = strstr(buf, "START pid=");
+                    if (sp != NULL) {
+                        long gp = strtol(sp + 10, NULL, 10);
+                        fclose(fp);
+                        if (gp > 0) return (pid_t)gp;
+                    }
+                }
+                fclose(fp);
+            }
+            nb_sleep_us(10000);
+        }
     }
     return p;
 }

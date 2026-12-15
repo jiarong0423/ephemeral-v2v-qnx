@@ -1,0 +1,5 @@
+tag,event,t_ns,ms_after_low_start,pid,rc,errno
+secpol,probe-launch,28378488992,-4615.148,,,
+secpol,kill,41419666000,8426.029,761878,0,0
+secpol,crash-trigger,43775806992,10782.170,761881,0,0
+secpol,crash,43776694992,10783.058,761881,,

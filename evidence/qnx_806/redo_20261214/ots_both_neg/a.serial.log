@@ -1,0 +1,39 @@
+FOUND GICv3 ITS
+** CPU 0 PE is not awake
+** CPU 1 PE is not awake
+---> Loading security policy
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - 
+ target=0 lun=0     Direct-Access(0) - VIRTIO  Rev: 
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+[rev] source revision brake-8d246cb6c94c4672 (content hash of qnx_target/src, tests, include, Makefile)
+[variant] c
+=== V2V MINI START ===
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le
+[BRAKE] mode secpol=secure
+J23B-SECPOL-FILE present
+[NET] car=A car_if=vtnet0 ip=10.77.0.1 addr_lines=1 programs=3
+provisioned /tmp/j23b/a/permit.key /tmp/j23b/a/fleet.key (simulation keys)
+=== [QNXRUN] net_echo_srv ===
+NET-ECHO-SRV rx=500 hello=1 bad=0 fin=1
+[QNXRUN] net_echo_srv rc=0
+=== [QNXRUN] nettx ===
+[neta] t=15729 NTX-ERROR socket/bind port=47001 errno=1
+[QNXRUN] nettx rc=2
+[SECPOL-SLOG] start
+[SECPOL-SLOG] end
+[NET] A done
+=== V2V MINI END ===
+
+To exit QEMU, type <ctrl>a x
+
+Process count:20
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le

@@ -1,0 +1,26 @@
+# net_verify <local-path> pairs=1 trials=18 host_rehearsal=False thresholds={"echo_sent": 500, "echo_lost_max": 5, "est_min_ms": 380, "est_max_ms": 650, "stop_after_kill_max_ms": 100, "nrx_pre_min": 5, "judged_share_min": 0.8}
+CHECK ROW net_echo pair1 PASS sent=500 rcvd=500 lost=0 dup=0 fin_ack=1 server_fin=1
+CHECK T-DENOM PASS (0 problems)
+CHECK ROW net_peer_stale PASS planned=18 judged=18 (100%, need 80%) ok=18 flagged=0 not_judged={} | est_ms median=502 min=476 max=514 | harness onset->brake ms median=508 max=521 (includes the request's way to car A)
+FINDING NET-REPLAY EXERCISED: car B's gate refused 199 duplicated or reordered frames as 'dup' in 9 impaired trials (injected in B's receiver, after the real network); frames refused as late over all trials: 0
+CHECK NET-VERIFY PASS {"net_echo": ["PASS"], "net_peer_stale": "PASS"}
+CHECK ONETAKE trial 0 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 1 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 2 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 3 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 4 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 5 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 6 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 7 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 8 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 9 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 10 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 11 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 12 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 13 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 14 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 15 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 16 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE trial 17 PASS dev_v2v_ttl=present entries=1 j24c=1,resv=devctl:granted,held=1,rev=peer_stale
+CHECK ONETAKE-CHAIN PASS trials=18 dev_present=18 entered=18 procy_ok=18
+CHECK SECPOL-DENIALS PASS carA=0 carB=0

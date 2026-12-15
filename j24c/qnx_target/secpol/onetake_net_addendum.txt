@@ -1,0 +1,22 @@
+# One-take two-VM secpol network addendum (2026-12-14, round 3)
+# Minimal UDP socket access to io-sock (io_sock_t / io_sock_t__run) + network/jailroot
+# for V2V receiver (j23b_radio_t, nonroot uid 1314) and test/nettx harness (j23b_test_t).
+# No privileged ports (ports 47001/47002 > 1024), no raw sockets, no network admin abilities.
+allow j23b_radio_t io_sock_t:channel connect;
+allow j23b_radio_t io_sock_t__run:channel connect;
+allow j23b_radio_t self:ability {
+    nonroot
+    channel_connect:io_sock_t,io_sock_t__run
+    network/jailroot
+};
+allow j23b_test_t io_sock_t:channel connect;
+allow j23b_test_t io_sock_t__run:channel connect;
+allow j23b_test_t self:ability {
+    nonroot
+    channel_connect:io_sock_t,io_sock_t__run
+    network/jailroot
+};
+allow j23b_test_t self:ability {
+    channel_connect:io_sock_t,io_sock_t__run
+    network/jailroot
+};

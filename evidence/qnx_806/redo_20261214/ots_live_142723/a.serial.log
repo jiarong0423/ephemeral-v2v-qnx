@@ -1,0 +1,52 @@
+FOUND GICv3 ITS
+** CPU 0 PE is not awake
+** CPU 1 PE is not awake
+---> Loading security policy
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - 
+ target=0 lun=0     Direct-Access(0) - VIRTIO  Rev: 
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+[rev] source revision brake-8d246cb6c94c4672 (content hash of qnx_target/src, tests, include, Makefile)
+[variant] c
+=== V2V MINI START ===
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le
+[BRAKE] mode secpol=secure
+J23B-SECPOL-FILE present
+[NET] car=A car_if=vtnet0 ip=10.77.0.1 addr_lines=1 programs=3
+provisioned /tmp/j23b/a/permit.key /tmp/j23b/a/fleet.key (simulation keys)
+=== [QNXRUN] net_echo_srv ===
+NET-ECHO-SRV rx=500 hello=1 bad=0 fin=1
+[QNXRUN] net_echo_srv rc=0
+=== [QNXRUN] nettx ===
+[neta] t=14563 NTX-START pid=593941 bind=47001 x=8000 max_s=1500 bin=/system/bin/v2v-j23b dir=/tmp/j23b/a
+[neta] t=15408 NTX-HELLO trial=0 gate_pid=647186 restarted=1
+[neta] t=18107 NTX-KILL trial=0 at=18106 rc=0 errno=0 last_seq=124 last_ts=18094 gate_pid=647186
+[neta] t=19612 NTX-POST trial=0 sent_after_kill=0 last_after_ms=-1
+[neta] t=25304 NTX-HELLO trial=1 gate_pid=659474 restarted=1
+[neta] t=28408 NTX-KILL trial=1 at=28408 rc=0 errno=0 last_seq=266 last_ts=28405 gate_pid=659474
+[neta] t=29910 NTX-POST trial=1 sent_after_kill=0 last_after_ms=-1
+[neta] t=35227 NTX-HELLO trial=2 gate_pid=671762 restarted=1
+[neta] t=37930 NTX-KILL trial=2 at=37930 rc=0 errno=0 last_seq=390 last_ts=37918 gate_pid=671762
+[neta] t=39434 NTX-POST trial=2 sent_after_kill=0 last_after_ms=-1
+[neta] t=45152 NTX-HELLO trial=3 gate_pid=684050 restarted=1
+[neta] t=48257 NTX-KILL trial=3 at=48257 rc=0 errno=0 last_seq=533 last_ts=48249 gate_pid=684050
+[neta] t=49760 NTX-POST trial=3 sent_after_kill=0 last_after_ms=-1
+[neta] t=53683 NTX-STATS beacons=533 kills=4 hello=4 probe_fail=4 bye=1
+[QNXRUN] nettx rc=0
+[SECPOL-SLOG] start
+[SECPOL-SLOG] end
+[NET] A done
+=== V2V MINI END ===
+
+To exit QEMU, type <ctrl>a x
+
+Process count:20
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le

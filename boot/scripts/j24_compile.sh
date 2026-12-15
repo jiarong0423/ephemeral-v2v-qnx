@@ -36,6 +36,8 @@ Q="qcc -Vgcc_ntoaarch64le"
 I0="${Q} -Wall -Wextra -Wno-unused-function -O2 -Iinclude -DV2V_J23 -DV2V_J23B"
 I="${I0} -DV2V_J24"
 L="-lcrypto -lm"
+# 12-14 fix: the J24 programs include the J24N network roles (setsockopt etc.), so QNX needs libsocket (as j24c/scripts/j24c_compile.sh:38)
+[ "${REH}" = "1" ] || L="${L} -lsocket"
 CMD="cd ${WS}/qnx_target \
  && ${Q} -Wall -Wextra -O2 -Iinclude src/v2v_ttl_resmgr.c -o ${W}/v2v-ttl-resmgr-aarch64 ${L} \
  && ${I} src/v2v_j23b.c -o ${W}/v2v-j23b-aarch64 ${L} \

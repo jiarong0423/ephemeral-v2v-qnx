@@ -1,0 +1,94 @@
+FOUND GICv3 ITS
+** CPU 0 PE is not awake
+** CPU 1 PE is not awake
+---> Loading security policy
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - 
+ target=0 lun=0     Direct-Access(0) - VIRTIO  Rev: 
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+[rev] source revision brake-8d246cb6c94c4672 (content hash of qnx_target/src, tests, include, Makefile)
+[variant] c
+=== V2V MINI START ===
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le
+[BRAKE] mode secpol=secure
+J23B-SECPOL-FILE present
+[NET] car=A car_if=vtnet0 ip=10.77.0.1 addr_lines=1 programs=3
+provisioned /tmp/j23b/a/permit.key /tmp/j23b/a/fleet.key (simulation keys)
+=== [QNXRUN] net_echo_srv ===
+NET-ECHO-SRV rx=500 hello=1 bad=0 fin=1
+[QNXRUN] net_echo_srv rc=0
+=== [QNXRUN] nettx ===
+[neta] t=16365 NTX-START pid=638994 bind=47001 x=8000 max_s=1500 bin=/system/bin/v2v-j23b dir=/tmp/j23b/a
+[neta] t=17240 NTX-HELLO trial=0 gate_pid=647187 restarted=1
+[neta] t=19945 NTX-KILL trial=0 at=19945 rc=0 errno=0 last_seq=126 last_ts=19935 gate_pid=647187
+[neta] t=21446 NTX-POST trial=0 sent_after_kill=0 last_after_ms=-1
+[neta] t=27221 NTX-HELLO trial=1 gate_pid=659475 restarted=1
+[neta] t=30339 NTX-KILL trial=1 at=30338 rc=0 errno=0 last_seq=270 last_ts=30317 gate_pid=659475
+[neta] t=31842 NTX-POST trial=1 sent_after_kill=0 last_after_ms=-1
+[neta] t=37196 NTX-HELLO trial=2 gate_pid=671763 restarted=1
+[neta] t=39899 NTX-KILL trial=2 at=39899 rc=0 errno=0 last_seq=393 last_ts=39887 gate_pid=671763
+[neta] t=41399 NTX-POST trial=2 sent_after_kill=0 last_after_ms=-1
+[neta] t=47155 NTX-HELLO trial=3 gate_pid=684051 restarted=1
+[neta] t=50272 NTX-KILL trial=3 at=50272 rc=0 errno=0 last_seq=538 last_ts=50260 gate_pid=684051
+[neta] t=51772 NTX-POST trial=3 sent_after_kill=0 last_after_ms=-1
+[neta] t=57213 NTX-HELLO trial=4 gate_pid=696339 restarted=1
+[neta] t=59922 NTX-KILL trial=4 at=59921 rc=0 errno=0 last_seq=663 last_ts=59911 gate_pid=696339
+[neta] t=61422 NTX-POST trial=4 sent_after_kill=0 last_after_ms=-1
+[neta] t=67185 NTX-HELLO trial=5 gate_pid=708627 restarted=1
+[neta] t=70291 NTX-KILL trial=5 at=70290 rc=0 errno=0 last_seq=805 last_ts=70270 gate_pid=708627
+[neta] t=71796 NTX-POST trial=5 sent_after_kill=0 last_after_ms=-1
+[neta] t=77117 NTX-HELLO trial=6 gate_pid=720915 restarted=1
+[neta] t=79832 NTX-KILL trial=6 at=79832 rc=0 errno=0 last_seq=930 last_ts=79827 gate_pid=720915
+[neta] t=81334 NTX-POST trial=6 sent_after_kill=0 last_after_ms=-1
+[neta] t=87077 NTX-HELLO trial=7 gate_pid=733203 restarted=1
+[neta] t=90189 NTX-KILL trial=7 at=90189 rc=0 errno=0 last_seq=1074 last_ts=90187 gate_pid=733203
+[neta] t=91690 NTX-POST trial=7 sent_after_kill=0 last_after_ms=-1
+[neta] t=97034 NTX-HELLO trial=8 gate_pid=745491 restarted=1
+[neta] t=99751 NTX-KILL trial=8 at=99751 rc=0 errno=0 last_seq=1200 last_ts=99746 gate_pid=745491
+[neta] t=101252 NTX-POST trial=8 sent_after_kill=0 last_after_ms=-1
+[neta] t=107003 NTX-HELLO trial=9 gate_pid=757779 restarted=1
+[neta] t=110107 NTX-KILL trial=9 at=110107 rc=0 errno=0 last_seq=1342 last_ts=110085 gate_pid=757779
+[neta] t=111607 NTX-POST trial=9 sent_after_kill=0 last_after_ms=-1
+[neta] t=116926 NTX-HELLO trial=10 gate_pid=770067 restarted=1
+[neta] t=119643 NTX-KILL trial=10 at=119643 rc=0 errno=0 last_seq=1467 last_ts=119641 gate_pid=770067
+[neta] t=121144 NTX-POST trial=10 sent_after_kill=0 last_after_ms=-1
+[neta] t=126853 NTX-HELLO trial=11 gate_pid=782355 restarted=1
+[neta] t=129970 NTX-KILL trial=11 at=129970 rc=0 errno=0 last_seq=1609 last_ts=129951 gate_pid=782355
+[neta] t=131475 NTX-POST trial=11 sent_after_kill=0 last_after_ms=-1
+[neta] t=136809 NTX-HELLO trial=12 gate_pid=794643 restarted=1
+[neta] t=139523 NTX-KILL trial=12 at=139523 rc=0 errno=0 last_seq=1734 last_ts=139505 gate_pid=794643
+[neta] t=141028 NTX-POST trial=12 sent_after_kill=0 last_after_ms=-1
+[neta] t=146750 NTX-HELLO trial=13 gate_pid=806931 restarted=1
+[neta] t=149850 NTX-KILL trial=13 at=149850 rc=0 errno=0 last_seq=1877 last_ts=149844 gate_pid=806931
+[neta] t=151354 NTX-POST trial=13 sent_after_kill=0 last_after_ms=-1
+[neta] t=156667 NTX-HELLO trial=14 gate_pid=819219 restarted=1
+[neta] t=159401 NTX-KILL trial=14 at=159401 rc=0 errno=0 last_seq=2003 last_ts=159386 gate_pid=819219
+[neta] t=160903 NTX-POST trial=14 sent_after_kill=0 last_after_ms=-1
+[neta] t=166660 NTX-HELLO trial=15 gate_pid=831507 restarted=1
+[neta] t=169769 NTX-KILL trial=15 at=169769 rc=0 errno=0 last_seq=2148 last_ts=169768 gate_pid=831507
+[neta] t=171270 NTX-POST trial=15 sent_after_kill=0 last_after_ms=-1
+[neta] t=176619 NTX-HELLO trial=16 gate_pid=843795 restarted=1
+[neta] t=179321 NTX-KILL trial=16 at=179320 rc=0 errno=0 last_seq=2273 last_ts=179312 gate_pid=843795
+[neta] t=180826 NTX-POST trial=16 sent_after_kill=0 last_after_ms=-1
+[neta] t=186593 NTX-HELLO trial=17 gate_pid=856083 restarted=1
+[neta] t=189697 NTX-KILL trial=17 at=189697 rc=0 errno=0 last_seq=2416 last_ts=189695 gate_pid=856083
+[neta] t=191202 NTX-POST trial=17 sent_after_kill=0 last_after_ms=-1
+[neta] t=195156 NTX-STATS beacons=2416 kills=18 hello=18 probe_fail=18 bye=1
+[QNXRUN] nettx rc=0
+[SECPOL-SLOG] start
+[SECPOL-SLOG] end
+[NET] A done
+=== V2V MINI END ===
+
+To exit QEMU, type <ctrl>a x
+
+Process count:20
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le

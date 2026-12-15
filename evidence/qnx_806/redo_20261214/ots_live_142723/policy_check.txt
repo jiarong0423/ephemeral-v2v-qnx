@@ -1,0 +1,2 @@
+car A: requested secpol=secure | mode secpol=secure yes | J23B-SECPOL-FILE present yes | denials=0
+car B: requested secpol=secure | mode secpol=secure yes | J23B-SECPOL-FILE present yes | denials=0

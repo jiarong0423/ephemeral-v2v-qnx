@@ -1,0 +1,1543 @@
+FOUND GICv3 ITS
+** CPU 0 PE is not awake
+** CPU 1 PE is not awake
+[J24B-BOOT] gate READY pid=16387 prio=66
+[J24B-BOOT] act READY safe_state=hold pid=28676 prio=65
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - 
+ target=0 lun=0     Direct-Access(0) - VIRTIO  Rev: 
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+[rev] source revision j24b-nopol (content hash of qnx_target/src, tests, include, Makefile)
+[variant] c
+=== V2V MINI START ===
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le
+[J24B-BOOT] planner START deferred_to_slm
+[J24] image OPT_USB=no
+[J24B] secpol=no slm=/proc/boot/slm
+=== [J24B-SLM] POS BEGIN ===
+[J24B-SLM] kill_planner pid=536598 t=9505
+--- gate.log ---
+[gate] t=7393 J24-PRIO role=gate want=66 got=10 policy=RR err=1 privileged=0
+[gate] t=7394 CHANNEL name=/dev/name/local/j23b_gate chid=1 flags=0x8 fixed_priority=0 base_prio=10
+[gate] t=7394 J24-TICK pulse_prio=66 (explicit 66) base_prio=10
+[gate] t=7394 START pid=536596 sid=536596 epoch=7393 veh=1 map=0 need_comm=0 need_perc=0 timing=0 ident=uid test_hook=0 pi_only=0 CPS 62500000
+[gate] t=7516 BLOCK reason=wd_act
+[gate] t=7548 ISSUE seq=1 ttl=500
+[gate] t=7638 RENEW seq=2
+[gate] t=7748 RENEW seq=3
+[gate] t=7857 RENEW seq=4
+[gate] t=7966 RENEW seq=5
+[gate] t=8067 RENEW seq=6
+[gate] t=8167 RENEW seq=7
+[gate] t=8275 RENEW seq=8
+[gate] t=8375 RENEW seq=9
+[gate] t=8476 RENEW seq=10
+[gate] t=8577 RENEW seq=11
+[gate] t=8687 RENEW seq=12
+[gate] t=8786 RENEW seq=13
+[gate] t=8886 RENEW seq=14
+[gate] t=8987 RENEW seq=15
+[gate] t=9098 RENEW seq=16
+[gate] t=9206 RENEW seq=17
+[gate] t=9306 RENEW seq=18
+[gate] t=9406 RENEW seq=19
+[gate] t=9505 RENEW seq=20
+[gate] t=9565 DISCONNECT scoid=65538
+[gate] t=9606 RENEW seq=21
+[gate] t=9705 RENEW seq=22
+[gate] t=9806 RENEW seq=23
+[gate] t=10065 REVOKE seq=24 reason=wd_planner
+[gate] t=10066 BLOCK reason=wd_planner
+[gate] t=10616 ISSUE seq=25 ttl=500
+[gate] t=10727 RENEW seq=26
+[gate] t=10827 RENEW seq=27
+[gate] t=10939 RENEW seq=28
+[gate] t=11039 RENEW seq=29
+[gate] t=11147 RENEW seq=30
+[gate] t=11247 RENEW seq=31
+[gate] t=11348 RENEW seq=32
+[gate] t=11448 RENEW seq=33
+[gate] t=11556 RENEW seq=34
+[gate] t=11657 RENEW seq=35
+[gate] t=11756 RENEW seq=36
+[gate] t=11866 RENEW seq=37
+[gate] t=11967 RENEW seq=38
+[gate] t=12067 RENEW seq=39
+[gate] t=12176 RENEW seq=40
+[gate] t=12276 RENEW seq=41
+[gate] t=12377 RENEW seq=42
+[gate] t=12477 RENEW seq=43
+[gate] t=12586 RENEW seq=44
+[gate] t=12687 RENEW seq=45
+[gate] t=12788 RENEW seq=46
+[gate] t=12897 RENEW seq=47
+[gate] t=13008 RENEW seq=48
+[gate] t=13118 RENEW seq=49
+[gate] t=13227 RENEW seq=50
+[gate] t=13327 RENEW seq=51
+[gate] t=13438 RENEW seq=52
+[gate] t=13548 RENEW seq=53
+[gate] t=13647 RENEW seq=54
+[gate] t=13756 RENEW seq=55
+[gate] t=13856 RENEW seq=56
+[gate] t=13957 RENEW seq=57
+[gate] t=14056 RENEW seq=58
+[gate] t=14158 RENEW seq=59
+[gate] t=14267 RENEW seq=60
+[gate] t=14367 RENEW seq=61
+[gate] t=14467 RENEW seq=62
+[gate] t=14567 RENEW seq=63
+[gate] t=14668 RENEW seq=64
+[gate] t=14778 RENEW seq=65
+[gate] t=14886 RENEW seq=66
+[gate] t=14987 RENEW seq=67
+[gate] t=15086 RENEW seq=68
+[gate] t=15188 RENEW seq=69
+[gate] t=15299 RENEW seq=70
+[gate] t=15398 RENEW seq=71
+[gate] t=15506 RENEW seq=72
+[gate] t=15587 DISCONNECT scoid=65538
+[gate] t=15592 DISCONNECT scoid=65539
+[gate] t=15604 STATS issued=2 renewed=69 revoked=1 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=0 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=0 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=944 refused_load=0 refused_radio=0 refused_unknown=0 refused_planner=0 refused_act=0 refused_test=0 hb_planner=0 hb_act=0 hb_comm=0 pi_n=0 pi_served_eq=0 outbox_dropped=0 refused_connects=0
+--- act.log ---
+[act] t=7504 J24-PRIO role=act want=65 got=10 policy=RR err=1 privileged=0
+[act] t=7504 J24-B death_watch=1 private_channel=1 chid=1 errno=0 (ChannelCreate _NTO_CHF_COID_DISCONNECT|_NTO_CHF_PRIVATE; MsgSend ESRCH)
+[act] t=7505 J24X-BUILD j23_neg=0x0 j23b_neg=0x0
+[act] t=7505 J24Y-MAP start=0 end=1500 ncells=1 seg=7 x0=-600 j24c=0
+[act] t=7505 START pid=536597 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[act] t=7516 GATE_OPEN ok
+[act] t=7517 HB_PULSE failed errno=1
+[act] t=7517 KIN n=7517 p=7505 v=6.000 m=0
+[act] t=7518 POS x=-599.9 v=6.0 mode=0 valid=0
+[act] t=7563 ACCEPT PERMIT seq=1 exp=8029
+[act] t=7563 KIN n=7563 p=7517 v=29.000 m=0
+[act] t=7575 KIN n=7575 p=7563 v=35.000 m=0
+[act] t=7584 KIN n=7584 p=7575 v=39.500 m=0
+[act] t=7595 KIN n=7595 p=7584 v=45.000 m=0
+[act] t=7606 KIN n=7606 p=7595 v=50.500 m=0
+[act] t=7615 KIN n=7615 p=7606 v=55.000 m=0
+[act] t=7626 HB_PULSE failed errno=1
+[act] t=7626 KIN n=7626 p=7615 v=60.500 m=0
+[act] t=7639 ACCEPT PERMIT seq=2 exp=8138
+[act] t=7639 KIN n=7639 p=7626 v=67.000 m=0
+[act] t=7646 KIN n=7646 p=7639 v=70.500 m=0
+[act] t=7656 KIN n=7656 p=7646 v=75.500 m=0
+[act] t=7666 KIN n=7666 p=7656 v=80.500 m=0
+[act] t=7675 KIN n=7675 p=7666 v=85.000 m=0
+[act] t=7687 KIN n=7687 p=7675 v=91.000 m=0
+[act] t=7695 KIN n=7695 p=7687 v=95.000 m=0
+[act] t=7707 KIN n=7707 p=7695 v=101.000 m=0
+[act] t=7715 KIN n=7715 p=7707 v=105.000 m=0
+[act] t=7727 HB_PULSE failed errno=1
+[act] t=7728 KIN n=7728 p=7715 v=111.500 m=0
+[act] t=7735 KIN n=7735 p=7728 v=115.000 m=0
+[act] t=7750 KIN n=7750 p=7735 v=122.500 m=0
+[act] t=7756 KIN n=7756 p=7750 v=125.500 m=0
+[act] t=7767 KIN n=7767 p=7756 v=131.000 m=0
+[act] t=7776 KIN n=7776 p=7767 v=135.500 m=0
+[act] t=7786 KIN n=7786 p=7776 v=140.500 m=0
+[act] t=7796 KIN n=7796 p=7786 v=145.500 m=0
+[act] t=7806 KIN n=7806 p=7796 v=150.500 m=0
+[act] t=7815 KIN n=7815 p=7806 v=155.000 m=0
+[act] t=7825 KIN n=7825 p=7815 v=160.000 m=0
+[act] t=7835 KIN n=7835 p=7825 v=165.000 m=0
+[act] t=7847 KIN n=7847 p=7835 v=171.000 m=0
+[act] t=7858 KIN n=7858 p=7847 v=176.500 m=0
+[act] t=7865 KIN n=7865 p=7858 v=180.000 m=0
+[act] t=7876 KIN n=7876 p=7865 v=185.500 m=0
+[act] t=7885 KIN n=7885 p=7876 v=190.000 m=0
+[act] t=7896 KIN n=7896 p=7885 v=195.500 m=0
+[act] t=7907 KIN n=7907 p=7896 v=201.000 m=0
+[act] t=7917 KIN n=7917 p=7907 v=206.000 m=0
+[act] t=7926 KIN n=7926 p=7917 v=210.500 m=0
+[act] t=7938 KIN n=7938 p=7926 v=216.500 m=0
+[act] t=7947 KIN n=7947 p=7938 v=221.000 m=0
+[act] t=7956 KIN n=7956 p=7947 v=225.500 m=0
+[act] t=7964 KIN n=7964 p=7956 v=229.500 m=0
+[act] t=7977 KIN n=7977 p=7964 v=236.000 m=0
+[act] t=7986 KIN n=7986 p=7977 v=240.500 m=0
+[act] t=7997 KIN n=7997 p=7986 v=246.000 m=0
+[act] t=8006 KIN n=8006 p=7997 v=250.500 m=0
+[act] t=8017 KIN n=8017 p=8006 v=256.000 m=0
+[act] t=8018 POS x=-532.7 v=256.0 mode=0 valid=1
+[act] t=8025 KIN n=8024 p=8017 v=259.500 m=0
+[act] t=8035 KIN n=8035 p=8024 v=265.000 m=0
+[act] t=8048 KIN n=8048 p=8035 v=271.500 m=0
+[act] t=8055 KIN n=8055 p=8048 v=275.000 m=0
+[act] t=8065 KIN n=8065 p=8055 v=280.000 m=0
+[act] t=8076 KIN n=8076 p=8065 v=285.500 m=0
+[act] t=8086 KIN n=8086 p=8076 v=290.500 m=0
+[act] t=8096 KIN n=8096 p=8086 v=295.500 m=0
+[act] t=8106 KIN n=8106 p=8096 v=300.000 m=0
+[act] t=8115 KIN n=8115 p=8106 v=300.000 m=0
+[act] t=8127 KIN n=8127 p=8115 v=300.000 m=0
+[act] t=8137 KIN n=8137 p=8127 v=300.000 m=0
+[act] t=8146 KIN n=8146 p=8137 v=300.000 m=0
+[act] t=8156 KIN n=8156 p=8146 v=300.000 m=0
+[act] t=8168 KIN n=8168 p=8156 v=300.000 m=0
+[act] t=8175 KIN n=8175 p=8168 v=300.000 m=0
+[act] t=8187 KIN n=8187 p=8175 v=300.000 m=0
+[act] t=8196 KIN n=8196 p=8187 v=300.000 m=0
+[act] t=8205 KIN n=8205 p=8196 v=300.000 m=0
+[act] t=8215 KIN n=8215 p=8205 v=300.000 m=0
+[act] t=8227 KIN n=8227 p=8215 v=300.000 m=0
+[act] t=8235 KIN n=8235 p=8227 v=300.000 m=0
+[act] t=8245 KIN n=8245 p=8235 v=300.000 m=0
+[act] t=8256 KIN n=8256 p=8245 v=300.000 m=0
+[act] t=8266 KIN n=8266 p=8256 v=300.000 m=0
+[act] t=8277 KIN n=8277 p=8266 v=300.000 m=0
+[act] t=8287 KIN n=8287 p=8277 v=300.000 m=0
+[act] t=8295 KIN n=8295 p=8287 v=300.000 m=0
+[act] t=8305 KIN n=8305 p=8295 v=300.000 m=0
+[act] t=8317 KIN n=8317 p=8305 v=300.000 m=0
+[act] t=8326 KIN n=8326 p=8317 v=300.000 m=0
+[act] t=8336 KIN n=8336 p=8326 v=300.000 m=0
+[act] t=8347 KIN n=8347 p=8336 v=300.000 m=0
+[act] t=8356 KIN n=8356 p=8347 v=300.000 m=0
+[act] t=8366 KIN n=8366 p=8356 v=300.000 m=0
+[act] t=8377 KIN n=8377 p=8366 v=300.000 m=0
+[act] t=8387 KIN n=8387 p=8377 v=300.000 m=0
+[act] t=8394 KIN n=8394 p=8387 v=300.000 m=0
+[act] t=8404 KIN n=8404 p=8394 v=300.000 m=0
+[act] t=8416 KIN n=8416 p=8404 v=300.000 m=0
+[act] t=8425 KIN n=8425 p=8416 v=300.000 m=0
+[act] t=8435 KIN n=8435 p=8425 v=300.000 m=0
+[act] t=8445 KIN n=8445 p=8435 v=300.000 m=0
+[act] t=8456 KIN n=8456 p=8445 v=300.000 m=0
+[act] t=8468 KIN n=8468 p=8456 v=300.000 m=0
+[act] t=8474 KIN n=8474 p=8468 v=300.000 m=0
+[act] t=8488 KIN n=8488 p=8474 v=300.000 m=0
+[act] t=8494 KIN n=8494 p=8488 v=300.000 m=0
+[act] t=8505 KIN n=8505 p=8494 v=300.000 m=0
+[act] t=8515 KIN n=8515 p=8505 v=300.000 m=0
+[act] t=8526 KIN n=8526 p=8515 v=300.000 m=0
+[act] t=8526 POS x=-381.7 v=300.0 mode=0 valid=1
+[act] t=8536 KIN n=8536 p=8526 v=300.000 m=0
+[act] t=8545 KIN n=8545 p=8536 v=300.000 m=0
+[act] t=8556 KIN n=8556 p=8545 v=300.000 m=0
+[act] t=8565 KIN n=8565 p=8556 v=300.000 m=0
+[act] t=8578 ACCEPT PERMIT seq=11 exp=9077
+[act] t=8578 KIN n=8578 p=8565 v=300.000 m=0
+[act] t=8585 KIN n=8585 p=8578 v=300.000 m=0
+[act] t=8597 KIN n=8597 p=8585 v=300.000 m=0
+[act] t=8606 KIN n=8606 p=8597 v=300.000 m=0
+[act] t=8616 KIN n=8616 p=8606 v=300.000 m=0
+[act] t=8626 KIN n=8626 p=8616 v=300.000 m=0
+[act] t=8635 KIN n=8635 p=8626 v=300.000 m=0
+[act] t=8646 KIN n=8646 p=8635 v=300.000 m=0
+[act] t=8656 KIN n=8655 p=8646 v=300.000 m=0
+[act] t=8666 KIN n=8666 p=8655 v=300.000 m=0
+[act] t=8676 KIN n=8676 p=8666 v=300.000 m=0
+[act] t=8688 KIN n=8688 p=8676 v=300.000 m=0
+[act] t=8697 KIN n=8697 p=8688 v=300.000 m=0
+[act] t=8706 KIN n=8706 p=8697 v=300.000 m=0
+[act] t=8717 KIN n=8717 p=8706 v=300.000 m=0
+[act] t=8726 KIN n=8726 p=8717 v=300.000 m=0
+[act] t=8737 KIN n=8737 p=8726 v=300.000 m=0
+[act] t=8745 KIN n=8745 p=8737 v=300.000 m=0
+[act] t=8757 KIN n=8757 p=8745 v=300.000 m=0
+[act] t=8766 KIN n=8766 p=8757 v=300.000 m=0
+[act] t=8778 KIN n=8778 p=8766 v=300.000 m=0
+[act] t=8788 KIN n=8788 p=8778 v=300.000 m=0
+[act] t=8794 KIN n=8794 p=8788 v=300.000 m=0
+[act] t=8806 KIN n=8806 p=8794 v=300.000 m=0
+[act] t=8817 KIN n=8817 p=8806 v=300.000 m=0
+[act] t=8826 KIN n=8826 p=8817 v=300.000 m=0
+[act] t=8835 KIN n=8835 p=8826 v=300.000 m=0
+[act] t=8845 KIN n=8845 p=8835 v=300.000 m=0
+[act] t=8856 KIN n=8856 p=8845 v=300.000 m=0
+[act] t=8866 KIN n=8866 p=8856 v=300.000 m=0
+[act] t=8877 KIN n=8877 p=8866 v=300.000 m=0
+[act] t=8885 KIN n=8885 p=8877 v=300.000 m=0
+[act] t=8897 KIN n=8897 p=8885 v=300.000 m=0
+[act] t=8906 KIN n=8906 p=8897 v=300.000 m=0
+[act] t=8918 KIN n=8918 p=8906 v=300.000 m=0
+[act] t=8924 KIN n=8924 p=8918 v=300.000 m=0
+[act] t=8938 KIN n=8938 p=8924 v=300.000 m=0
+[act] t=8946 KIN n=8946 p=8938 v=300.000 m=0
+[act] t=8959 KIN n=8959 p=8946 v=300.000 m=0
+[act] t=8966 KIN n=8966 p=8959 v=300.000 m=0
+[act] t=8975 KIN n=8975 p=8966 v=300.000 m=0
+[act] t=8985 KIN n=8985 p=8975 v=300.000 m=0
+[act] t=8996 KIN n=8996 p=8985 v=300.000 m=0
+[act] t=9004 KIN n=9004 p=8996 v=300.000 m=0
+[act] t=9018 KIN n=9018 p=9004 v=300.000 m=0
+[act] t=9026 KIN n=9026 p=9018 v=300.000 m=0
+[act] t=9027 POS x=-231.7 v=300.0 mode=0 valid=1
+[act] t=9037 KIN n=9037 p=9026 v=300.000 m=0
+[act] t=9047 KIN n=9047 p=9037 v=300.000 m=0
+[act] t=9056 KIN n=9056 p=9047 v=300.000 m=0
+[act] t=9066 KIN n=9066 p=9056 v=300.000 m=0
+[act] t=9075 KIN n=9075 p=9066 v=300.000 m=0
+[act] t=9085 KIN n=9085 p=9075 v=300.000 m=0
+[act] t=9099 KIN n=9099 p=9085 v=300.000 m=0
+[act] t=9105 KIN n=9105 p=9099 v=300.000 m=0
+[act] t=9115 KIN n=9115 p=9105 v=300.000 m=0
+[act] t=9126 KIN n=9126 p=9115 v=300.000 m=0
+[act] t=9135 KIN n=9135 p=9126 v=300.000 m=0
+[act] t=9146 KIN n=9146 p=9135 v=300.000 m=0
+[act] t=9156 KIN n=9156 p=9146 v=300.000 m=0
+[act] t=9166 KIN n=9166 p=9156 v=300.000 m=0
+[act] t=9175 KIN n=9175 p=9166 v=300.000 m=0
+[act] t=9188 KIN n=9188 p=9175 v=300.000 m=0
+[act] t=9196 KIN n=9196 p=9188 v=300.000 m=0
+[act] t=9207 KIN n=9207 p=9196 v=300.000 m=0
+[act] t=9215 KIN n=9215 p=9207 v=300.000 m=0
+[act] t=9227 KIN n=9227 p=9215 v=300.000 m=0
+[act] t=9235 KIN n=9235 p=9227 v=300.000 m=0
+[act] t=9244 KIN n=9244 p=9235 v=300.000 m=0
+[act] t=9255 KIN n=9255 p=9244 v=300.000 m=0
+[act] t=9266 KIN n=9266 p=9255 v=300.000 m=0
+[act] t=9278 KIN n=9278 p=9266 v=300.000 m=0
+[act] t=9285 KIN n=9285 p=9278 v=300.000 m=0
+[act] t=9298 KIN n=9298 p=9285 v=300.000 m=0
+[act] t=9307 KIN n=9307 p=9298 v=300.000 m=0
+[act] t=9316 KIN n=9316 p=9307 v=300.000 m=0
+[act] t=9325 KIN n=9325 p=9316 v=300.000 m=0
+[act] t=9336 KIN n=9336 p=9325 v=300.000 m=0
+[act] t=9345 KIN n=9345 p=9336 v=300.000 m=0
+[act] t=9356 KIN n=9356 p=9345 v=300.000 m=0
+[act] t=9368 KIN n=9368 p=9356 v=300.000 m=0
+[act] t=9375 KIN n=9375 p=9368 v=300.000 m=0
+[act] t=9388 KIN n=9388 p=9375 v=300.000 m=0
+[act] t=9395 KIN n=9395 p=9388 v=300.000 m=0
+[act] t=9407 KIN n=9407 p=9395 v=300.000 m=0
+[act] t=9416 KIN n=9416 p=9407 v=300.000 m=0
+[act] t=9424 KIN n=9424 p=9416 v=300.000 m=0
+[act] t=9435 KIN n=9435 p=9424 v=300.000 m=0
+[act] t=9445 KIN n=9445 p=9435 v=300.000 m=0
+[act] t=9456 KIN n=9456 p=9445 v=300.000 m=0
+[act] t=9466 KIN n=9466 p=9456 v=300.000 m=0
+[act] t=9474 KIN n=9474 p=9466 v=300.000 m=0
+[act] t=9485 KIN n=9485 p=9474 v=300.000 m=0
+[act] t=9494 KIN n=9494 p=9485 v=300.000 m=0
+[act] t=9504 KIN n=9504 p=9494 v=300.000 m=0
+[act] t=9514 KIN n=9514 p=9504 v=300.000 m=0
+[act] t=9525 KIN n=9525 p=9514 v=300.000 m=0
+[act] t=9535 KIN n=9535 p=9525 v=300.000 m=0
+[act] t=9535 POS x=-79.0 v=300.0 mode=0 valid=1
+[act] t=9544 KIN n=9544 p=9535 v=300.000 m=0
+[act] t=9555 KIN n=9555 p=9544 v=300.000 m=0
+[act] t=9564 KIN n=9564 p=9555 v=300.000 m=0
+[act] t=9575 KIN n=9575 p=9564 v=300.000 m=0
+[act] t=9584 KIN n=9584 p=9575 v=300.000 m=0
+[act] t=9596 KIN n=9596 p=9584 v=300.000 m=0
+[act] t=9606 ACCEPT PERMIT seq=21 exp=10105
+[act] t=9606 KIN n=9606 p=9596 v=300.000 m=0
+[act] t=9615 KIN n=9615 p=9606 v=300.000 m=0
+[act] t=9624 KIN n=9624 p=9615 v=300.000 m=0
+[act] t=9635 KIN n=9635 p=9624 v=300.000 m=0
+[act] t=9644 KIN n=9644 p=9635 v=300.000 m=0
+[act] t=9655 KIN n=9655 p=9644 v=300.000 m=0
+[act] t=9665 KIN n=9665 p=9655 v=300.000 m=0
+[act] t=9674 KIN n=9674 p=9665 v=300.000 m=0
+[act] t=9685 KIN n=9685 p=9674 v=300.000 m=0
+[act] t=9696 KIN n=9696 p=9685 v=300.000 m=0
+[act] t=9706 KIN n=9706 p=9696 v=300.000 m=0
+[act] t=9715 KIN n=9715 p=9706 v=300.000 m=0
+[act] t=9724 KIN n=9724 p=9715 v=300.000 m=0
+[act] t=9735 KIN n=9735 p=9724 v=300.000 m=0
+[act] t=9745 KIN n=9745 p=9735 v=300.000 m=0
+[act] t=9754 KIN n=9754 p=9745 v=300.000 m=0
+[act] t=9764 KIN n=9764 p=9754 v=300.000 m=0
+[act] t=9775 KIN n=9775 p=9764 v=300.000 m=0
+[act] t=9785 KIN n=9785 p=9775 v=300.000 m=0
+[act] t=9795 KIN n=9795 p=9785 v=300.000 m=0
+[act] t=9804 KIN n=9804 p=9795 v=300.000 m=0
+[act] t=9804 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=9655 x=1.7 v=300.0
+[act] t=9815 KIN n=9815 p=9804 v=300.000 m=0
+[act] t=9825 KIN n=9825 p=9815 v=300.000 m=0
+[act] t=9834 KIN n=9834 p=9825 v=300.000 m=0
+[act] t=9845 KIN n=9845 p=9834 v=300.000 m=0
+[act] t=9855 KIN n=9855 p=9845 v=300.000 m=0
+[act] t=9865 KIN n=9864 p=9855 v=291.000 m=0
+[act] t=9874 KIN n=9874 p=9864 v=281.000 m=0
+[act] t=9884 KIN n=9884 p=9874 v=271.000 m=0
+[act] t=9895 KIN n=9895 p=9884 v=260.000 m=0
+[act] t=9905 KIN n=9905 p=9895 v=250.000 m=0
+[act] t=9916 KIN n=9916 p=9905 v=239.000 m=0
+[act] t=9924 KIN n=9924 p=9916 v=231.000 m=0
+[act] t=9935 KIN n=9935 p=9924 v=220.000 m=0
+[act] t=9945 KIN n=9945 p=9935 v=210.000 m=0
+[act] t=9957 KIN n=9957 p=9945 v=198.000 m=0
+[act] t=9966 KIN n=9966 p=9957 v=189.000 m=0
+[act] t=9977 KIN n=9977 p=9966 v=178.000 m=0
+[act] t=9987 KIN n=9987 p=9977 v=168.000 m=0
+[act] t=9995 KIN n=9995 p=9987 v=160.000 m=0
+[act] t=10006 KIN n=10006 p=9995 v=149.000 m=0
+[act] t=10016 KIN n=10016 p=10006 v=139.000 m=0
+[act] t=10027 KIN n=10027 p=10016 v=128.000 m=0
+[act] t=10034 KIN n=10034 p=10027 v=121.000 m=0
+[act] t=10048 KIN n=10048 p=10034 v=107.000 m=0
+[act] t=10049 POS x=55.2 v=107.0 mode=0 valid=1
+[act] t=10056 KIN n=10056 p=10048 v=99.000 m=0
+[act] t=10066 ACCEPT REVOKE seq=24 reason=wd_planner detect=10065
+[act] t=10066 KIN n=10066 p=10056 v=89.000 m=1
+[act] t=10067 FALLBACK at=10066 detect=10065 reason=wd_planner inside=1 x=56.9 v=89.0
+[act] t=10077 KIN n=10077 p=10066 v=78.000 m=1
+[act] t=10085 KIN n=10085 p=10077 v=70.000 m=1
+[act] t=10098 KIN n=10098 p=10085 v=57.000 m=1
+[act] t=10106 KIN n=10106 p=10098 v=49.000 m=1
+[act] t=10116 KIN n=10116 p=10106 v=39.000 m=1
+[act] t=10127 KIN n=10127 p=10116 v=28.000 m=1
+[act] t=10136 KIN n=10136 p=10127 v=19.000 m=1
+[act] t=10145 KIN n=10145 p=10136 v=10.000 m=1
+[act] t=10157 KIN n=10156 p=10145 v=0.000 m=2
+[act] t=10157 STOPPED at=10156 x=60.4 mode=retreat target=600
+[act] t=10167 KIN n=10166 p=10156 v=5.000 m=2
+[act] t=10175 KIN n=10175 p=10166 v=9.500 m=2
+[act] t=10185 KIN n=10185 p=10175 v=14.500 m=2
+[act] t=10197 KIN n=10197 p=10185 v=20.500 m=2
+[act] t=10205 KIN n=10205 p=10197 v=24.500 m=2
+[act] t=10217 KIN n=10217 p=10205 v=30.500 m=2
+[act] t=10226 KIN n=10226 p=10217 v=35.000 m=2
+[act] t=10235 KIN n=10235 p=10226 v=39.500 m=2
+[act] t=10246 KIN n=10246 p=10235 v=45.000 m=2
+[act] t=10256 KIN n=10256 p=10246 v=50.000 m=2
+[act] t=10266 KIN n=10266 p=10256 v=55.000 m=2
+[act] t=10276 KIN n=10276 p=10266 v=60.000 m=2
+[act] t=10285 KIN n=10285 p=10276 v=64.500 m=2
+[act] t=10296 KIN n=10296 p=10285 v=70.000 m=2
+[act] t=10307 KIN n=10307 p=10296 v=75.500 m=2
+[act] t=10315 KIN n=10315 p=10307 v=79.500 m=2
+[act] t=10326 KIN n=10326 p=10315 v=85.000 m=2
+[act] t=10337 KIN n=10337 p=10326 v=90.500 m=2
+[act] t=10347 KIN n=10347 p=10337 v=95.500 m=2
+[act] t=10356 KIN n=10356 p=10347 v=100.000 m=2
+[act] t=10366 KIN n=10366 p=10356 v=105.000 m=2
+[act] t=10375 KIN n=10375 p=10366 v=109.500 m=2
+[act] t=10386 KIN n=10386 p=10375 v=115.000 m=2
+[act] t=10396 KIN n=10396 p=10386 v=120.000 m=2
+[act] t=10407 KIN n=10407 p=10396 v=125.500 m=2
+[act] t=10417 KIN n=10417 p=10407 v=130.500 m=2
+[act] t=10425 KIN n=10425 p=10417 v=134.500 m=2
+[act] t=10436 KIN n=10436 p=10425 v=140.000 m=2
+[act] t=10446 KIN n=10446 p=10436 v=145.000 m=2
+[act] t=10457 KIN n=10457 p=10446 v=150.500 m=2
+[act] t=10466 KIN n=10466 p=10457 v=155.000 m=2
+[act] t=10477 KIN n=10477 p=10466 v=160.500 m=2
+[act] t=10486 KIN n=10486 p=10477 v=165.000 m=2
+[act] t=10495 KIN n=10495 p=10486 v=169.500 m=2
+[act] t=10508 KIN n=10508 p=10495 v=176.000 m=2
+[act] t=10515 KIN n=10515 p=10508 v=179.500 m=2
+[act] t=10526 KIN n=10526 p=10515 v=185.000 m=2
+[act] t=10537 KIN n=10537 p=10526 v=190.500 m=2
+[act] t=10546 KIN n=10546 p=10537 v=195.000 m=2
+[act] t=10554 KIN n=10554 p=10546 v=199.000 m=2
+[act] t=10555 POS x=101.0 v=199.0 mode=2 valid=0
+[act] t=10567 KIN n=10567 p=10554 v=205.500 m=2
+[act] t=10575 KIN n=10575 p=10567 v=209.500 m=2
+[act] t=10584 KIN n=10584 p=10575 v=214.000 m=2
+[act] t=10595 KIN n=10595 p=10584 v=219.500 m=2
+[act] t=10606 KIN n=10606 p=10595 v=225.000 m=2
+[act] t=10616 J24F-PERMIT-FB at=10616 seq=25 epoch=7393 mode=2 x=112.2 v=225.0 target=600 t_fallback=10066
+[act] t=10616 KIN n=10616 p=10606 v=230.000 m=2
+[act] t=10626 KIN n=10626 p=10616 v=235.000 m=2
+[act] t=10635 KIN n=10635 p=10626 v=239.500 m=2
+[act] t=10645 KIN n=10645 p=10635 v=244.500 m=2
+[act] t=10657 KIN n=10657 p=10645 v=250.500 m=2
+[act] t=10666 KIN n=10666 p=10657 v=255.000 m=2
+[act] t=10677 KIN n=10677 p=10666 v=260.500 m=2
+[act] t=10686 KIN n=10686 p=10677 v=265.000 m=2
+[act] t=10697 KIN n=10697 p=10686 v=270.500 m=2
+[act] t=10704 KIN n=10704 p=10697 v=274.000 m=2
+[act] t=10715 KIN n=10715 p=10704 v=279.500 m=2
+[act] t=10728 KIN n=10728 p=10715 v=286.000 m=2
+[act] t=10736 KIN n=10736 p=10728 v=290.000 m=2
+[act] t=10747 KIN n=10747 p=10736 v=295.500 m=2
+[act] t=10756 KIN n=10756 p=10747 v=300.000 m=2
+[act] t=10767 KIN n=10767 p=10756 v=300.000 m=2
+[act] t=10776 KIN n=10776 p=10767 v=300.000 m=2
+[act] t=10786 KIN n=10786 p=10776 v=300.000 m=2
+[act] t=10796 KIN n=10796 p=10786 v=300.000 m=2
+[act] t=10807 KIN n=10807 p=10796 v=300.000 m=2
+[act] t=10815 KIN n=10815 p=10807 v=300.000 m=2
+[act] t=10829 KIN n=10829 p=10815 v=300.000 m=2
+[act] t=10837 KIN n=10837 p=10829 v=300.000 m=2
+[act] t=10846 KIN n=10846 p=10837 v=300.000 m=2
+[act] t=10856 KIN n=10856 p=10846 v=300.000 m=2
+[act] t=10867 KIN n=10867 p=10856 v=300.000 m=2
+[act] t=10875 KIN n=10875 p=10867 v=300.000 m=2
+[act] t=10886 KIN n=10886 p=10875 v=300.000 m=2
+[act] t=10895 KIN n=10895 p=10886 v=300.000 m=2
+[act] t=10906 KIN n=10906 p=10895 v=300.000 m=2
+[act] t=10915 KIN n=10915 p=10906 v=300.000 m=2
+[act] t=10925 KIN n=10925 p=10915 v=300.000 m=2
+[act] t=10941 KIN n=10941 p=10925 v=300.000 m=2
+[act] t=10944 KIN n=10944 p=10941 v=300.000 m=2
+[act] t=10956 KIN n=10956 p=10944 v=300.000 m=2
+[act] t=10964 KIN n=10964 p=10956 v=300.000 m=2
+[act] t=10977 KIN n=10977 p=10964 v=300.000 m=2
+[act] t=10987 KIN n=10987 p=10977 v=300.000 m=2
+[act] t=10995 KIN n=10995 p=10987 v=300.000 m=2
+[act] t=11006 KIN n=11006 p=10995 v=300.000 m=2
+[act] t=11017 KIN n=11017 p=11006 v=300.000 m=2
+[act] t=11026 KIN n=11026 p=11017 v=300.000 m=2
+[act] t=11040 KIN n=11040 p=11026 v=300.000 m=2
+[act] t=11046 KIN n=11046 p=11040 v=300.000 m=2
+[act] t=11056 KIN n=11056 p=11046 v=300.000 m=2
+[act] t=11056 POS x=242.0 v=300.0 mode=2 valid=1
+[act] t=11066 KIN n=11066 p=11056 v=300.000 m=2
+[act] t=11077 KIN n=11077 p=11066 v=300.000 m=2
+[act] t=11087 KIN n=11087 p=11077 v=300.000 m=2
+[act] t=11096 KIN n=11096 p=11087 v=300.000 m=2
+[act] t=11107 KIN n=11107 p=11096 v=300.000 m=2
+[act] t=11117 KIN n=11117 p=11107 v=300.000 m=2
+[act] t=11125 KIN n=11125 p=11117 v=300.000 m=2
+[act] t=11136 KIN n=11136 p=11125 v=300.000 m=2
+[act] t=11149 KIN n=11149 p=11136 v=300.000 m=2
+[act] t=11156 KIN n=11156 p=11149 v=300.000 m=2
+[act] t=11165 KIN n=11165 p=11156 v=300.000 m=2
+[act] t=11176 KIN n=11176 p=11165 v=300.000 m=2
+[act] t=11186 KIN n=11186 p=11176 v=300.000 m=2
+[act] t=11195 KIN n=11195 p=11186 v=300.000 m=2
+[act] t=11205 KIN n=11205 p=11195 v=300.000 m=2
+[act] t=11217 KIN n=11217 p=11205 v=300.000 m=2
+[act] t=11227 KIN n=11227 p=11217 v=300.000 m=2
+[act] t=11237 KIN n=11237 p=11227 v=300.000 m=2
+[act] t=11245 KIN n=11245 p=11237 v=300.000 m=2
+[act] t=11256 ACCEPT PERMIT seq=31 exp=11746
+[act] t=11257 KIN n=11257 p=11245 v=300.000 m=2
+[act] t=11267 KIN n=11267 p=11257 v=300.000 m=2
+[act] t=11276 KIN n=11276 p=11267 v=300.000 m=2
+[act] t=11286 KIN n=11286 p=11276 v=300.000 m=2
+[act] t=11297 KIN n=11297 p=11286 v=300.000 m=2
+[act] t=11307 KIN n=11307 p=11297 v=300.000 m=2
+[act] t=11316 KIN n=11316 p=11307 v=300.000 m=2
+[act] t=11327 KIN n=11327 p=11316 v=300.000 m=2
+[act] t=11335 KIN n=11335 p=11327 v=300.000 m=2
+[act] t=11350 KIN n=11350 p=11335 v=300.000 m=2
+[act] t=11355 KIN n=11355 p=11350 v=300.000 m=2
+[act] t=11366 KIN n=11366 p=11355 v=300.000 m=2
+[act] t=11377 KIN n=11377 p=11366 v=300.000 m=2
+[act] t=11387 KIN n=11387 p=11377 v=300.000 m=2
+[act] t=11396 KIN n=11396 p=11387 v=300.000 m=2
+[act] t=11408 KIN n=11408 p=11396 v=300.000 m=2
+[act] t=11416 KIN n=11416 p=11408 v=300.000 m=2
+[act] t=11425 KIN n=11425 p=11416 v=300.000 m=2
+[act] t=11435 KIN n=11435 p=11425 v=300.000 m=2
+[act] t=11449 KIN n=11449 p=11435 v=300.000 m=2
+[act] t=11457 KIN n=11457 p=11449 v=300.000 m=2
+[act] t=11465 KIN n=11465 p=11457 v=300.000 m=2
+[act] t=11475 KIN n=11475 p=11465 v=300.000 m=2
+[act] t=11485 KIN n=11485 p=11475 v=300.000 m=2
+[act] t=11497 KIN n=11497 p=11485 v=300.000 m=2
+[act] t=11505 KIN n=11505 p=11497 v=300.000 m=2
+[act] t=11515 KIN n=11515 p=11505 v=300.000 m=2
+[act] t=11528 KIN n=11528 p=11515 v=300.000 m=2
+[act] t=11536 KIN n=11536 p=11528 v=300.000 m=2
+[act] t=11548 KIN n=11548 p=11536 v=300.000 m=2
+[act] t=11557 KIN n=11557 p=11548 v=300.000 m=2
+[act] t=11558 POS x=392.3 v=300.0 mode=2 valid=1
+[act] t=11565 KIN n=11565 p=11557 v=300.000 m=2
+[act] t=11574 KIN n=11574 p=11565 v=300.000 m=2
+[act] t=11587 KIN n=11587 p=11574 v=300.000 m=2
+[act] t=11595 KIN n=11595 p=11587 v=300.000 m=2
+[act] t=11607 KIN n=11607 p=11595 v=300.000 m=2
+[act] t=11617 KIN n=11617 p=11607 v=300.000 m=2
+[act] t=11627 KIN n=11627 p=11617 v=300.000 m=2
+[act] t=11636 KIN n=11636 p=11627 v=300.000 m=2
+[act] t=11646 KIN n=11646 p=11636 v=300.000 m=2
+[act] t=11655 KIN n=11655 p=11646 v=300.000 m=2
+[act] t=11667 KIN n=11667 p=11655 v=300.000 m=2
+[act] t=11675 KIN n=11675 p=11667 v=300.000 m=2
+[act] t=11684 KIN n=11684 p=11675 v=300.000 m=2
+[act] t=11695 KIN n=11695 p=11684 v=300.000 m=2
+[act] t=11707 KIN n=11707 p=11695 v=300.000 m=2
+[act] t=11715 KIN n=11715 p=11707 v=300.000 m=2
+[act] t=11729 KIN n=11729 p=11715 v=300.000 m=2
+[act] t=11736 KIN n=11736 p=11729 v=300.000 m=2
+[act] t=11744 KIN n=11744 p=11736 v=300.000 m=2
+[act] t=11757 KIN n=11757 p=11744 v=300.000 m=2
+[act] t=11766 KIN n=11766 p=11757 v=300.000 m=2
+[act] t=11777 KIN n=11777 p=11766 v=300.000 m=2
+[act] t=11785 KIN n=11785 p=11777 v=300.000 m=2
+[act] t=11795 KIN n=11795 p=11785 v=300.000 m=2
+[act] t=11806 KIN n=11806 p=11795 v=300.000 m=2
+[act] t=11819 KIN n=11819 p=11806 v=300.000 m=2
+[act] t=11825 KIN n=11825 p=11819 v=300.000 m=2
+[act] t=11837 KIN n=11837 p=11825 v=300.000 m=2
+[act] t=11846 KIN n=11846 p=11837 v=300.000 m=2
+[act] t=11854 KIN n=11854 p=11846 v=300.000 m=2
+[act] t=11867 KIN n=11867 p=11854 v=300.000 m=2
+[act] t=11874 KIN n=11874 p=11867 v=300.000 m=2
+[act] t=11888 KIN n=11888 p=11874 v=300.000 m=2
+[act] t=11896 KIN n=11896 p=11888 v=300.000 m=2
+[act] t=11906 KIN n=11906 p=11896 v=300.000 m=2
+[act] t=11917 KIN n=11917 p=11906 v=300.000 m=2
+[act] t=11925 KIN n=11925 p=11917 v=300.000 m=2
+[act] t=11936 KIN n=11936 p=11925 v=300.000 m=2
+[act] t=11944 KIN n=11944 p=11936 v=300.000 m=2
+[act] t=11956 KIN n=11956 p=11944 v=300.000 m=2
+[act] t=11969 KIN n=11969 p=11956 v=300.000 m=2
+[act] t=11975 KIN n=11975 p=11969 v=300.000 m=2
+[act] t=11985 KIN n=11985 p=11975 v=300.000 m=2
+[act] t=11998 KIN n=11998 p=11985 v=300.000 m=2
+[act] t=12005 KIN n=12005 p=11998 v=300.000 m=2
+[act] t=12016 KIN n=12016 p=12005 v=300.000 m=2
+[act] t=12027 KIN n=12027 p=12016 v=300.000 m=2
+[act] t=12037 KIN n=12037 p=12027 v=300.000 m=2
+[act] t=12047 KIN n=12047 p=12037 v=300.000 m=2
+[act] t=12055 KIN n=12055 p=12047 v=300.000 m=2
+[act] t=12064 KIN n=12064 p=12055 v=300.000 m=2
+[act] t=12065 POS x=544.4 v=300.0 mode=2 valid=1
+[act] t=12077 KIN n=12077 p=12064 v=300.000 m=2
+[act] t=12086 KIN n=12086 p=12077 v=300.000 m=2
+[act] t=12097 KIN n=12097 p=12086 v=300.000 m=2
+[act] t=12104 KIN n=12104 p=12097 v=300.000 m=2
+[act] t=12117 KIN n=12117 p=12104 v=295.422 m=2
+[act] t=12126 KIN n=12126 p=12117 v=286.422 m=2
+[act] t=12138 KIN n=12138 p=12126 v=274.422 m=2
+[act] t=12145 KIN n=12145 p=12138 v=267.422 m=2
+[act] t=12156 KIN n=12156 p=12145 v=256.422 m=2
+[act] t=12165 KIN n=12165 p=12156 v=247.422 m=2
+[act] t=12177 KIN n=12177 p=12165 v=235.422 m=2
+[act] t=12188 KIN n=12188 p=12177 v=224.422 m=2
+[act] t=12195 KIN n=12195 p=12188 v=217.422 m=2
+[act] t=12206 KIN n=12206 p=12195 v=206.422 m=2
+[act] t=12215 KIN n=12215 p=12206 v=197.422 m=2
+[act] t=12227 KIN n=12227 p=12215 v=185.422 m=2
+[act] t=12237 KIN n=12237 p=12227 v=175.422 m=2
+[act] t=12247 KIN n=12247 p=12237 v=165.422 m=2
+[act] t=12256 KIN n=12256 p=12247 v=156.422 m=2
+[act] t=12266 KIN n=12266 p=12256 v=146.422 m=2
+[act] t=12277 ACCEPT PERMIT seq=41 exp=12775
+[act] t=12277 KIN n=12277 p=12266 v=135.422 m=2
+[act] t=12286 KIN n=12286 p=12277 v=126.422 m=2
+[act] t=12295 KIN n=12295 p=12286 v=117.422 m=2
+[act] t=12306 KIN n=12306 p=12295 v=106.422 m=2
+[act] t=12316 KIN n=12316 p=12306 v=96.422 m=2
+[act] t=12328 KIN n=12327 p=12316 v=0.000 m=0
+[act] t=12328 RESUME x=600.0
+[act] t=12329 J24F-RESUME at=12327 from=2 x=600.0 t_stopped=10156 t_refuge=12327 permit_rx=12276
+[act] t=12337 KIN n=12337 p=12327 v=5.000 m=0
+[act] t=12346 KIN n=12346 p=12337 v=9.500 m=0
+[act] t=12355 KIN n=12354 p=12346 v=13.500 m=0
+[act] t=12367 KIN n=12367 p=12354 v=20.000 m=0
+[act] t=12378 KIN n=12378 p=12367 v=25.500 m=0
+[act] t=12384 KIN n=12384 p=12378 v=28.500 m=0
+[act] t=12396 KIN n=12396 p=12384 v=34.500 m=0
+[act] t=12407 KIN n=12407 p=12396 v=40.000 m=0
+[act] t=12417 KIN n=12417 p=12407 v=45.000 m=0
+[act] t=12426 KIN n=12426 p=12417 v=49.500 m=0
+[act] t=12436 KIN n=12436 p=12426 v=54.500 m=0
+[act] t=12446 KIN n=12446 p=12436 v=59.500 m=0
+[act] t=12456 KIN n=12456 p=12446 v=64.500 m=0
+[act] t=12465 KIN n=12465 p=12456 v=69.000 m=0
+[act] t=12478 KIN n=12478 p=12465 v=75.500 m=0
+[act] t=12485 KIN n=12485 p=12478 v=79.000 m=0
+[act] t=12497 KIN n=12497 p=12485 v=85.000 m=0
+[act] t=12506 KIN n=12506 p=12497 v=89.500 m=0
+[act] t=12517 KIN n=12517 p=12506 v=95.000 m=0
+[act] t=12527 KIN n=12527 p=12517 v=100.000 m=0
+[act] t=12537 KIN n=12537 p=12527 v=105.000 m=0
+[act] t=12548 KIN n=12548 p=12537 v=110.500 m=0
+[act] t=12554 KIN n=12554 p=12548 v=113.500 m=0
+[act] t=12565 KIN n=12565 p=12554 v=119.000 m=0
+[act] t=12566 POS x=614.8 v=119.0 mode=0 valid=1
+[act] t=12576 KIN n=12576 p=12565 v=124.500 m=0
+[act] t=12584 KIN n=12584 p=12576 v=128.500 m=0
+[act] t=12596 KIN n=12596 p=12584 v=134.500 m=0
+[act] t=12608 KIN n=12608 p=12596 v=140.500 m=0
+[act] t=12616 KIN n=12616 p=12608 v=144.500 m=0
+[act] t=12628 KIN n=12628 p=12616 v=150.500 m=0
+[act] t=12637 KIN n=12637 p=12628 v=155.000 m=0
+[act] t=12648 KIN n=12648 p=12637 v=160.500 m=0
+[act] t=12655 KIN n=12655 p=12648 v=164.000 m=0
+[act] t=12668 KIN n=12668 p=12655 v=170.500 m=0
+[act] t=12675 KIN n=12675 p=12668 v=174.000 m=0
+[act] t=12688 KIN n=12688 p=12675 v=180.500 m=0
+[act] t=12696 KIN n=12696 p=12688 v=184.500 m=0
+[act] t=12706 KIN n=12706 p=12696 v=189.500 m=0
+[act] t=12715 KIN n=12715 p=12706 v=194.000 m=0
+[act] t=12728 KIN n=12728 p=12715 v=200.500 m=0
+[act] t=12735 KIN n=12735 p=12728 v=204.000 m=0
+[act] t=12745 KIN n=12745 p=12735 v=209.000 m=0
+[act] t=12756 KIN n=12756 p=12745 v=214.500 m=0
+[act] t=12765 KIN n=12765 p=12756 v=219.000 m=0
+[act] t=12774 KIN n=12774 p=12765 v=223.500 m=0
+[act] t=12789 KIN n=12789 p=12774 v=231.000 m=0
+[act] t=12796 KIN n=12796 p=12789 v=234.500 m=0
+[act] t=12806 KIN n=12806 p=12796 v=239.500 m=0
+[act] t=12818 KIN n=12818 p=12806 v=245.500 m=0
+[act] t=12824 KIN n=12824 p=12818 v=248.500 m=0
+[act] t=12836 KIN n=12836 p=12824 v=254.500 m=0
+[act] t=12846 KIN n=12846 p=12836 v=259.500 m=0
+[act] t=12857 KIN n=12857 p=12846 v=265.000 m=0
+[act] t=12868 KIN n=12868 p=12857 v=270.500 m=0
+[act] t=12876 KIN n=12876 p=12868 v=274.500 m=0
+[act] t=12886 KIN n=12886 p=12876 v=279.500 m=0
+[act] t=12895 KIN n=12895 p=12886 v=284.000 m=0
+[act] t=12906 KIN n=12906 p=12895 v=289.500 m=0
+[act] t=12917 KIN n=12917 p=12906 v=295.000 m=0
+[act] t=12925 KIN n=12925 p=12917 v=299.000 m=0
+[act] t=12937 KIN n=12937 p=12925 v=300.000 m=0
+[act] t=12945 KIN n=12945 p=12937 v=300.000 m=0
+[act] t=12956 KIN n=12956 p=12945 v=300.000 m=0
+[act] t=12967 KIN n=12967 p=12956 v=300.000 m=0
+[act] t=12976 KIN n=12976 p=12967 v=300.000 m=0
+[act] t=12987 KIN n=12987 p=12976 v=300.000 m=0
+[act] t=12995 KIN n=12995 p=12987 v=300.000 m=0
+[act] t=13010 KIN n=13010 p=12995 v=300.000 m=0
+[act] t=13016 KIN n=13016 p=13010 v=300.000 m=0
+[act] t=13026 KIN n=13026 p=13016 v=300.000 m=0
+[act] t=13035 KIN n=13035 p=13026 v=300.000 m=0
+[act] t=13047 KIN n=13047 p=13035 v=300.000 m=0
+[act] t=13056 KIN n=13056 p=13047 v=300.000 m=0
+[act] t=13067 KIN n=13067 p=13056 v=300.000 m=0
+[act] t=13068 POS x=733.5 v=300.0 mode=0 valid=1
+[act] t=13075 KIN n=13075 p=13067 v=300.000 m=0
+[act] t=13085 KIN n=13085 p=13075 v=300.000 m=0
+[act] t=13097 KIN n=13097 p=13085 v=300.000 m=0
+[act] t=13105 KIN n=13105 p=13097 v=300.000 m=0
+[act] t=13119 KIN n=13119 p=13105 v=300.000 m=0
+[act] t=13126 KIN n=13126 p=13119 v=300.000 m=0
+[act] t=13137 KIN n=13137 p=13126 v=300.000 m=0
+[act] t=13146 KIN n=13146 p=13137 v=300.000 m=0
+[act] t=13158 KIN n=13158 p=13146 v=300.000 m=0
+[act] t=13165 KIN n=13165 p=13158 v=300.000 m=0
+[act] t=13176 KIN n=13176 p=13165 v=300.000 m=0
+[act] t=13188 KIN n=13188 p=13176 v=300.000 m=0
+[act] t=13196 KIN n=13196 p=13188 v=300.000 m=0
+[act] t=13205 KIN n=13205 p=13196 v=300.000 m=0
+[act] t=13217 KIN n=13217 p=13205 v=300.000 m=0
+[act] t=13228 KIN n=13228 p=13217 v=300.000 m=0
+[act] t=13236 KIN n=13236 p=13228 v=300.000 m=0
+[act] t=13245 KIN n=13245 p=13236 v=300.000 m=0
+[act] t=13255 KIN n=13255 p=13245 v=300.000 m=0
+[act] t=13264 KIN n=13264 p=13255 v=300.000 m=0
+[act] t=13275 KIN n=13275 p=13264 v=300.000 m=0
+[act] t=13285 KIN n=13285 p=13275 v=300.000 m=0
+[act] t=13296 KIN n=13296 p=13285 v=300.000 m=0
+[act] t=13306 KIN n=13306 p=13296 v=300.000 m=0
+[act] t=13317 KIN n=13317 p=13306 v=300.000 m=0
+[act] t=13328 ACCEPT PERMIT seq=51 exp=13826
+[act] t=13328 KIN n=13328 p=13317 v=300.000 m=0
+[act] t=13337 KIN n=13337 p=13328 v=300.000 m=0
+[act] t=13345 KIN n=13345 p=13337 v=300.000 m=0
+[act] t=13356 KIN n=13356 p=13345 v=300.000 m=0
+[act] t=13368 KIN n=13368 p=13356 v=300.000 m=0
+[act] t=13376 KIN n=13376 p=13368 v=300.000 m=0
+[act] t=13386 KIN n=13386 p=13376 v=300.000 m=0
+[act] t=13398 KIN n=13398 p=13386 v=300.000 m=0
+[act] t=13406 KIN n=13406 p=13398 v=300.000 m=0
+[act] t=13417 KIN n=13417 p=13406 v=300.000 m=0
+[act] t=13425 KIN n=13425 p=13417 v=300.000 m=0
+[act] t=13440 KIN n=13440 p=13425 v=300.000 m=0
+[act] t=13445 KIN n=13445 p=13440 v=300.000 m=0
+[act] t=13456 KIN n=13456 p=13445 v=300.000 m=0
+[act] t=13467 KIN n=13467 p=13456 v=300.000 m=0
+[act] t=13477 KIN n=13477 p=13467 v=300.000 m=0
+[act] t=13485 KIN n=13485 p=13477 v=300.000 m=0
+[act] t=13498 KIN n=13498 p=13485 v=300.000 m=0
+[act] t=13507 KIN n=13507 p=13498 v=300.000 m=0
+[act] t=13517 KIN n=13517 p=13507 v=300.000 m=0
+[act] t=13525 KIN n=13525 p=13517 v=300.000 m=0
+[act] t=13538 KIN n=13538 p=13525 v=300.000 m=0
+[act] t=13549 KIN n=13549 p=13538 v=300.000 m=0
+[act] t=13556 KIN n=13556 p=13549 v=300.000 m=0
+[act] t=13567 KIN n=13567 p=13556 v=300.000 m=0
+[act] t=13568 POS x=883.5 v=300.0 mode=0 valid=1
+[act] t=13576 KIN n=13576 p=13567 v=300.000 m=0
+[act] t=13587 KIN n=13587 p=13576 v=300.000 m=0
+[act] t=13595 KIN n=13595 p=13587 v=300.000 m=0
+[act] t=13609 KIN n=13609 p=13595 v=300.000 m=0
+[act] t=13615 KIN n=13615 p=13609 v=300.000 m=0
+[act] t=13627 KIN n=13627 p=13615 v=300.000 m=0
+[act] t=13635 KIN n=13635 p=13627 v=300.000 m=0
+[act] t=13648 KIN n=13648 p=13635 v=300.000 m=0
+[act] t=13656 KIN n=13656 p=13648 v=300.000 m=0
+[act] t=13665 KIN n=13665 p=13656 v=300.000 m=0
+[act] t=13678 KIN n=13678 p=13665 v=300.000 m=0
+[act] t=13684 KIN n=13684 p=13678 v=300.000 m=0
+[act] t=13696 KIN n=13696 p=13684 v=300.000 m=0
+[act] t=13707 KIN n=13707 p=13696 v=300.000 m=0
+[act] t=13716 KIN n=13716 p=13707 v=300.000 m=0
+[act] t=13725 KIN n=13725 p=13716 v=300.000 m=0
+[act] t=13734 KIN n=13734 p=13725 v=300.000 m=0
+[act] t=13746 KIN n=13746 p=13734 v=300.000 m=0
+[act] t=13757 KIN n=13757 p=13746 v=300.000 m=0
+[act] t=13766 KIN n=13766 p=13757 v=300.000 m=0
+[act] t=13777 KIN n=13777 p=13766 v=300.000 m=0
+[act] t=13787 KIN n=13787 p=13777 v=300.000 m=0
+[act] t=13795 KIN n=13795 p=13787 v=300.000 m=0
+[act] t=13809 KIN n=13809 p=13795 v=300.000 m=0
+[act] t=13817 KIN n=13817 p=13809 v=300.000 m=0
+[act] t=13825 KIN n=13825 p=13817 v=300.000 m=0
+[act] t=13836 KIN n=13836 p=13825 v=300.000 m=0
+[act] t=13846 KIN n=13846 p=13836 v=300.000 m=0
+[act] t=13857 KIN n=13857 p=13846 v=300.000 m=0
+[act] t=13866 KIN n=13866 p=13857 v=300.000 m=0
+[act] t=13877 KIN n=13877 p=13866 v=300.000 m=0
+[act] t=13886 KIN n=13886 p=13877 v=300.000 m=0
+[act] t=13895 KIN n=13895 p=13886 v=300.000 m=0
+[act] t=13906 KIN n=13906 p=13895 v=300.000 m=0
+[act] t=13916 KIN n=13916 p=13906 v=300.000 m=0
+[act] t=13925 KIN n=13925 p=13916 v=300.000 m=0
+[act] t=13937 KIN n=13937 p=13925 v=300.000 m=0
+[act] t=13947 KIN n=13947 p=13937 v=300.000 m=0
+[act] t=13958 KIN n=13958 p=13947 v=300.000 m=0
+[act] t=13967 KIN n=13967 p=13958 v=300.000 m=0
+[act] t=13977 KIN n=13977 p=13967 v=300.000 m=0
+[act] t=13988 KIN n=13988 p=13977 v=300.000 m=0
+[act] t=13995 KIN n=13995 p=13988 v=300.000 m=0
+[act] t=14008 KIN n=14008 p=13995 v=300.000 m=0
+[act] t=14016 KIN n=14016 p=14008 v=300.000 m=0
+[act] t=14028 KIN n=14028 p=14016 v=300.000 m=0
+[act] t=14036 KIN n=14036 p=14028 v=300.000 m=0
+[act] t=14047 KIN n=14047 p=14036 v=300.000 m=0
+[act] t=14058 KIN n=14058 p=14047 v=300.000 m=0
+[act] t=14067 KIN n=14067 p=14058 v=300.000 m=0
+[act] t=14068 POS x=1033.5 v=300.0 mode=0 valid=1
+[act] t=14076 KIN n=14076 p=14067 v=300.000 m=0
+[act] t=14084 KIN n=14084 p=14076 v=300.000 m=0
+[act] t=14095 KIN n=14095 p=14084 v=300.000 m=0
+[act] t=14105 KIN n=14105 p=14095 v=300.000 m=0
+[act] t=14115 KIN n=14115 p=14105 v=300.000 m=0
+[act] t=14127 KIN n=14127 p=14115 v=300.000 m=0
+[act] t=14135 KIN n=14135 p=14127 v=300.000 m=0
+[act] t=14145 KIN n=14145 p=14135 v=300.000 m=0
+[act] t=14159 KIN n=14159 p=14145 v=300.000 m=0
+[act] t=14165 KIN n=14165 p=14159 v=300.000 m=0
+[act] t=14178 KIN n=14178 p=14165 v=300.000 m=0
+[act] t=14188 KIN n=14188 p=14178 v=300.000 m=0
+[act] t=14197 KIN n=14197 p=14188 v=300.000 m=0
+[act] t=14205 KIN n=14205 p=14197 v=300.000 m=0
+[act] t=14214 KIN n=14214 p=14205 v=300.000 m=0
+[act] t=14227 KIN n=14227 p=14214 v=300.000 m=0
+[act] t=14237 KIN n=14237 p=14227 v=300.000 m=0
+[act] t=14245 KIN n=14245 p=14237 v=300.000 m=0
+[act] t=14256 KIN n=14256 p=14245 v=300.000 m=0
+[act] t=14269 KIN n=14269 p=14256 v=300.000 m=0
+[act] t=14275 KIN n=14275 p=14269 v=300.000 m=0
+[act] t=14289 KIN n=14289 p=14275 v=300.000 m=0
+[act] t=14297 KIN n=14297 p=14289 v=300.000 m=0
+[act] t=14305 KIN n=14305 p=14297 v=300.000 m=0
+[act] t=14317 KIN n=14317 p=14305 v=300.000 m=0
+[act] t=14327 KIN n=14327 p=14317 v=300.000 m=0
+[act] t=14337 KIN n=14337 p=14327 v=300.000 m=0
+[act] t=14347 KIN n=14347 p=14337 v=300.000 m=0
+[act] t=14356 KIN n=14356 p=14347 v=300.000 m=0
+[act] t=14368 ACCEPT PERMIT seq=61 exp=14866
+[act] t=14369 KIN n=14369 p=14356 v=300.000 m=0
+[act] t=14376 KIN n=14376 p=14369 v=300.000 m=0
+[act] t=14387 KIN n=14387 p=14376 v=300.000 m=0
+[act] t=14396 KIN n=14396 p=14387 v=300.000 m=0
+[act] t=14406 KIN n=14406 p=14396 v=300.000 m=0
+[act] t=14415 KIN n=14415 p=14406 v=300.000 m=0
+[act] t=14424 KIN n=14424 p=14415 v=300.000 m=0
+[act] t=14437 KIN n=14437 p=14424 v=300.000 m=0
+[act] t=14445 KIN n=14445 p=14437 v=300.000 m=0
+[act] t=14457 KIN n=14457 p=14445 v=300.000 m=0
+[act] t=14469 KIN n=14469 p=14457 v=300.000 m=0
+[act] t=14476 KIN n=14476 p=14469 v=300.000 m=0
+[act] t=14487 KIN n=14487 p=14476 v=300.000 m=0
+[act] t=14496 KIN n=14496 p=14487 v=300.000 m=0
+[act] t=14505 KIN n=14505 p=14496 v=300.000 m=0
+[act] t=14516 KIN n=14516 p=14505 v=300.000 m=0
+[act] t=14526 KIN n=14526 p=14516 v=300.000 m=0
+[act] t=14535 KIN n=14535 p=14526 v=300.000 m=0
+[act] t=14547 KIN n=14547 p=14535 v=300.000 m=0
+[act] t=14555 KIN n=14555 p=14547 v=300.000 m=0
+[act] t=14569 KIN n=14569 p=14555 v=300.000 m=0
+[act] t=14569 POS x=1184.2 v=300.0 mode=0 valid=1
+[act] t=14576 KIN n=14576 p=14569 v=300.000 m=0
+[act] t=14586 KIN n=14586 p=14576 v=300.000 m=0
+[act] t=14595 KIN n=14595 p=14586 v=300.000 m=0
+[act] t=14606 KIN n=14606 p=14595 v=300.000 m=0
+[act] t=14617 KIN n=14617 p=14606 v=300.000 m=0
+[act] t=14628 KIN n=14628 p=14617 v=300.000 m=0
+[act] t=14637 KIN n=14637 p=14628 v=300.000 m=0
+[act] t=14646 KIN n=14646 p=14637 v=300.000 m=0
+[act] t=14657 KIN n=14657 p=14646 v=300.000 m=0
+[act] t=14670 KIN n=14670 p=14657 v=300.000 m=0
+[act] t=14676 KIN n=14676 p=14670 v=300.000 m=0
+[act] t=14685 KIN n=14685 p=14676 v=300.000 m=0
+[act] t=14697 KIN n=14697 p=14685 v=300.000 m=0
+[act] t=14707 KIN n=14707 p=14697 v=300.000 m=0
+[act] t=14715 KIN n=14715 p=14707 v=300.000 m=0
+[act] t=14725 KIN n=14725 p=14715 v=300.000 m=0
+[act] t=14738 KIN n=14738 p=14725 v=300.000 m=0
+[act] t=14746 KIN n=14746 p=14738 v=300.000 m=0
+[act] t=14757 KIN n=14757 p=14746 v=300.000 m=0
+[act] t=14765 KIN n=14765 p=14757 v=300.000 m=0
+[act] t=14780 KIN n=14779 p=14765 v=300.000 m=0
+[act] t=14785 KIN n=14785 p=14779 v=300.000 m=0
+[act] t=14797 KIN n=14797 p=14785 v=300.000 m=0
+[act] t=14806 KIN n=14806 p=14797 v=300.000 m=0
+[act] t=14816 KIN n=14816 p=14806 v=300.000 m=0
+[act] t=14828 KIN n=14828 p=14816 v=300.000 m=0
+[act] t=14836 KIN n=14836 p=14828 v=300.000 m=0
+[act] t=14847 KIN n=14847 p=14836 v=300.000 m=0
+[act] t=14856 KIN n=14856 p=14847 v=300.000 m=0
+[act] t=14868 KIN n=14868 p=14856 v=300.000 m=0
+[act] t=14875 KIN n=14875 p=14868 v=300.000 m=0
+[act] t=14885 KIN n=14885 p=14875 v=300.000 m=0
+[act] t=14896 KIN n=14896 p=14885 v=300.000 m=0
+[act] t=14907 KIN n=14907 p=14896 v=300.000 m=0
+[act] t=14915 KIN n=14915 p=14907 v=300.000 m=0
+[act] t=14926 KIN n=14926 p=14915 v=300.000 m=0
+[act] t=14934 KIN n=14934 p=14926 v=300.000 m=0
+[act] t=14947 KIN n=14947 p=14934 v=300.000 m=0
+[act] t=14955 KIN n=14955 p=14947 v=300.000 m=0
+[act] t=14965 KIN n=14965 p=14955 v=300.000 m=0
+[act] t=14977 KIN n=14977 p=14965 v=300.000 m=0
+[act] t=14987 KIN n=14987 p=14977 v=300.000 m=0
+[act] t=14997 KIN n=14997 p=14987 v=300.000 m=0
+[act] t=15007 KIN n=15007 p=14997 v=300.000 m=0
+[act] t=15016 KIN n=15016 p=15007 v=300.000 m=0
+[act] t=15025 KIN n=15025 p=15016 v=300.000 m=0
+[act] t=15036 KIN n=15036 p=15025 v=300.000 m=0
+[act] t=15046 KIN n=15046 p=15036 v=300.000 m=0
+[act] t=15057 KIN n=15057 p=15046 v=300.000 m=0
+[act] t=15066 KIN n=15066 p=15057 v=300.000 m=0
+[act] t=15075 KIN n=15075 p=15066 v=300.000 m=0
+[act] t=15076 POS x=1336.0 v=300.0 mode=0 valid=1
+[act] t=15087 KIN n=15087 p=15075 v=300.000 m=0
+[act] t=15095 KIN n=15095 p=15087 v=300.000 m=0
+[act] t=15106 KIN n=15106 p=15095 v=300.000 m=0
+[act] t=15117 KIN n=15117 p=15106 v=300.000 m=0
+[act] t=15125 KIN n=15125 p=15117 v=300.000 m=0
+[act] t=15137 KIN n=15137 p=15125 v=300.000 m=0
+[act] t=15147 KIN n=15147 p=15137 v=300.000 m=0
+[act] t=15156 KIN n=15156 p=15147 v=300.000 m=0
+[act] t=15166 KIN n=15166 p=15156 v=300.000 m=0
+[act] t=15178 KIN n=15178 p=15166 v=300.000 m=0
+[act] t=15189 KIN n=15189 p=15178 v=300.000 m=0
+[act] t=15195 KIN n=15195 p=15189 v=300.000 m=0
+[act] t=15207 KIN n=15207 p=15195 v=300.000 m=0
+[act] t=15217 KIN n=15217 p=15207 v=300.000 m=0
+[act] t=15227 KIN n=15227 p=15217 v=300.000 m=0
+[act] t=15235 KIN n=15235 p=15227 v=300.000 m=0
+[act] t=15246 KIN n=15246 p=15235 v=300.000 m=0
+[act] t=15256 KIN n=15256 p=15246 v=300.000 m=0
+[act] t=15267 KIN n=15267 p=15256 v=300.000 m=0
+[act] t=15274 KIN n=15274 p=15267 v=300.000 m=0
+[act] t=15286 KIN n=15286 p=15274 v=300.000 m=0
+[act] t=15300 KIN n=15300 p=15286 v=300.000 m=0
+[act] t=15304 KIN n=15304 p=15300 v=300.000 m=0
+[act] t=15316 KIN n=15316 p=15304 v=300.000 m=0
+[act] t=15327 KIN n=15327 p=15316 v=300.000 m=0
+[act] t=15337 KIN n=15337 p=15327 v=300.000 m=0
+[act] t=15346 KIN n=15346 p=15337 v=300.000 m=0
+[act] t=15358 KIN n=15358 p=15346 v=300.000 m=0
+[act] t=15365 KIN n=15365 p=15358 v=300.000 m=0
+[act] t=15376 KIN n=15376 p=15365 v=300.000 m=0
+[act] t=15387 KIN n=15387 p=15376 v=300.000 m=0
+[act] t=15400 ACCEPT PERMIT seq=71 exp=15898
+[act] t=15400 KIN n=15400 p=15387 v=300.000 m=0
+[act] t=15405 KIN n=15405 p=15400 v=300.000 m=0
+[act] t=15417 KIN n=15417 p=15405 v=300.000 m=0
+[act] t=15425 KIN n=15425 p=15417 v=300.000 m=0
+[act] t=15436 KIN n=15436 p=15425 v=300.000 m=0
+[act] t=15448 KIN n=15448 p=15436 v=300.000 m=0
+[act] t=15457 KIN n=15457 p=15448 v=300.000 m=0
+[act] t=15467 KIN n=15467 p=15457 v=300.000 m=0
+[act] t=15476 KIN n=15476 p=15467 v=300.000 m=0
+[act] t=15487 KIN n=15487 p=15476 v=300.000 m=0
+[act] t=15498 KIN n=15498 p=15487 v=300.000 m=0
+[act] t=15507 KIN n=15507 p=15498 v=300.000 m=0
+[act] t=15517 KIN n=15517 p=15507 v=300.000 m=0
+[act] t=15526 KIN n=15526 p=15517 v=300.000 m=0
+[act] t=15536 KIN n=15536 p=15526 v=300.000 m=0
+[act] t=15547 KIN n=15547 p=15536 v=300.000 m=0
+[act] t=15556 KIN n=15556 p=15547 v=300.000 m=0
+[act] t=15564 KIN n=15564 p=15556 v=300.000 m=0
+[act] t=15575 KIN n=15575 p=15564 v=300.000 m=0
+[act] t=15576 POS x=1485.9 v=300.0 mode=0 valid=1
+[act] t=15585 KIN n=15585 p=15575 v=300.000 m=0
+[act] t=15590 J24T-STATS on=0 marks=0 failed=0 errno=0
+[act] t=15590 J24M-STATS dw_pending=0 poll_fail=0 poll_tmo=0 lost_n=0 lost_errno=0 lost_at=0 force_miss=0
+[act] t=15591 J24R-STATS conndead=0 unconfirmed=0 inject=0 injected=0
+[act] t=15591 J24-STATS loop_max_ms=46 gate_dead=0 esrch=0 coiddeath_confirmed=0 dw_pulses=0 dw_stale=0 death_watch=1
+[act] t=15592 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=1 refuges=1 accepted=72 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=804 poll_fail=0 x=1488.9
+--- planner.log ---
+[planner] t=7508 START pid=536598 veh=1 seg=7 v=300 bypass=0 timing=0 period=100
+[planner] t=7508 HB_PULSE failed errno=1
+[planner] t=7612 HB_PULSE failed errno=1
+[planner] t=7715 HB_PULSE failed errno=1
+[planner] t=10608 START pid=802820 veh=1 seg=7 v=300 bypass=0 timing=0 period=100
+[planner] t=10609 HB_PULSE failed errno=1
+[planner] t=10712 HB_PULSE failed errno=1
+[planner] t=10814 HB_PULSE failed errno=1
+[planner] t=15586 STATS sent_req=49 forged_accepted_by_gate=0 forged_refused=0 forged_via_fifo=0
+--- slm.log ---
+slm: Component 'planner' (pid 536598) terminated by uncaught signal 9
+=== [J24B-SLM] POS END ===
+=== [J24B-SLM] NEG BEGIN ===
+[J24B-SLM] kill_planner pid=974870 t=19081
+--- gate.log ---
+[gate] t=16978 J24-PRIO role=gate want=66 got=10 policy=RR err=1 privileged=0
+[gate] t=16979 CHANNEL name=/dev/name/local/j23b_gate chid=1 flags=0x8 fixed_priority=0 base_prio=10
+[gate] t=16979 J24-TICK pulse_prio=66 (explicit 66) base_prio=10
+[gate] t=16979 START pid=974868 sid=974868 epoch=16979 veh=1 map=0 need_comm=0 need_perc=0 timing=0 ident=uid test_hook=0 pi_only=0 CPS 62500000
+[gate] t=17101 BLOCK reason=wd_act
+[gate] t=17129 ISSUE seq=1 ttl=500
+[gate] t=17221 RENEW seq=2
+[gate] t=17322 RENEW seq=3
+[gate] t=17431 RENEW seq=4
+[gate] t=17531 RENEW seq=5
+[gate] t=17632 RENEW seq=6
+[gate] t=17732 RENEW seq=7
+[gate] t=17832 RENEW seq=8
+[gate] t=17942 RENEW seq=9
+[gate] t=18041 RENEW seq=10
+[gate] t=18141 RENEW seq=11
+[gate] t=18242 RENEW seq=12
+[gate] t=18353 RENEW seq=13
+[gate] t=18462 RENEW seq=14
+[gate] t=18562 RENEW seq=15
+[gate] t=18662 RENEW seq=16
+[gate] t=18762 RENEW seq=17
+[gate] t=18863 RENEW seq=18
+[gate] t=18972 RENEW seq=19
+[gate] t=19081 RENEW seq=20
+[gate] t=19143 DISCONNECT scoid=65538
+[gate] t=19181 RENEW seq=21
+[gate] t=19281 RENEW seq=22
+[gate] t=19552 REVOKE seq=23 reason=wd_planner
+[gate] t=19553 BLOCK reason=wd_planner
+[gate] t=25157 DISCONNECT scoid=65539
+[gate] t=25163 STATS issued=1 renewed=21 revoked=1 lapsed=0 overruns=0 no_refuge_issues=0 peer_ok=0 peer_rej_dup=0 peer_rej_late=0 peer_rej_future=0 peer_rej_mac=0 occ_reports=0 occ_blocks=0 occ_revokes=0 perc_revokes=0 issued_while_occ=0 msgs=842 refused_load=0 refused_radio=0 refused_unknown=0 refused_planner=0 refused_act=0 refused_test=0 hb_planner=0 hb_act=0 hb_comm=0 pi_n=0 pi_served_eq=0 outbox_dropped=0 refused_connects=0
+--- act.log ---
+[act] t=17091 J24-PRIO role=act want=65 got=10 policy=RR err=1 privileged=0
+[act] t=17092 J24-B death_watch=1 private_channel=1 chid=1 errno=0 (ChannelCreate _NTO_CHF_COID_DISCONNECT|_NTO_CHF_PRIVATE; MsgSend ESRCH)
+[act] t=17092 J24X-BUILD j23_neg=0x0 j23b_neg=0x0
+[act] t=17092 J24Y-MAP start=0 end=1500 ncells=1 seg=7 x0=-600 j24c=0
+[act] t=17093 START pid=974869 veh=1 map=0 x0=-600 channels_owned=0 CPS 62500000
+[act] t=17105 GATE_OPEN ok
+[act] t=17105 HB_PULSE failed errno=1
+[act] t=17105 KIN n=17105 p=17093 v=6.000 m=0
+[act] t=17106 POS x=-599.9 v=6.0 mode=0 valid=0
+[act] t=17145 ACCEPT PERMIT seq=1 exp=17612
+[act] t=17145 KIN n=17145 p=17105 v=26.000 m=0
+[act] t=17158 KIN n=17158 p=17145 v=32.500 m=0
+[act] t=17169 KIN n=17169 p=17158 v=38.000 m=0
+[act] t=17178 KIN n=17178 p=17169 v=42.500 m=0
+[act] t=17187 KIN n=17187 p=17178 v=47.000 m=0
+[act] t=17198 KIN n=17198 p=17187 v=52.500 m=0
+[act] t=17207 HB_PULSE failed errno=1
+[act] t=17207 KIN n=17207 p=17198 v=57.000 m=0
+[act] t=17219 KIN n=17219 p=17207 v=63.000 m=0
+[act] t=17227 ACCEPT PERMIT seq=2 exp=17721
+[act] t=17227 KIN n=17227 p=17219 v=67.000 m=0
+[act] t=17237 KIN n=17237 p=17227 v=72.000 m=0
+[act] t=17246 KIN n=17246 p=17237 v=76.500 m=0
+[act] t=17257 KIN n=17257 p=17246 v=82.000 m=0
+[act] t=17268 KIN n=17268 p=17257 v=87.500 m=0
+[act] t=17277 KIN n=17277 p=17268 v=92.000 m=0
+[act] t=17288 KIN n=17288 p=17277 v=97.500 m=0
+[act] t=17297 KIN n=17297 p=17288 v=102.000 m=0
+[act] t=17306 KIN n=17306 p=17297 v=106.500 m=0
+[act] t=17317 HB_PULSE failed errno=1
+[act] t=17318 KIN n=17318 p=17306 v=112.500 m=0
+[act] t=17330 KIN n=17330 p=17318 v=118.500 m=0
+[act] t=17337 KIN n=17337 p=17330 v=122.000 m=0
+[act] t=17348 KIN n=17348 p=17337 v=127.500 m=0
+[act] t=17359 KIN n=17359 p=17348 v=133.000 m=0
+[act] t=17369 KIN n=17369 p=17359 v=138.000 m=0
+[act] t=17378 KIN n=17378 p=17369 v=142.500 m=0
+[act] t=17389 KIN n=17389 p=17378 v=148.000 m=0
+[act] t=17396 KIN n=17396 p=17389 v=151.500 m=0
+[act] t=17407 KIN n=17407 p=17396 v=157.000 m=0
+[act] t=17416 KIN n=17416 p=17407 v=161.500 m=0
+[act] t=17429 KIN n=17429 p=17416 v=168.000 m=0
+[act] t=17438 KIN n=17438 p=17429 v=172.500 m=0
+[act] t=17447 KIN n=17447 p=17438 v=177.000 m=0
+[act] t=17457 KIN n=17457 p=17447 v=182.000 m=0
+[act] t=17468 KIN n=17468 p=17457 v=187.500 m=0
+[act] t=17477 KIN n=17477 p=17468 v=192.000 m=0
+[act] t=17487 KIN n=17487 p=17477 v=197.000 m=0
+[act] t=17498 KIN n=17498 p=17487 v=202.500 m=0
+[act] t=17507 KIN n=17507 p=17498 v=207.000 m=0
+[act] t=17517 KIN n=17517 p=17507 v=212.000 m=0
+[act] t=17528 KIN n=17528 p=17517 v=217.500 m=0
+[act] t=17538 KIN n=17538 p=17528 v=222.500 m=0
+[act] t=17548 KIN n=17548 p=17538 v=227.500 m=0
+[act] t=17557 KIN n=17557 p=17548 v=232.000 m=0
+[act] t=17568 KIN n=17568 p=17557 v=237.500 m=0
+[act] t=17577 KIN n=17577 p=17568 v=242.000 m=0
+[act] t=17587 KIN n=17587 p=17577 v=247.000 m=0
+[act] t=17598 KIN n=17598 p=17587 v=252.500 m=0
+[act] t=17607 KIN n=17607 p=17598 v=257.000 m=0
+[act] t=17608 POS x=-532.3 v=257.0 mode=0 valid=1
+[act] t=17618 KIN n=17618 p=17607 v=262.500 m=0
+[act] t=17628 KIN n=17628 p=17618 v=267.500 m=0
+[act] t=17638 KIN n=17638 p=17628 v=272.500 m=0
+[act] t=17649 KIN n=17649 p=17638 v=278.000 m=0
+[act] t=17657 KIN n=17657 p=17649 v=282.000 m=0
+[act] t=17668 KIN n=17668 p=17657 v=287.500 m=0
+[act] t=17677 KIN n=17677 p=17668 v=292.000 m=0
+[act] t=17689 KIN n=17689 p=17677 v=298.000 m=0
+[act] t=17698 KIN n=17698 p=17689 v=300.000 m=0
+[act] t=17708 KIN n=17708 p=17698 v=300.000 m=0
+[act] t=17717 KIN n=17717 p=17708 v=300.000 m=0
+[act] t=17729 KIN n=17728 p=17717 v=300.000 m=0
+[act] t=17738 KIN n=17738 p=17728 v=300.000 m=0
+[act] t=17747 KIN n=17747 p=17738 v=300.000 m=0
+[act] t=17757 KIN n=17757 p=17747 v=300.000 m=0
+[act] t=17767 KIN n=17767 p=17757 v=300.000 m=0
+[act] t=17777 KIN n=17777 p=17767 v=300.000 m=0
+[act] t=17788 KIN n=17788 p=17777 v=300.000 m=0
+[act] t=17798 KIN n=17798 p=17788 v=300.000 m=0
+[act] t=17808 KIN n=17808 p=17798 v=300.000 m=0
+[act] t=17817 KIN n=17817 p=17808 v=300.000 m=0
+[act] t=17828 KIN n=17828 p=17817 v=300.000 m=0
+[act] t=17838 KIN n=17838 p=17828 v=300.000 m=0
+[act] t=17847 KIN n=17847 p=17838 v=300.000 m=0
+[act] t=17858 KIN n=17858 p=17847 v=300.000 m=0
+[act] t=17866 KIN n=17866 p=17858 v=300.000 m=0
+[act] t=17878 KIN n=17878 p=17866 v=300.000 m=0
+[act] t=17887 KIN n=17887 p=17878 v=300.000 m=0
+[act] t=17897 KIN n=17897 p=17887 v=300.000 m=0
+[act] t=17906 KIN n=17906 p=17897 v=300.000 m=0
+[act] t=17917 KIN n=17917 p=17906 v=300.000 m=0
+[act] t=17926 KIN n=17926 p=17917 v=300.000 m=0
+[act] t=17938 KIN n=17938 p=17926 v=300.000 m=0
+[act] t=17947 KIN n=17947 p=17938 v=300.000 m=0
+[act] t=17958 KIN n=17958 p=17947 v=300.000 m=0
+[act] t=17967 KIN n=17967 p=17958 v=300.000 m=0
+[act] t=17976 KIN n=17976 p=17967 v=300.000 m=0
+[act] t=17986 KIN n=17986 p=17976 v=300.000 m=0
+[act] t=17997 KIN n=17997 p=17986 v=300.000 m=0
+[act] t=18007 KIN n=18007 p=17997 v=300.000 m=0
+[act] t=18017 KIN n=18017 p=18007 v=300.000 m=0
+[act] t=18026 KIN n=18026 p=18017 v=300.000 m=0
+[act] t=18036 KIN n=18036 p=18026 v=300.000 m=0
+[act] t=18047 KIN n=18047 p=18036 v=300.000 m=0
+[act] t=18056 KIN n=18056 p=18047 v=300.000 m=0
+[act] t=18067 KIN n=18067 p=18056 v=300.000 m=0
+[act] t=18078 KIN n=18078 p=18067 v=300.000 m=0
+[act] t=18087 KIN n=18087 p=18078 v=300.000 m=0
+[act] t=18098 KIN n=18098 p=18087 v=300.000 m=0
+[act] t=18108 KIN n=18108 p=18098 v=300.000 m=0
+[act] t=18109 POS x=-383.7 v=300.0 mode=0 valid=1
+[act] t=18118 KIN n=18118 p=18108 v=300.000 m=0
+[act] t=18128 KIN n=18128 p=18118 v=300.000 m=0
+[act] t=18138 KIN n=18138 p=18128 v=300.000 m=0
+[act] t=18147 ACCEPT PERMIT seq=11 exp=18641
+[act] t=18147 KIN n=18147 p=18138 v=300.000 m=0
+[act] t=18156 KIN n=18156 p=18147 v=300.000 m=0
+[act] t=18166 KIN n=18166 p=18156 v=300.000 m=0
+[act] t=18180 KIN n=18180 p=18166 v=300.000 m=0
+[act] t=18187 KIN n=18187 p=18180 v=300.000 m=0
+[act] t=18196 KIN n=18196 p=18187 v=300.000 m=0
+[act] t=18208 KIN n=18208 p=18196 v=300.000 m=0
+[act] t=18217 KIN n=18217 p=18208 v=300.000 m=0
+[act] t=18226 KIN n=18226 p=18217 v=300.000 m=0
+[act] t=18239 KIN n=18239 p=18226 v=300.000 m=0
+[act] t=18248 KIN n=18248 p=18239 v=300.000 m=0
+[act] t=18258 KIN n=18258 p=18248 v=300.000 m=0
+[act] t=18267 KIN n=18267 p=18258 v=300.000 m=0
+[act] t=18276 KIN n=18276 p=18267 v=300.000 m=0
+[act] t=18288 KIN n=18288 p=18276 v=300.000 m=0
+[act] t=18298 KIN n=18298 p=18288 v=300.000 m=0
+[act] t=18307 KIN n=18307 p=18298 v=300.000 m=0
+[act] t=18316 KIN n=18316 p=18307 v=300.000 m=0
+[act] t=18326 KIN n=18326 p=18316 v=300.000 m=0
+[act] t=18339 KIN n=18339 p=18326 v=300.000 m=0
+[act] t=18347 KIN n=18347 p=18339 v=300.000 m=0
+[act] t=18358 KIN n=18358 p=18347 v=300.000 m=0
+[act] t=18366 KIN n=18366 p=18358 v=300.000 m=0
+[act] t=18378 KIN n=18378 p=18366 v=300.000 m=0
+[act] t=18387 KIN n=18387 p=18378 v=300.000 m=0
+[act] t=18397 KIN n=18397 p=18387 v=300.000 m=0
+[act] t=18407 KIN n=18407 p=18397 v=300.000 m=0
+[act] t=18416 KIN n=18416 p=18407 v=300.000 m=0
+[act] t=18429 KIN n=18429 p=18416 v=300.000 m=0
+[act] t=18438 KIN n=18438 p=18429 v=300.000 m=0
+[act] t=18448 KIN n=18448 p=18438 v=300.000 m=0
+[act] t=18459 KIN n=18459 p=18448 v=300.000 m=0
+[act] t=18468 KIN n=18468 p=18459 v=300.000 m=0
+[act] t=18477 KIN n=18477 p=18468 v=300.000 m=0
+[act] t=18487 KIN n=18487 p=18477 v=300.000 m=0
+[act] t=18496 KIN n=18496 p=18487 v=300.000 m=0
+[act] t=18506 KIN n=18506 p=18496 v=300.000 m=0
+[act] t=18517 KIN n=18517 p=18506 v=300.000 m=0
+[act] t=18527 KIN n=18527 p=18517 v=300.000 m=0
+[act] t=18537 KIN n=18537 p=18527 v=300.000 m=0
+[act] t=18549 KIN n=18549 p=18537 v=300.000 m=0
+[act] t=18558 KIN n=18558 p=18549 v=300.000 m=0
+[act] t=18568 KIN n=18568 p=18558 v=300.000 m=0
+[act] t=18578 KIN n=18578 p=18568 v=300.000 m=0
+[act] t=18587 KIN n=18587 p=18578 v=300.000 m=0
+[act] t=18596 KIN n=18596 p=18587 v=300.000 m=0
+[act] t=18607 KIN n=18607 p=18596 v=300.000 m=0
+[act] t=18617 KIN n=18617 p=18607 v=300.000 m=0
+[act] t=18619 POS x=-231.0 v=300.0 mode=0 valid=1
+[act] t=18627 KIN n=18627 p=18617 v=300.000 m=0
+[act] t=18637 KIN n=18637 p=18627 v=300.000 m=0
+[act] t=18647 KIN n=18647 p=18637 v=300.000 m=0
+[act] t=18659 KIN n=18659 p=18647 v=300.000 m=0
+[act] t=18668 KIN n=18668 p=18659 v=300.000 m=0
+[act] t=18679 KIN n=18679 p=18668 v=300.000 m=0
+[act] t=18687 KIN n=18687 p=18679 v=300.000 m=0
+[act] t=18698 KIN n=18698 p=18687 v=300.000 m=0
+[act] t=18707 KIN n=18707 p=18698 v=300.000 m=0
+[act] t=18717 KIN n=18717 p=18707 v=300.000 m=0
+[act] t=18727 KIN n=18727 p=18717 v=300.000 m=0
+[act] t=18737 KIN n=18737 p=18727 v=300.000 m=0
+[act] t=18747 KIN n=18747 p=18737 v=300.000 m=0
+[act] t=18758 KIN n=18758 p=18747 v=300.000 m=0
+[act] t=18768 KIN n=18768 p=18758 v=300.000 m=0
+[act] t=18779 KIN n=18779 p=18768 v=300.000 m=0
+[act] t=18788 KIN n=18788 p=18779 v=300.000 m=0
+[act] t=18797 KIN n=18797 p=18788 v=300.000 m=0
+[act] t=18807 KIN n=18807 p=18797 v=300.000 m=0
+[act] t=18818 KIN n=18818 p=18807 v=300.000 m=0
+[act] t=18828 KIN n=18828 p=18818 v=300.000 m=0
+[act] t=18837 KIN n=18837 p=18828 v=300.000 m=0
+[act] t=18847 KIN n=18847 p=18837 v=300.000 m=0
+[act] t=18858 KIN n=18858 p=18847 v=300.000 m=0
+[act] t=18868 KIN n=18868 p=18858 v=300.000 m=0
+[act] t=18878 KIN n=18878 p=18868 v=300.000 m=0
+[act] t=18888 KIN n=18888 p=18878 v=300.000 m=0
+[act] t=18897 KIN n=18897 p=18888 v=300.000 m=0
+[act] t=18907 KIN n=18907 p=18897 v=300.000 m=0
+[act] t=18917 KIN n=18917 p=18907 v=300.000 m=0
+[act] t=18926 KIN n=18926 p=18917 v=300.000 m=0
+[act] t=18937 KIN n=18937 p=18926 v=300.000 m=0
+[act] t=18948 KIN n=18948 p=18937 v=300.000 m=0
+[act] t=18957 KIN n=18957 p=18948 v=300.000 m=0
+[act] t=18967 KIN n=18967 p=18957 v=300.000 m=0
+[act] t=18977 KIN n=18977 p=18967 v=300.000 m=0
+[act] t=18989 KIN n=18989 p=18977 v=300.000 m=0
+[act] t=18997 KIN n=18997 p=18989 v=300.000 m=0
+[act] t=19007 KIN n=19007 p=18997 v=300.000 m=0
+[act] t=19017 KIN n=19017 p=19007 v=300.000 m=0
+[act] t=19027 KIN n=19027 p=19017 v=300.000 m=0
+[act] t=19036 KIN n=19036 p=19027 v=300.000 m=0
+[act] t=19047 KIN n=19047 p=19036 v=300.000 m=0
+[act] t=19056 KIN n=19056 p=19047 v=300.000 m=0
+[act] t=19067 KIN n=19067 p=19056 v=300.000 m=0
+[act] t=19076 KIN n=19076 p=19067 v=300.000 m=0
+[act] t=19086 KIN n=19086 p=19076 v=300.000 m=0
+[act] t=19097 KIN n=19097 p=19086 v=300.000 m=0
+[act] t=19106 KIN n=19106 p=19097 v=300.000 m=0
+[act] t=19117 KIN n=19117 p=19106 v=300.000 m=0
+[act] t=19117 POS x=-81.0 v=300.0 mode=0 valid=1
+[act] t=19128 KIN n=19128 p=19117 v=300.000 m=0
+[act] t=19137 KIN n=19137 p=19128 v=300.000 m=0
+[act] t=19147 KIN n=19147 p=19137 v=300.000 m=0
+[act] t=19159 KIN n=19159 p=19147 v=300.000 m=0
+[act] t=19168 KIN n=19168 p=19159 v=300.000 m=0
+[act] t=19177 KIN n=19177 p=19168 v=300.000 m=0
+[act] t=19189 ACCEPT PERMIT seq=21 exp=19681
+[act] t=19189 KIN n=19189 p=19177 v=300.000 m=0
+[act] t=19198 KIN n=19198 p=19189 v=300.000 m=0
+[act] t=19207 KIN n=19207 p=19198 v=300.000 m=0
+[act] t=19218 KIN n=19218 p=19207 v=300.000 m=0
+[act] t=19227 KIN n=19227 p=19218 v=300.000 m=0
+[act] t=19238 KIN n=19238 p=19227 v=300.000 m=0
+[act] t=19247 KIN n=19247 p=19238 v=300.000 m=0
+[act] t=19256 KIN n=19256 p=19247 v=300.000 m=0
+[act] t=19267 KIN n=19267 p=19256 v=300.000 m=0
+[act] t=19276 KIN n=19276 p=19267 v=300.000 m=0
+[act] t=19287 KIN n=19287 p=19276 v=300.000 m=0
+[act] t=19298 KIN n=19298 p=19287 v=300.000 m=0
+[act] t=19307 KIN n=19307 p=19298 v=300.000 m=0
+[act] t=19316 KIN n=19316 p=19307 v=300.000 m=0
+[act] t=19327 KIN n=19327 p=19316 v=300.000 m=0
+[act] t=19336 KIN n=19336 p=19327 v=300.000 m=0
+[act] t=19347 KIN n=19347 p=19336 v=289.000 m=0
+[act] t=19358 KIN n=19358 p=19347 v=278.000 m=0
+[act] t=19369 KIN n=19369 p=19358 v=267.000 m=0
+[act] t=19380 KIN n=19380 p=19369 v=256.000 m=0
+[act] t=19388 KIN n=19388 p=19380 v=248.000 m=0
+[act] t=19398 KIN n=19397 p=19388 v=239.000 m=0
+[act] t=19398 ENTRY commit_valid=1 valid=1 wo_permit=0 committed_then_revoked=0 commit_at=19238 x=0.9 v=239.0
+[act] t=19408 KIN n=19408 p=19397 v=228.000 m=0
+[act] t=19417 KIN n=19417 p=19408 v=219.000 m=0
+[act] t=19427 KIN n=19427 p=19417 v=209.000 m=0
+[act] t=19437 KIN n=19437 p=19427 v=199.000 m=0
+[act] t=19446 KIN n=19446 p=19437 v=190.000 m=0
+[act] t=19458 KIN n=19458 p=19446 v=178.000 m=0
+[act] t=19468 KIN n=19468 p=19458 v=168.000 m=0
+[act] t=19477 KIN n=19477 p=19468 v=159.000 m=0
+[act] t=19489 KIN n=19489 p=19477 v=147.000 m=0
+[act] t=19498 KIN n=19498 p=19489 v=138.000 m=0
+[act] t=19507 KIN n=19507 p=19498 v=129.000 m=0
+[act] t=19517 KIN n=19517 p=19507 v=119.000 m=0
+[act] t=19527 KIN n=19527 p=19517 v=109.000 m=0
+[act] t=19537 KIN n=19537 p=19527 v=99.000 m=0
+[act] t=19548 KIN n=19548 p=19537 v=88.000 m=0
+[act] t=19558 ACCEPT REVOKE seq=23 reason=wd_planner detect=19551
+[act] t=19559 KIN n=19559 p=19548 v=77.000 m=1
+[act] t=19559 FALLBACK at=19559 detect=19551 reason=wd_planner inside=1 x=25.6 v=77.0
+[act] t=19568 KIN n=19568 p=19559 v=68.000 m=1
+[act] t=19576 KIN n=19576 p=19568 v=60.000 m=1
+[act] t=19588 KIN n=19588 p=19576 v=48.000 m=1
+[act] t=19597 KIN n=19597 p=19588 v=39.000 m=1
+[act] t=19608 KIN n=19608 p=19597 v=28.000 m=1
+[act] t=19617 KIN n=19617 p=19608 v=19.000 m=1
+[act] t=19618 POS x=28.1 v=19.0 mode=1 valid=0
+[act] t=19627 KIN n=19627 p=19617 v=9.000 m=1
+[act] t=19638 KIN n=19637 p=19627 v=0.000 m=2
+[act] t=19638 STOPPED at=19637 x=28.2 mode=retreat target=600
+[act] t=19647 KIN n=19647 p=19637 v=5.000 m=2
+[act] t=19658 KIN n=19658 p=19647 v=10.500 m=2
+[act] t=19667 KIN n=19667 p=19658 v=15.000 m=2
+[act] t=19678 KIN n=19678 p=19667 v=20.500 m=2
+[act] t=19688 KIN n=19688 p=19678 v=25.500 m=2
+[act] t=19697 KIN n=19697 p=19688 v=30.000 m=2
+[act] t=19708 KIN n=19708 p=19697 v=35.500 m=2
+[act] t=19719 KIN n=19719 p=19708 v=41.000 m=2
+[act] t=19727 KIN n=19727 p=19719 v=45.000 m=2
+[act] t=19737 KIN n=19737 p=19727 v=50.000 m=2
+[act] t=19746 KIN n=19746 p=19737 v=54.500 m=2
+[act] t=19757 KIN n=19757 p=19746 v=60.000 m=2
+[act] t=19766 KIN n=19766 p=19757 v=64.500 m=2
+[act] t=19776 KIN n=19776 p=19766 v=69.500 m=2
+[act] t=19787 KIN n=19787 p=19776 v=75.000 m=2
+[act] t=19797 KIN n=19797 p=19787 v=80.000 m=2
+[act] t=19808 KIN n=19808 p=19797 v=85.500 m=2
+[act] t=19818 KIN n=19818 p=19808 v=90.500 m=2
+[act] t=19828 KIN n=19828 p=19818 v=95.500 m=2
+[act] t=19839 KIN n=19839 p=19828 v=101.000 m=2
+[act] t=19849 KIN n=19849 p=19839 v=106.000 m=2
+[act] t=19857 KIN n=19857 p=19849 v=110.000 m=2
+[act] t=19867 KIN n=19867 p=19857 v=115.000 m=2
+[act] t=19877 KIN n=19877 p=19867 v=120.000 m=2
+[act] t=19887 KIN n=19887 p=19877 v=125.000 m=2
+[act] t=19898 KIN n=19898 p=19887 v=130.500 m=2
+[act] t=19907 KIN n=19907 p=19898 v=135.000 m=2
+[act] t=19917 KIN n=19917 p=19907 v=140.000 m=2
+[act] t=19926 KIN n=19926 p=19917 v=144.500 m=2
+[act] t=19937 KIN n=19937 p=19926 v=150.000 m=2
+[act] t=19948 KIN n=19948 p=19937 v=155.500 m=2
+[act] t=19960 KIN n=19960 p=19948 v=161.500 m=2
+[act] t=19966 KIN n=19966 p=19960 v=164.500 m=2
+[act] t=19977 KIN n=19977 p=19966 v=170.000 m=2
+[act] t=19986 KIN n=19986 p=19977 v=174.500 m=2
+[act] t=19998 KIN n=19998 p=19986 v=180.500 m=2
+[act] t=20009 KIN n=20009 p=19998 v=186.000 m=2
+[act] t=20016 KIN n=20016 p=20009 v=189.500 m=2
+[act] t=20029 KIN n=20029 p=20016 v=196.000 m=2
+[act] t=20037 KIN n=20037 p=20029 v=200.000 m=2
+[act] t=20048 KIN n=20048 p=20037 v=205.500 m=2
+[act] t=20057 KIN n=20057 p=20048 v=210.000 m=2
+[act] t=20066 KIN n=20066 p=20057 v=214.500 m=2
+[act] t=20077 KIN n=20077 p=20066 v=220.000 m=2
+[act] t=20088 KIN n=20088 p=20077 v=225.500 m=2
+[act] t=20097 KIN n=20097 p=20088 v=230.000 m=2
+[act] t=20108 KIN n=20108 p=20097 v=235.500 m=2
+[act] t=20119 KIN n=20119 p=20108 v=241.000 m=2
+[act] t=20119 POS x=87.5 v=241.0 mode=2 valid=0
+[act] t=20127 KIN n=20127 p=20119 v=245.000 m=2
+[act] t=20138 KIN n=20138 p=20127 v=250.500 m=2
+[act] t=20148 KIN n=20148 p=20138 v=255.500 m=2
+[act] t=20158 KIN n=20158 p=20148 v=260.500 m=2
+[act] t=20167 KIN n=20167 p=20158 v=265.000 m=2
+[act] t=20178 KIN n=20178 p=20167 v=270.500 m=2
+[act] t=20187 KIN n=20187 p=20178 v=275.000 m=2
+[act] t=20197 KIN n=20197 p=20187 v=280.000 m=2
+[act] t=20208 KIN n=20208 p=20197 v=285.500 m=2
+[act] t=20218 KIN n=20218 p=20208 v=290.500 m=2
+[act] t=20227 KIN n=20227 p=20218 v=295.000 m=2
+[act] t=20237 KIN n=20237 p=20227 v=300.000 m=2
+[act] t=20247 KIN n=20247 p=20237 v=300.000 m=2
+[act] t=20258 KIN n=20258 p=20247 v=300.000 m=2
+[act] t=20268 KIN n=20268 p=20258 v=300.000 m=2
+[act] t=20277 KIN n=20277 p=20268 v=300.000 m=2
+[act] t=20286 KIN n=20286 p=20277 v=300.000 m=2
+[act] t=20298 KIN n=20298 p=20286 v=300.000 m=2
+[act] t=20308 KIN n=20308 p=20298 v=300.000 m=2
+[act] t=20318 KIN n=20318 p=20308 v=300.000 m=2
+[act] t=20327 KIN n=20327 p=20318 v=300.000 m=2
+[act] t=20338 KIN n=20338 p=20327 v=300.000 m=2
+[act] t=20347 KIN n=20347 p=20338 v=300.000 m=2
+[act] t=20357 KIN n=20357 p=20347 v=300.000 m=2
+[act] t=20367 KIN n=20367 p=20357 v=300.000 m=2
+[act] t=20378 KIN n=20378 p=20367 v=300.000 m=2
+[act] t=20386 KIN n=20386 p=20378 v=300.000 m=2
+[act] t=20397 KIN n=20397 p=20386 v=300.000 m=2
+[act] t=20407 KIN n=20407 p=20397 v=300.000 m=2
+[act] t=20417 KIN n=20417 p=20407 v=300.000 m=2
+[act] t=20428 KIN n=20428 p=20417 v=300.000 m=2
+[act] t=20438 KIN n=20438 p=20428 v=300.000 m=2
+[act] t=20449 KIN n=20449 p=20438 v=300.000 m=2
+[act] t=20458 KIN n=20458 p=20449 v=300.000 m=2
+[act] t=20467 KIN n=20467 p=20458 v=300.000 m=2
+[act] t=20477 KIN n=20477 p=20467 v=300.000 m=2
+[act] t=20488 KIN n=20488 p=20477 v=300.000 m=2
+[act] t=20497 KIN n=20497 p=20488 v=300.000 m=2
+[act] t=20507 KIN n=20507 p=20497 v=300.000 m=2
+[act] t=20517 KIN n=20517 p=20507 v=300.000 m=2
+[act] t=20527 KIN n=20527 p=20517 v=300.000 m=2
+[act] t=20538 KIN n=20538 p=20527 v=300.000 m=2
+[act] t=20548 KIN n=20548 p=20538 v=300.000 m=2
+[act] t=20558 KIN n=20558 p=20548 v=300.000 m=2
+[act] t=20569 KIN n=20569 p=20558 v=300.000 m=2
+[act] t=20577 KIN n=20577 p=20569 v=300.000 m=2
+[act] t=20587 KIN n=20587 p=20577 v=300.000 m=2
+[act] t=20597 KIN n=20597 p=20587 v=300.000 m=2
+[act] t=20608 KIN n=20608 p=20597 v=300.000 m=2
+[act] t=20617 KIN n=20617 p=20608 v=300.000 m=2
+[act] t=20628 KIN n=20628 p=20617 v=300.000 m=2
+[act] t=20628 POS x=237.0 v=300.0 mode=2 valid=0
+[act] t=20636 KIN n=20636 p=20628 v=300.000 m=2
+[act] t=20647 KIN n=20647 p=20636 v=300.000 m=2
+[act] t=20658 KIN n=20658 p=20647 v=300.000 m=2
+[act] t=20667 KIN n=20667 p=20658 v=300.000 m=2
+[act] t=20677 KIN n=20677 p=20667 v=300.000 m=2
+[act] t=20688 KIN n=20688 p=20677 v=300.000 m=2
+[act] t=20699 KIN n=20699 p=20688 v=300.000 m=2
+[act] t=20710 KIN n=20710 p=20699 v=300.000 m=2
+[act] t=20719 KIN n=20719 p=20710 v=300.000 m=2
+[act] t=20727 KIN n=20727 p=20719 v=300.000 m=2
+[act] t=20737 KIN n=20737 p=20727 v=300.000 m=2
+[act] t=20750 KIN n=20750 p=20737 v=300.000 m=2
+[act] t=20757 KIN n=20757 p=20750 v=300.000 m=2
+[act] t=20767 KIN n=20767 p=20757 v=300.000 m=2
+[act] t=20779 KIN n=20779 p=20767 v=300.000 m=2
+[act] t=20789 KIN n=20789 p=20779 v=300.000 m=2
+[act] t=20797 KIN n=20797 p=20789 v=300.000 m=2
+[act] t=20809 KIN n=20809 p=20797 v=300.000 m=2
+[act] t=20819 KIN n=20819 p=20809 v=300.000 m=2
+[act] t=20828 KIN n=20828 p=20819 v=300.000 m=2
+[act] t=20839 KIN n=20839 p=20828 v=300.000 m=2
+[act] t=20847 KIN n=20847 p=20839 v=300.000 m=2
+[act] t=20859 KIN n=20859 p=20847 v=300.000 m=2
+[act] t=20870 KIN n=20869 p=20859 v=300.000 m=2
+[act] t=20878 KIN n=20878 p=20869 v=300.000 m=2
+[act] t=20887 KIN n=20887 p=20878 v=300.000 m=2
+[act] t=20897 KIN n=20897 p=20887 v=300.000 m=2
+[act] t=20907 KIN n=20907 p=20897 v=300.000 m=2
+[act] t=20917 KIN n=20917 p=20907 v=300.000 m=2
+[act] t=20926 KIN n=20926 p=20917 v=300.000 m=2
+[act] t=20937 KIN n=20937 p=20926 v=300.000 m=2
+[act] t=20948 KIN n=20948 p=20937 v=300.000 m=2
+[act] t=20958 KIN n=20958 p=20948 v=300.000 m=2
+[act] t=20969 KIN n=20969 p=20958 v=300.000 m=2
+[act] t=20977 KIN n=20977 p=20969 v=300.000 m=2
+[act] t=20988 KIN n=20988 p=20977 v=300.000 m=2
+[act] t=20997 KIN n=20997 p=20988 v=300.000 m=2
+[act] t=21008 KIN n=21008 p=20997 v=300.000 m=2
+[act] t=21017 KIN n=21017 p=21008 v=300.000 m=2
+[act] t=21027 KIN n=21027 p=21017 v=300.000 m=2
+[act] t=21037 KIN n=21037 p=21027 v=300.000 m=2
+[act] t=21047 KIN n=21047 p=21037 v=300.000 m=2
+[act] t=21058 KIN n=21058 p=21047 v=300.000 m=2
+[act] t=21067 KIN n=21067 p=21058 v=300.000 m=2
+[act] t=21078 KIN n=21078 p=21067 v=300.000 m=2
+[act] t=21089 KIN n=21089 p=21078 v=300.000 m=2
+[act] t=21098 KIN n=21098 p=21089 v=300.000 m=2
+[act] t=21110 KIN n=21110 p=21098 v=300.000 m=2
+[act] t=21118 KIN n=21118 p=21110 v=300.000 m=2
+[act] t=21127 KIN n=21127 p=21118 v=300.000 m=2
+[act] t=21138 KIN n=21138 p=21127 v=300.000 m=2
+[act] t=21138 POS x=390.0 v=300.0 mode=2 valid=0
+[act] t=21147 KIN n=21147 p=21138 v=300.000 m=2
+[act] t=21158 KIN n=21158 p=21147 v=300.000 m=2
+[act] t=21166 KIN n=21166 p=21158 v=300.000 m=2
+[act] t=21177 KIN n=21177 p=21166 v=300.000 m=2
+[act] t=21187 KIN n=21187 p=21177 v=300.000 m=2
+[act] t=21199 KIN n=21199 p=21187 v=300.000 m=2
+[act] t=21208 KIN n=21208 p=21199 v=300.000 m=2
+[act] t=21218 KIN n=21218 p=21208 v=300.000 m=2
+[act] t=21229 KIN n=21229 p=21218 v=300.000 m=2
+[act] t=21238 KIN n=21238 p=21229 v=300.000 m=2
+[act] t=21247 KIN n=21247 p=21238 v=300.000 m=2
+[act] t=21257 KIN n=21257 p=21247 v=300.000 m=2
+[act] t=21268 KIN n=21268 p=21257 v=300.000 m=2
+[act] t=21277 KIN n=21277 p=21268 v=300.000 m=2
+[act] t=21287 KIN n=21287 p=21277 v=300.000 m=2
+[act] t=21297 KIN n=21297 p=21287 v=300.000 m=2
+[act] t=21308 KIN n=21308 p=21297 v=300.000 m=2
+[act] t=21317 KIN n=21317 p=21308 v=300.000 m=2
+[act] t=21327 KIN n=21327 p=21317 v=300.000 m=2
+[act] t=21337 KIN n=21337 p=21327 v=300.000 m=2
+[act] t=21347 KIN n=21347 p=21337 v=300.000 m=2
+[act] t=21356 KIN n=21356 p=21347 v=300.000 m=2
+[act] t=21367 KIN n=21367 p=21356 v=300.000 m=2
+[act] t=21377 KIN n=21377 p=21367 v=300.000 m=2
+[act] t=21389 KIN n=21389 p=21377 v=300.000 m=2
+[act] t=21398 KIN n=21398 p=21389 v=300.000 m=2
+[act] t=21408 KIN n=21408 p=21398 v=300.000 m=2
+[act] t=21417 KIN n=21417 p=21408 v=300.000 m=2
+[act] t=21426 KIN n=21426 p=21417 v=300.000 m=2
+[act] t=21436 KIN n=21436 p=21426 v=300.000 m=2
+[act] t=21448 KIN n=21448 p=21436 v=300.000 m=2
+[act] t=21457 KIN n=21457 p=21448 v=300.000 m=2
+[act] t=21467 KIN n=21467 p=21457 v=300.000 m=2
+[act] t=21478 KIN n=21478 p=21467 v=300.000 m=2
+[act] t=21487 KIN n=21487 p=21478 v=300.000 m=2
+[act] t=21499 KIN n=21499 p=21487 v=300.000 m=2
+[act] t=21508 KIN n=21508 p=21499 v=300.000 m=2
+[act] t=21519 KIN n=21519 p=21508 v=300.000 m=2
+[act] t=21526 KIN n=21526 p=21519 v=300.000 m=2
+[act] t=21537 KIN n=21537 p=21526 v=300.000 m=2
+[act] t=21548 KIN n=21548 p=21537 v=300.000 m=2
+[act] t=21556 KIN n=21556 p=21548 v=300.000 m=2
+[act] t=21567 KIN n=21567 p=21556 v=300.000 m=2
+[act] t=21577 KIN n=21577 p=21567 v=300.000 m=2
+[act] t=21588 KIN n=21587 p=21577 v=300.000 m=2
+[act] t=21598 KIN n=21598 p=21587 v=300.000 m=2
+[act] t=21609 KIN n=21609 p=21598 v=300.000 m=2
+[act] t=21617 KIN n=21617 p=21609 v=300.000 m=2
+[act] t=21628 KIN n=21628 p=21617 v=300.000 m=2
+[act] t=21639 KIN n=21639 p=21628 v=300.000 m=2
+[act] t=21640 POS x=540.3 v=300.0 mode=2 valid=0
+[act] t=21648 KIN n=21648 p=21639 v=300.000 m=2
+[act] t=21657 KIN n=21657 p=21648 v=300.000 m=2
+[act] t=21667 KIN n=21667 p=21657 v=300.000 m=2
+[act] t=21677 KIN n=21677 p=21667 v=300.000 m=2
+[act] t=21687 KIN n=21687 p=21677 v=300.000 m=2
+[act] t=21697 KIN n=21697 p=21687 v=300.000 m=2
+[act] t=21706 KIN n=21706 p=21697 v=291.000 m=2
+[act] t=21717 KIN n=21717 p=21706 v=281.579 m=2
+[act] t=21728 KIN n=21728 p=21717 v=270.579 m=2
+[act] t=21738 KIN n=21738 p=21728 v=260.579 m=2
+[act] t=21748 KIN n=21748 p=21738 v=250.579 m=2
+[act] t=21758 KIN n=21758 p=21748 v=240.579 m=2
+[act] t=21768 KIN n=21768 p=21758 v=230.579 m=2
+[act] t=21777 KIN n=21777 p=21768 v=221.579 m=2
+[act] t=21787 KIN n=21787 p=21777 v=211.579 m=2
+[act] t=21798 KIN n=21798 p=21787 v=200.579 m=2
+[act] t=21808 KIN n=21808 p=21798 v=190.579 m=2
+[act] t=21818 KIN n=21818 p=21808 v=180.579 m=2
+[act] t=21827 KIN n=21827 p=21818 v=171.579 m=2
+[act] t=21836 KIN n=21836 p=21827 v=162.579 m=2
+[act] t=21846 KIN n=21846 p=21836 v=152.579 m=2
+[act] t=21858 KIN n=21857 p=21846 v=141.579 m=2
+[act] t=21868 KIN n=21868 p=21857 v=130.579 m=2
+[act] t=21879 KIN n=21879 p=21868 v=119.579 m=2
+[act] t=21888 KIN n=21888 p=21879 v=110.579 m=2
+[act] t=21899 KIN n=21899 p=21888 v=99.579 m=2
+[act] t=21907 KIN n=21907 p=21899 v=91.579 m=2
+[act] t=21916 KIN n=21916 p=21907 v=82.579 m=2
+[act] t=21926 KIN n=21926 p=21916 v=0.000 m=4
+[act] t=21927 REFUGE at=21926 x=600.0
+[act] t=22147 POS x=600.0 v=0.0 mode=4 valid=0
+[act] t=22647 POS x=600.0 v=0.0 mode=4 valid=0
+[act] t=23157 POS x=600.0 v=0.0 mode=4 valid=0
+[act] t=23658 POS x=600.0 v=0.0 mode=4 valid=0
+[act] t=24158 POS x=600.0 v=0.0 mode=4 valid=0
+[act] t=24668 POS x=600.0 v=0.0 mode=4 valid=0
+[act] t=25155 J24T-STATS on=0 marks=0 failed=0 errno=0
+[act] t=25155 J24M-STATS dw_pending=0 poll_fail=0 poll_tmo=0 lost_n=0 lost_errno=0 lost_at=0 force_miss=0
+[act] t=25155 J24R-STATS conndead=0 unconfirmed=0 inject=0 injected=0
+[act] t=25156 J24-STATS loop_max_ms=40 gate_dead=0 esrch=0 coiddeath_confirmed=0 dw_pulses=0 dw_stale=0 death_watch=1
+[act] t=25156 STATS entries=1 entries_wo_permit=0 committed_then_revoked=0 fallbacks=1 refuges=1 accepted=23 rej_mac=0 rej_vehicle=0 rej_epoch=0 rej_dup=0 rej_late=0 rej_future=0 rej_format=0 polls=802 poll_fail=0 x=600.0
+--- planner.log ---
+[planner] t=17095 START pid=974870 veh=1 seg=7 v=300 bypass=0 timing=0 period=100
+[planner] t=17096 HB_PULSE failed errno=1
+[planner] t=17199 HB_PULSE failed errno=1
+[planner] t=17302 HB_PULSE failed errno=1
+--- slm.log ---
+slm: Component 'planner' (pid 974870) terminated by uncaught signal 9
+=== [J24B-SLM] NEG END ===
+=== V2V MINI END ===
+
+To exit QEMU, type <ctrl>a x
+
+Process count:20
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le

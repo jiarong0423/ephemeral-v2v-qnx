@@ -1,0 +1,381 @@
+FOUND GICv3 ITS
+** CPU 0 PE is not awake
+** CPU 1 PE is not awake
+---> Loading security policy
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - 
+ target=0 lun=0     Direct-Access(0) - VIRTIO  Rev: 
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+[rev] source revision brake-8d246cb6c94c4672 (content hash of qnx_target/src, tests, include, Makefile)
+[variant] c
+=== V2V MINI START ===
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le
+[BRAKE] mode secpol=secure
+J23B-SECPOL-FILE present
+[NET] car=B car_if=vtnet0 ip=10.77.0.2 addr_lines=1 programs=3
+[ONETAKE] car B: one boot, row dev_net_peer_stale, resmgr=present
+=== [QNXRUN] net_echo ===
+NET-ECHO sent=500 rcvd=500 lost=0 dup=0 bad=0 fin_ack=1 rtt_ms_max=5 hello=1
+[QNXRUN] net_echo rc=0
+[NET] rows clean first=0 n=9
+[ONETAKE] trial=0 /dev/v2v_ttl present after 1s pid=626706
+=== [QNXRUN] ot_0 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_0 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 0 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 511 detect->safe 306 onset->safe 809 detect->refuge -1 accepted 20 genuine 20 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 126/126/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -301 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 35 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 817
+[PROCX] dev_net_peer_stale trial 0 onset 17938 phase_ms 0 fb_x 199.1 st_x 239.4 end_x 1633.5 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 35 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2804 opens 1
+[PROCN] dev_net_peer_stale trial 0 onset 17938 fb_at 18449 reason peer_stale last_seq 126 last_ts 19935 last_rx 17934 nrx_pre 126 killreq 1 sig_rc 0 peer_ok 126 peer_late 0 peer_dup 0 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 0 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 809 loop_max_ms 35 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 306 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 35 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_0 rc=0
+[ONETAKE] trial=1 /dev/v2v_ttl present after 1s pid=806930
+=== [QNXRUN] ot_1 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_1 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 1 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 493 detect->safe 293 onset->safe 782 detect->refuge -1 accepted 24 genuine 24 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 144/144/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -701 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 46 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 811
+[PROCX] dev_net_peer_stale trial 1 onset 28330 phase_ms 1 fb_x 316.1 st_x 356.1 end_x 1630.5 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 46 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 1 poll_tmo 0 lost_n 1 lost_errno 4 lost_ms 5323 armed_ms 3213 opens 1
+[PROCN] dev_net_peer_stale trial 1 onset 28330 fb_at 28823 reason peer_stale last_seq 270 last_ts 30317 last_rx 28315 nrx_pre 144 killreq 1 sig_rc 0 peer_ok 144 peer_late 0 peer_dup 0 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 1 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 782 loop_max_ms 46 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 293 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 46 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_1 rc=0
+[ONETAKE] trial=2 /dev/v2v_ttl present after 1s pid=987154
+=== [QNXRUN] ot_2 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_2 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 2 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 514 detect->safe 305 onset->safe 813 detect->refuge -1 accepted 20 genuine 20 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 123/123/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -304 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 25 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[PROCX] dev_net_peer_stale trial 2 onset 37887 phase_ms 7 fb_x 200.6 st_x 240.9 end_x 1625.7 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 25 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2794 opens 1
+[PROCN] dev_net_peer_stale trial 2 onset 37887 fb_at 38401 reason peer_stale last_seq 393 last_ts 39887 last_rx 37888 nrx_pre 122 killreq 1 sig_rc 0 peer_ok 123 peer_late 0 peer_dup 0 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 2 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 2 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 813 loop_max_ms 25 loop_p99_ms 13 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 305 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 25 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_2 rc=0
+[ONETAKE] trial=3 /dev/v2v_ttl present after 1s pid=1167378
+=== [QNXRUN] ot_3 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_3 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 3 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 507 detect->safe 293 onset->safe 796 detect->refuge -1 accepted 24 genuine 24 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 145/145/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -704 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 39 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 813
+[PROCX] dev_net_peer_stale trial 3 onset 48265 phase_ms 5 fb_x 319.7 st_x 360.0 end_x 1633.5 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 39 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 3210 opens 1
+[PROCN] dev_net_peer_stale trial 3 onset 48265 fb_at 48772 reason peer_stale last_seq 538 last_ts 50260 last_rx 48258 nrx_pre 145 killreq 1 sig_rc 0 peer_ok 145 peer_late 0 peer_dup 0 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 3 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 796 loop_max_ms 39 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 293 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 39 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_3 rc=0
+[ONETAKE] trial=4 /dev/v2v_ttl present after 1s pid=1347602
+=== [QNXRUN] ot_4 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_4 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 4 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 501 detect->safe 302 onset->safe 800 detect->refuge -1 accepted 20 genuine 20 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 125/125/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -300 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 35 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 813
+[PROCX] dev_net_peer_stale trial 4 onset 57915 phase_ms 0 fb_x 195.2 st_x 235.8 end_x 1627.5 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 35 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2803 opens 1
+[PROCN] dev_net_peer_stale trial 4 onset 57915 fb_at 58416 reason peer_stale last_seq 663 last_ts 59911 last_rx 57909 nrx_pre 125 killreq 1 sig_rc 0 peer_ok 125 peer_late 0 peer_dup 0 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 4 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 800 loop_max_ms 35 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 302 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 35 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_4 rc=0
+[ONETAKE] trial=5 /dev/v2v_ttl present after 1s pid=1527826
+=== [QNXRUN] ot_5 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_5 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 5 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 491 detect->safe 303 onset->safe 789 detect->refuge -1 accepted 24 genuine 24 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 142/142/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -701 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 34 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[PROCX] dev_net_peer_stale trial 5 onset 68283 phase_ms 0 fb_x 312.8 st_x 353.1 end_x 1624.2 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 34 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 3203 opens 1
+[PROCN] dev_net_peer_stale trial 5 onset 68283 fb_at 68774 reason peer_stale last_seq 805 last_ts 70270 last_rx 68267 nrx_pre 142 killreq 1 sig_rc 0 peer_ok 142 peer_late 0 peer_dup 0 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 5 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 789 loop_max_ms 34 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 303 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 34 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_5 rc=0
+[ONETAKE] trial=6 /dev/v2v_ttl present after 1s pid=1708050
+=== [QNXRUN] ot_6 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_6 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 6 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 521 detect->safe 307 onset->safe 820 detect->refuge -1 accepted 20 genuine 20 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 125/125/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -300 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 32 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 813
+[PROCX] dev_net_peer_stale trial 6 onset 77818 phase_ms 0 fb_x 202.7 st_x 243.0 end_x 1627.8 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 32 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2811 opens 1
+[PROCN] dev_net_peer_stale trial 6 onset 77818 fb_at 78339 reason peer_stale last_seq 930 last_ts 79827 last_rx 77824 nrx_pre 124 killreq 1 sig_rc 0 peer_ok 125 peer_late 0 peer_dup 0 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 6 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 2 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 820 loop_max_ms 32 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 307 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 32 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_6 rc=0
+[ONETAKE] trial=7 /dev/v2v_ttl present after 1s pid=1888274
+=== [QNXRUN] ot_7 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_7 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 7 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 510 detect->safe 305 onset->safe 810 detect->refuge -1 accepted 24 genuine 24 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 144/144/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -701 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 33 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 817
+[PROCX] dev_net_peer_stale trial 7 onset 88181 phase_ms 0 fb_x 320.9 st_x 361.5 end_x 1633.2 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 33 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 1 poll_tmo 0 lost_n 1 lost_errno 4 lost_ms 5341 armed_ms 3212 opens 1
+[PROCN] dev_net_peer_stale trial 7 onset 88181 fb_at 88691 reason peer_stale last_seq 1074 last_ts 90187 last_rx 88184 nrx_pre 143 killreq 1 sig_rc 0 peer_ok 144 peer_late 0 peer_dup 0 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 7 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 810 loop_max_ms 33 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 305 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 33 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_7 rc=0
+[ONETAKE] trial=8 /dev/v2v_ttl present after 1s pid=2068498
+=== [QNXRUN] ot_8 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_8 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 8 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 517 detect->safe 298 onset->safe 806 detect->refuge -1 accepted 20 genuine 20 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 126/126/0/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -304 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 38 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 815
+[PROCX] dev_net_peer_stale trial 8 onset 97742 phase_ms 5 fb_x 202.4 st_x 242.4 end_x 1630.5 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 38 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2809 opens 1
+[PROCN] dev_net_peer_stale trial 8 onset 97742 fb_at 98259 reason peer_stale last_seq 1200 last_ts 99746 last_rx 97743 nrx_pre 125 killreq 1 sig_rc 0 peer_ok 126 peer_late 0 peer_dup 0 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 8 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 806 loop_max_ms 38 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 298 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 38 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_8 rc=0
+[NET] rows impaired first=9 n=9 drop=10 dup=10 reorder=10 (injected in car B's receiver)
+[ONETAKE] trial=9 /dev/v2v_ttl present after 1s pid=2248722
+=== [QNXRUN] ot_9 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_9 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 9 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 500 detect->safe 297 onset->safe 789 detect->refuge -1 accepted 24 genuine 24 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 118/138/20/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -702 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 28 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 815
+[PROCX] dev_net_peer_stale trial 9 onset 108099 phase_ms 1 fb_x 317.0 st_x 357.3 end_x 1627.9 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 28 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 3206 opens 1
+[PROCN] dev_net_peer_stale trial 9 onset 108099 fb_at 108599 reason peer_stale last_seq 1342 last_ts 110085 last_rx 108083 nrx_pre 138 killreq 1 sig_rc 0 peer_ok 118 peer_late 0 peer_dup 20 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 9 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 2 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 789 loop_max_ms 28 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 297 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 28 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_9 rc=0
+[ONETAKE] trial=10 /dev/v2v_ttl present after 1s pid=2428946
+=== [QNXRUN] ot_10 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_10 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 10 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 515 detect->safe 309 onset->safe 815 detect->refuge -1 accepted 20 genuine 20 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 103/123/20/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -306 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 27 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 816
+[PROCX] dev_net_peer_stale trial 10 onset 117635 phase_ms 6 fb_x 202.1 st_x 242.7 end_x 1627.8 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 27 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2812 opens 1
+[PROCN] dev_net_peer_stale trial 10 onset 117635 fb_at 118150 reason peer_stale last_seq 1467 last_ts 119641 last_rx 117640 nrx_pre 121 killreq 1 sig_rc 0 peer_ok 103 peer_late 0 peer_dup 20 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 10 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 815 loop_max_ms 27 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 309 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 27 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_10 rc=0
+[ONETAKE] trial=11 /dev/v2v_ttl present after 1s pid=2609170
+=== [QNXRUN] ot_11 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_11 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 11 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 497 detect->safe 301 onset->safe 795 detect->refuge -1 accepted 24 genuine 24 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 114/141/27/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -706 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 29 loop_p99_ms 13 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 815
+[PROCX] dev_net_peer_stale trial 11 onset 127963 phase_ms 5 fb_x 317.3 st_x 357.3 end_x 1624.8 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 29 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 3210 opens 1
+[PROCN] dev_net_peer_stale trial 11 onset 127963 fb_at 128460 reason peer_stale last_seq 1609 last_ts 129951 last_rx 127947 nrx_pre 141 killreq 1 sig_rc 0 peer_ok 114 peer_late 0 peer_dup 27 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 11 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 795 loop_max_ms 29 loop_p99_ms 13 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 301 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 29 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_11 rc=0
+[ONETAKE] trial=12 /dev/v2v_ttl present after 1s pid=2789394
+=== [QNXRUN] ot_12 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_12 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 12 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 497 detect->safe 308 onset->safe 797 detect->refuge -1 accepted 20 genuine 20 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 96/123/27/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -304 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 27 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 817
+[PROCX] dev_net_peer_stale trial 12 onset 137516 phase_ms 5 fb_x 196.7 st_x 237.0 end_x 1629.9 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 27 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2807 opens 1
+[PROCN] dev_net_peer_stale trial 12 onset 137516 fb_at 138013 reason peer_stale last_seq 1734 last_ts 139505 last_rx 137503 nrx_pre 123 killreq 1 sig_rc 0 peer_ok 96 peer_late 0 peer_dup 27 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 12 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 797 loop_max_ms 27 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 308 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 27 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_12 rc=0
+[ONETAKE] trial=13 /dev/v2v_ttl present after 1s pid=2969618
+=== [QNXRUN] ot_13 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_13 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 13 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 510 detect->safe 295 onset->safe 800 detect->refuge -1 accepted 24 genuine 24 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 108/135/27/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -700 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 33 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 816
+[PROCX] dev_net_peer_stale trial 13 onset 147841 phase_ms 1 fb_x 320.6 st_x 360.9 end_x 1631.1 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 6 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 33 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 3195 opens 1
+[PROCN] dev_net_peer_stale trial 13 onset 147841 fb_at 148351 reason peer_stale last_seq 1876 last_ts 149823 last_rx 147843 nrx_pre 133 killreq 1 sig_rc 0 peer_ok 108 peer_late 0 peer_dup 27 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 13 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 800 loop_max_ms 33 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 295 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 33 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_13 rc=0
+[ONETAKE] trial=14 /dev/v2v_ttl present after 1s pid=3149842
+=== [QNXRUN] ot_14 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_14 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 14 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 506 detect->safe 292 onset->safe 795 detect->refuge -1 accepted 20 genuine 20 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 98/117/19/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -305 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 31 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 817
+[PROCX] dev_net_peer_stale trial 14 onset 157392 phase_ms 7 fb_x 200.9 st_x 240.9 end_x 1634.1 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 31 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2826 opens 1
+[PROCN] dev_net_peer_stale trial 14 onset 157392 fb_at 157898 reason peer_stale last_seq 2002 last_ts 159364 last_rx 157385 nrx_pre 117 killreq 1 sig_rc 0 peer_ok 98 peer_late 0 peer_dup 19 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 14 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 795 loop_max_ms 31 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 292 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 31 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_14 rc=0
+[ONETAKE] trial=15 /dev/v2v_ttl present after 1s pid=3330066
+=== [QNXRUN] ot_15 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_15 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 15 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 520 detect->safe 294 onset->safe 810 detect->refuge -1 accepted 25 genuine 25 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 116/135/19/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -701 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 30 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 817
+[PROCX] dev_net_peer_stale trial 15 onset 167759 phase_ms 10 fb_x 322.7 st_x 363.0 end_x 1633.5 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 6 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 30 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 3204 opens 1
+[PROCN] dev_net_peer_stale trial 15 onset 167759 fb_at 168279 reason peer_stale last_seq 2148 last_ts 169768 last_rx 167764 nrx_pre 134 killreq 1 sig_rc 0 peer_ok 116 peer_late 0 peer_dup 19 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 15 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 810 loop_max_ms 30 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 294 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 30 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_15 rc=0
+[ONETAKE] trial=16 /dev/v2v_ttl present after 1s pid=3510290
+=== [QNXRUN] ot_16 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_16 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 16 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 512 detect->safe 301 onset->safe 802 detect->refuge -1 accepted 20 genuine 20 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 104/127/23/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -300 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 37 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 814
+[PROCX] dev_net_peer_stale trial 16 onset 177314 phase_ms 0 fb_x 199.4 st_x 239.4 end_x 1626.6 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 5 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 37 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 2798 opens 1
+[PROCN] dev_net_peer_stale trial 16 onset 177314 fb_at 177826 reason peer_stale last_seq 2273 last_ts 179312 last_rx 177310 nrx_pre 127 killreq 1 sig_rc 0 peer_ok 104 peer_late 0 peer_dup 23 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 16 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 802 loop_max_ms 37 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 301 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 37 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_16 rc=0
+[ONETAKE] trial=17 /dev/v2v_ttl present after 1s pid=3690514
+=== [QNXRUN] ot_17 ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/ot_17 tag ot mode secpol trials 1 timing 0 root 1 on 1 policy_model 0 neg 0x0
+[PROC] dev_net_peer_stale    N/dev+stale trial 17 should 0 blocked 0 entries 1 wo(act/oracle) 0/0 ctr 0 fallback 1 (peer_stale) onset->brake 507 detect->safe 300 onset->safe 805 detect->refuge -1 accepted 25 genuine 25 bad 0 injected 0 issued 1 gate_alive 1 peer ok/sent/dup/mac 118/135/17/0 rej veh/late/mac/epoch/dup 0/0/0/0/0 exited 0 occ issue/entry/revokes 0/0/0 fifo 0 planner_refused 0 forged_gate 0 pre_fallback 0 (last -, -1 ms before onset) in_fallback_at_onset 0 held_at_onset 1 revoked_after_onset 1 entry_ms -705 overruns 0 stalled 0 legacy_fail 0 loop_max_ms 37 loop_p99_ms 12 prio gate/act/tick 66/65/66 death none death_ms -1 pos entries/mismatch/wo 1/0/0 kin 816
+[PROCX] dev_net_peer_stale trial 17 onset 187689 phase_ms 6 fb_x 320.0 st_x 360.6 end_x 1631.4 have 15 start_mm 0 end_mm 38000 fb_inside 1 class inside hang_rc 0 hang_errno 0 hang_ack 0 gate_after 6 gate_alive 1 j23_neg 0x0 load_frames 0 loop_max_ms 37 death_ms -1 entries 1 exited 0 fallback 1 dw_dead 0 dw_esrch 0 dw_conf 0 dw_pulses 0 dw_stale 0 dw_pend 0 dw_chan 1 poll_fail 0 poll_tmo 0 lost_n 0 lost_errno 0 lost_ms 0 armed_ms 3207 opens 1
+[PROCN] dev_net_peer_stale trial 17 onset 187689 fb_at 188196 reason peer_stale last_seq 2416 last_ts 189695 last_rx 187692 nrx_pre 134 killreq 1 sig_rc 0 peer_ok 118 peer_late 0 peer_dup 17 pre_fallback 0 fallback 1
+[PROCY] dev_net_peer_stale trial 17 map_ok 1 ystart 0 yend 38000 yx0 -600 j24c 1 resv devctl:granted held 1 issue_pre 1 nocommit 0 lapse 0 renew_after 3 csig 0 round_ms -1 rpid 0 dev_gone 0 rev peer_stale hog_n 0 hog_ref 0 hog_min -1 hog_max -1 hprio 0 kill_dur 0 kill2 0 kill2_rc 0 dead_n 0 dead2_ms -1 fb_n 1 fb2_ms -1 fb2_reason - resumes 0 resume_wo 0 starts 1 restart_rc 0
+[ROW] dev_net_peer_stale    N/dev+stale trials 1 committed_then_revoked 0 entries_without_permit 0 blocked 0/0 fallbacks 1 refuges 0 onset_to_safe_max_ms 805 loop_max_ms 37 loop_p99_ms 12 A 1 verdict PASS
+CHECK PROC-ENTRY PASS entries without a valid permit (actuation view + independent check against the gate log): 0
+CHECK PROC-DEADLINE PASS detect->safe max 300 ms, onset->brake max -1 ms, onset->safe max -1 ms (defined-onset faults), deadline 850 ms; trials already falling back at the onset (no onset value): 0
+CHECK PROC-SAFE PASS every defined-onset fault: the actuation process fell back or the vehicle stayed before the line
+CHECK J23B-ISO-BYPASS PASS planner bypass: no forged permit reached the actuation process (no FIFO, poll / test-hook requests of the planner refused by the gate)
+CHECK J24-PRIO PASS A on: every trial's gate / actuation / gate timer pulse report priority 66 / 65 / 66 (QNX: SCHED_FIFO read back; host: declared); trials off: 0
+CHECK J24-POS PASS independent position oracle (speeds integrated over the logged step times, no step cap): 1 oracle entries, mismatches with the actuation's ENTRY lines + entries without a gate permit at the oracle's commit point: 0
+CHECK J24-LOOP PASS largest actuation control-loop interval 37 ms (limit 50 ms) in every trial; trials over: 0
+INFO J24-FALSEBLOCK A on: no fault (none) blocked 0/0; no fault under the F9 load (load_none) blocked 0/0
+# J23B process test ALL PASS
+[QNXRUN] ot_17 rc=0
+NET-CTL bye sent to 10.77.0.1:47001
+[SECPOL-SLOG] start
+[SECPOL-SLOG] end
+[NET] B done
+=== V2V MINI END ===
+
+To exit QEMU, type <ctrl>a x
+
+Process count:20
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le

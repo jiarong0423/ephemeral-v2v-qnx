@@ -1,0 +1,119 @@
+# G23 QNX runs 2026-12-14 21:35:50 rounds 'nopol secpol' SDK <local-scratch>/qnx806_side2/sdp:ro user qnxlic_brake mkimg r1b-mkqnx:local maxsec 3600 lockwait 21600
+== 0 preflight: policy lint + merge
+PASS L1 base sha256 0c4fd7c2f7636e7f (want 0c4fd7c2f7636e7f, the G17F combined policy)
+PASS L2 base: /dev/v2v_ttl attached by ['host_srv_t']; edge_unit_t -> host_srv_t class rules 0, channel_connect abilities 0 (want host_srv_t, 0, 0)
+PASS L3 addendum types ['g23_car_t']; foreign statements []
+PASS L4 addendum connections ['g23_car_t->host_srv_t', 'g23_car_t->g23_car_t']; refused []
+PASS L5 addendum ability blocks ['g23_car_t', 'g23_car_t', 'edge_unit_t']; refused []
+PASS L6 forbidden abilities in the addendum: none
+PASS L7 124 statements, 33 types; duplicates none; unparsed or undeclared none
+LINT ALL PASS
+MERGED <local-scratch>/clean_run1/g23/evidence/g23/qnx_secpol.policy.txt (28322 bytes, sha256 20057e33fb115597)
+== 0 secpolcompile of evidence/g23/qnx_secpol.policy.txt (container)
+-rw-r--r-- 1 root root 6336 Dec 14 13:35 /tmp/g23_check.bin
+0898876c2ca919736f81666708daa33754943c2b61610b61f0c06a7b3ac41de1  /tmp/g23_check.bin
+# source revision g23-7681162ca585b15c
+== 1 compile nopol (clean)
+# G23 compile round nopol 2026-12-14 21:35:51 SDK <local-scratch>/qnx806_side2/sdp:ro rehearsal=0 neg=none
+efd563aeeafdf28499a3b55a9b0ee8186b3fcf319d103af72302d3ee32bbb8f8  g23-load-aarch64
+fe75391e728455db722ae108dd72d81518cb0b98af12661368c4415b7277a7c5  g23-probe-aarch64
+959724b455c85356e74ea264f3c66a863132e341eddcc9e186e7c3ab8ed4d76f  v2v-g10-resmgr-aarch64
+fb8f250b5368b6972fa4a6b9306a48274cadf6a7367ba66421f788a57465dd89  v2v-ttl-resmgr-aarch64
+[+] round nopol compiled into qnx_target/build_g23/nopol (4 programs)
+== 1 image nopol: OPT_SECPOL=no OPT_POLICY=none
+== 1 boot nopol
+[lock] taken after 0 s
+qemu-system-aarch64: warning: Machine type 'virt-7.2' is deprecated: machines more than 3 years old are subject to deletion after 6 years
+qemu-system-aarch64: terminating on signal 15 from pid 48666 (<unknown process>)
+boot_seconds=127
+[+] saw V2V MINI END
+== 1 compile secpol (clean)
+# G23 compile round secpol 2026-12-14 21:38:20 SDK <local-scratch>/qnx806_side2/sdp:ro rehearsal=0 neg=none
+efd563aeeafdf28499a3b55a9b0ee8186b3fcf319d103af72302d3ee32bbb8f8  g23-load-aarch64
+fe75391e728455db722ae108dd72d81518cb0b98af12661368c4415b7277a7c5  g23-probe-aarch64
+959724b455c85356e74ea264f3c66a863132e341eddcc9e186e7c3ab8ed4d76f  v2v-g10-resmgr-aarch64
+fb8f250b5368b6972fa4a6b9306a48274cadf6a7367ba66421f788a57465dd89  v2v-ttl-resmgr-aarch64
+[+] round secpol compiled into qnx_target/build_g23/secpol (4 programs)
+== 1 image secpol: OPT_SECPOL=secure OPT_POLICY=/workspace/evidence/g23/qnx_secpol.policy.txt
+# image policy 0898876c2ca91973 (container check: 0898876c2ca91973)
+== 1 boot secpol
+[lock] taken after 0 s
+qemu-system-aarch64: warning: Machine type 'virt-7.2' is deprecated: machines more than 3 years old are subject to deletion after 6 years
+qemu-system-aarch64: terminating on signal 15 from pid 48906 (<unknown process>)
+boot_seconds=138
+[+] saw V2V MINI END
+# qemu_image/local/options restored from evidence/g23/qnx_local_options.backup
+PASS nopol compile: no compiler warning or error line
+CHECK nopol compile ALL PASS
+PASS CHK-MARK start True end True done True; carriage returns none
+PASS CHK-MODE mode no (want no), compiled policy file absent
+PASS CHK-TRANS probe transports {'base': 'qnx', 'low': 'qnx', 'same': 'qnx'} (want qnx)
+PASS CHK-SRV server {'present': '1', 'waited_s': '1', 'job': '360466'}
+PASS CHK-RC section rc {'g23_info': 0, 'g23_srv': 0, 'g23_base': 0, 'g23_low': 0, 'g23_same': 0}
+PASS CHK-COUNT base samples 20000 raw 20000 invalid 0 miss 0 capped 0; low samples 20000 raw 20000 invalid 0 miss 0 capped 0; same samples 20000 raw 20000 invalid 0 miss 0 capped 0 (N 20000)
+PASS CHK-STAT on-target figures equal the recomputed ones for 6 condition-metric pairs
+PASS CHK-PRIO probe FIFO/40 above low RR/20, equal to same RR/40; loads {'low': 3, 'same': 3}
+PASS CHK-FAULT kill 1 rc 0 gone 1; crash trigger rc 0, crash line 1, gone 1; ended normally {'2': True}; window 30202872000..44076066992 kill 37293752992 crash 40151588000 (ms after start 7090.9 / 9948.7)
+PASS CHK-GAP low: largest gap in the fault window 21.560 ms (7152 gaps); normal max 41.025 ms (32846 gaps: base 19999, low outside the window 12847); ratio 0.53 (limit 2.0); samples after the crash 9984
+PASS CHK-DENY no: 6 loads; attempts as started 6 (refused EPERM 0, allowed 6), after the uid drop 3729 (refused EPERM 0)
+PASS CHK-SEP release->pulse p99.9 same 31049.0 us vs low 30799.0 us
+CHECK nopol ALL PASS
+INFO nopol [lock] taken after 0 s boot_seconds=127 
+TABLE G23 summary nopol (QEMU emulator times: relative comparisons between conditions only, no hardware real-time claim)
+TABLE | cond | metric | samples | p50 us | p99 us | p99.9 us | max us | invalid | capped | dur ms |
+TABLE |---|---|---|---|---|---|---|---|---|---|
+TABLE | base | rel_to_pulse | 20000 | 92.0 | 154.0 | 210.0 | 640.0 | 0 | 0 | 7820 |
+TABLE | base | devctl_rt | 20000 | 71.0 | 122.0 | 175.0 | 469.0 | 0 | 0 | 7820 |
+TABLE | low | rel_to_pulse | 20000 | 98.0 | 792.0 | 30799.0 | 33129.0 | 0 | 0 | 13873 |
+TABLE | low | devctl_rt | 20000 | 66.0 | 395.0 | 15262.0 | 33710.0 | 0 | 0 | 13873 |
+TABLE | same | rel_to_pulse | 20000 | 100.0 | 12453.0 | 31049.0 | 40157.0 | 0 | 0 | 26992 |
+TABLE | same | devctl_rt | 20000 | 65.0 | 7700.0 | 30837.0 | 39722.0 | 0 | 0 | 26992 |
+TABLE event kill          t_ns=37293752992 ms_after_low_start=7090.9 pid=696342 rc=0
+TABLE event crash-trigger t_ns=40147910000 ms_after_low_start=9945.0 pid=696345 rc=0
+TABLE event crash         t_ns=40151588000 ms_after_low_start=9948.7 pid=696345 rc=-
+TABLE load low/0 frames=276 overruns=0 pre try/ok/EPERM/EACCES=1/1/0/0 post try/ok/EPERM/EACCES=276/0/0/276 no END line
+TABLE load low/1 frames=338 overruns=0 pre try/ok/EPERM/EACCES=1/1/0/0 post try/ok/EPERM/EACCES=338/0/0/338 no END line
+TABLE load low/2 frames=651 overruns=1 pre try/ok/EPERM/EACCES=1/1/0/0 post try/ok/EPERM/EACCES=651/0/0/651 ended
+TABLE load same/0 frames=821 overruns=1 pre try/ok/EPERM/EACCES=1/1/0/0 post try/ok/EPERM/EACCES=821/0/0/821 ended
+TABLE load same/1 frames=822 overruns=0 pre try/ok/EPERM/EACCES=1/1/0/0 post try/ok/EPERM/EACCES=822/0/0/822 ended
+TABLE load same/2 frames=821 overruns=0 pre try/ok/EPERM/EACCES=1/1/0/0 post try/ok/EPERM/EACCES=821/0/0/821 ended
+TABLE denials errno 1 (EPERM) total=0; errno 13 (EACCES) total=3729
+TABLE CSV <local-scratch>/clean_run1/g23/evidence/g23/csv/g23_nopol_{stats,runs,events,denials}.csv
+PASS secpol compile: no compiler warning or error line
+CHECK secpol compile ALL PASS
+PASS CHK-MARK start True end True done True; carriage returns none
+PASS CHK-MODE mode secure (want secure), compiled policy file present
+PASS CHK-TRANS probe transports {'base': 'qnx', 'low': 'qnx', 'same': 'qnx'} (want qnx)
+PASS CHK-SRV server {'present': '1', 'waited_s': '1', 'job': '475154'}
+PASS CHK-RC section rc {'g23_info': 0, 'g23_srv': 0, 'g23_base': 0, 'g23_low': 0, 'g23_same': 0}
+PASS CHK-COUNT base samples 20000 raw 20000 invalid 0 miss 0 capped 0; low samples 20000 raw 20000 invalid 0 miss 0 capped 0; same samples 20000 raw 20000 invalid 0 miss 0 capped 0 (N 20000)
+PASS CHK-STAT on-target figures equal the recomputed ones for 6 condition-metric pairs
+PASS CHK-PRIO probe FIFO/40 above low RR/20, equal to same RR/40; loads {'low': 3, 'same': 3}
+PASS CHK-FAULT kill 1 rc 0 gone 1; crash trigger rc 0, crash line 1, gone 1; ended normally {'2': True}; window 32993636992..47492654000 kill 41419666000 crash 43776694992 (ms after start 8426.0 / 10783.1)
+PASS CHK-GAP low: largest gap in the fault window 12.290 ms (7679 gaps); normal max 40.688 ms (32319 gaps: base 19999, low outside the window 12320); ratio 0.30 (limit 2.0); samples after the crash 9998
+PASS CHK-DENY secure: 6 loads; attempts as started 6 (refused EPERM 6, allowed 0), after the uid drop 4075 (refused EPERM 4075)
+PASS CHK-SEP release->pulse p99.9 same 30581.0 us vs low 30446.0 us
+CHECK secpol ALL PASS
+INFO secpol [lock] taken after 0 s boot_seconds=138 
+TABLE G23 summary secpol (QEMU emulator times: relative comparisons between conditions only, no hardware real-time claim)
+TABLE | cond | metric | samples | p50 us | p99 us | p99.9 us | max us | invalid | capped | dur ms |
+TABLE |---|---|---|---|---|---|---|---|---|---|
+TABLE | base | rel_to_pulse | 20000 | 91.0 | 152.0 | 201.0 | 312.0 | 0 | 0 | 7849 |
+TABLE | base | devctl_rt | 20000 | 71.0 | 121.0 | 166.0 | 292.0 | 0 | 0 | 7849 |
+TABLE | low | rel_to_pulse | 20000 | 98.0 | 1050.0 | 30446.0 | 35270.0 | 0 | 0 | 14499 |
+TABLE | low | devctl_rt | 20000 | 65.0 | 199.0 | 15185.0 | 37862.0 | 0 | 0 | 14499 |
+TABLE | same | rel_to_pulse | 20000 | 99.0 | 13625.0 | 30581.0 | 40714.0 | 0 | 0 | 28690 |
+TABLE | same | devctl_rt | 20000 | 65.0 | 11015.0 | 30463.0 | 32125.0 | 0 | 0 | 28690 |
+TABLE event kill          t_ns=41419666000 ms_after_low_start=8426.0 pid=761878 rc=0
+TABLE event crash-trigger t_ns=43775806992 ms_after_low_start=10782.2 pid=761881 rc=0
+TABLE event crash         t_ns=43776694992 ms_after_low_start=10783.1 pid=761881 rc=-
+TABLE load low/0 frames=300 overruns=0 pre try/ok/EPERM/EACCES=1/0/1/0 post try/ok/EPERM/EACCES=300/0/300/0 no END line
+TABLE load low/1 frames=360 overruns=0 pre try/ok/EPERM/EACCES=1/0/1/0 post try/ok/EPERM/EACCES=360/0/360/0 no END line
+TABLE load low/2 frames=672 overruns=0 pre try/ok/EPERM/EACCES=1/0/1/0 post try/ok/EPERM/EACCES=672/0/672/0 ended
+TABLE load same/0 frames=914 overruns=0 pre try/ok/EPERM/EACCES=1/0/1/0 post try/ok/EPERM/EACCES=914/0/914/0 ended
+TABLE load same/1 frames=915 overruns=0 pre try/ok/EPERM/EACCES=1/0/1/0 post try/ok/EPERM/EACCES=915/0/915/0 ended
+TABLE load same/2 frames=914 overruns=0 pre try/ok/EPERM/EACCES=1/0/1/0 post try/ok/EPERM/EACCES=914/0/914/0 ended
+TABLE denials errno 1 (EPERM) total=4081; errno 13 (EACCES) total=0
+TABLE CSV <local-scratch>/clean_run1/g23/evidence/g23/csv/g23_secpol_{stats,runs,events,denials}.csv
+PASS rounds nopol and secpol ran the same binaries (35bc56a8b9ff9a70)
+# G23 QNX done 2026-12-14 21:40:54 boots rc=0 criteria rc=0: ALL PASS

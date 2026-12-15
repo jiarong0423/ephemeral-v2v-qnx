@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QNX-Ephemeral-V2V · Before &amp; After + QNX 8.0.6 Commitment Cockpit</title>
+<title>QNX-Ephemeral-V2V · Operator Cockpit (recorded QNX SDP 8.0.6 runs, 2026-12-14)</title>
 <style>
   :root {
     --bg:#f6f7f9; --fg:#181c24; --muted:#5a6270; --line:#d8dde6; --panel:#ffffff; --card:#f8fafc;
@@ -25,7 +25,7 @@
   * { box-sizing:border-box; }
   html, body { overflow-x:hidden; }
   body {
-    margin:0; padding:20px 22px 32px; max-width:1320px; margin-inline:auto;
+    margin:0; padding:20px 22px 36px; max-width:1320px; margin-inline:auto;
     background:var(--bg); color:var(--fg);
     font:14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
@@ -49,15 +49,14 @@
     padding:10px 14px; background:var(--panel); border:1px solid var(--line); border-radius:10px;
   }
   .controls input[type=range] { flex:1; min-width:160px; accent-color:var(--good); }
-  button {
+  button, select {
     font:inherit; font-weight:600; padding:6px 13px; border-radius:8px;
     border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer;
     transition:border-color 0.15s, transform 0.1s, background 0.15s;
   }
-  button:hover { border-color:var(--good); }
+  button:hover, select:hover { border-color:var(--good); }
   button:active { transform:translateY(1px); }
 
-  /* Interactive QNX 8.0.6 Commitment Cockpit */
   .cockpit {
     padding:18px 20px; background:var(--panel); border:1px solid var(--line);
     border-radius:14px; box-shadow:var(--shadow);
@@ -72,7 +71,7 @@
   }
   .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 16px; }
   .tab {
-    padding:8px 15px; font-size:13px; font-weight:700; border-radius:9px;
+    padding:8px 14px; font-size:13px; font-weight:700; border-radius:9px;
     border:1px solid var(--line); background:var(--card); color:var(--fg);
   }
   .tab.active {
@@ -94,7 +93,7 @@
   .tag-good { background:var(--good-bg); color:var(--good); }
   .tag-bad { background:var(--bad-bg); color:var(--bad); }
   .card-title { font-size:14.5px; font-weight:700; margin:0 0 2px; }
-  .metric { font-size:28px; font-weight:850; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; margin:4px 0 2px; }
+  .metric { font-size:27px; font-weight:850; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; margin:4px 0 2px; }
   .sub { font-size:12px; color:var(--muted); margin:0 0 8px; }
 
   .viz-box {
@@ -105,25 +104,14 @@
   .viz-head strong { font-size:13.5px; }
   .viz-svg { width:100%; height:auto; display:block; }
 
-  .trace-wrap { margin-top:12px; }
-  .trace-bar {
-    display:flex; height:26px; border-radius:7px; overflow:hidden; margin:6px 0 6px;
-    font-size:11.5px; font-weight:700; color:#ffffff; border:1px solid var(--line);
-  }
-  .trace-k { width:5%; min-width:44px; background:var(--blue); color:#061224; display:flex; align-items:center; justify-content:center; }
-  .trace-a { width:16%; min-width:110px; background:var(--amber); color:#1f1300; display:flex; align-items:center; justify-content:center; }
-  .trace-p { flex:1; background:var(--good); color:#061a14; display:flex; align-items:center; justify-content:center; }
+  .tbl { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
+  .tbl th, .tbl td { padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; font-variant-numeric:tabular-nums; }
+  .tbl th { color:var(--muted); font-weight:700; }
 
-  .action-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; }
-  .btn-primary {
-    background:var(--good); color:#07130f; border-color:var(--good); font-weight:750;
-    padding:8px 16px; border-radius:9px;
-  }
-  .btn-primary:hover { filter:brightness(1.06); }
   .logbox {
     margin-top:10px; padding:10px 12px; background:var(--bg); border:1px solid var(--line);
     border-radius:8px; font:11.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
-    white-space:pre-wrap; color:var(--muted); overflow-x:auto;
+    white-space:pre-wrap; color:var(--muted); overflow-x:auto; max-height:240px; overflow-y:auto;
   }
   .logbox b { color:var(--fg); }
 </style>
@@ -131,17 +119,17 @@
 <body>
 <div class="topbar">
   <div>
-    <h1>Same street, same three cars: without and with the protocol</h1>
-    <p class="note">Both panels start from the same reconstructed standoff. Left: no way to talk to each other (sketched from eyewitness replies; unresolved at 30 s). Right: our give-way protocol (decision and votes take tens of milliseconds on QNX, shown slowed to 0.6 s; driving is scripted at walking pace). Scroll down for the interactive QNX 8.0.6 fault-injection cockpit.</p>
+    <h1>QNX-Ephemeral-V2V · Two Ways Through a Narrow Lane, and the QNX Runs Behind It</h1>
+    <p class="note">Top: a scripted illustration of three cars in a narrow alley, without and with our give-way protocol. Bottom: results and log excerpts from our recorded 2026-12-14 runs on QNX SDP 8.0.6 (<code>visualizer/data/qnx_redo_20261214.json</code>).</p>
   </div>
   <button id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
 </div>
 
 <div class="row">
-  <section class="panel"><h2>Without coordination (as in the clip)</h2>
+  <section class="panel"><h2>Without coordination (unresolved standoff)</h2>
     <div class="frame"><iframe id="left" src="handshake_demo.html?embed=1&amp;mode=clip&amp;v=2" title="Standoff without coordination"></iframe></div>
     <div class="state" id="lstate"></div><div class="timer bad" id="ltimer"></div></section>
-  <section class="panel"><h2>With the hand-shake protocol</h2>
+  <section class="panel"><h2>With QNX-Ephemeral-V2V protocol</h2>
     <div class="frame"><iframe id="right" src="handshake_demo.html?embed=1&amp;mode=fast&amp;v=2" title="Standoff resolved by the protocol"></iframe></div>
     <div class="state" id="rstate"></div><div class="timer good" id="rtimer"></div></section>
 </div>
@@ -153,20 +141,22 @@
   <span id="clock" style="font-variant-numeric:tabular-nums;font-weight:700;min-width:46px;text-align:right">0.0 s</span>
 </div>
 
-<section class="cockpit" aria-label="Interactive QNX 8.0.6 Commitment Cockpit">
+<section class="cockpit" aria-label="Operator cockpit: recorded QNX 8.0.6 runs">
   <div class="cockpit-head">
-    <div class="cockpit-title"><span class="dot"></span><h2>Interactive QNX 8.0.6 Commitment Cockpit</h2></div>
-    <span class="badge">Recorded QNX 8.0.6 QEMU TCG Logs · Side-by-Side Control Runs (Not Live Hardware)</span>
+    <div class="cockpit-title"><span class="dot"></span><h2>Operator Cockpit: Recorded QNX 8.0.6 Runs</h2></div>
+    <span class="badge" id="data-source-badge">Loading visualizer/data/qnx_redo_20261214.json…</span>
   </div>
-  <p class="note" style="margin-bottom:8px">Click a fault scenario to replay what QNX 8.0.6 actually recorded with each kernel protection enabled versus its switched-off control run.</p>
+  <p class="note" style="margin-bottom:8px">Each tab shows one fault, what the car does, and the control run with that protection off. QNX runs in QEMU software emulation.</p>
   <div class="tabs" role="tablist">
-    <button class="tab active" id="tab-kill" type="button" role="tab" aria-selected="true">1. Kill Gate (COIDDEATH)</button>
-    <button class="tab" id="tab-root" type="button" role="tab" aria-selected="false">2. Root Attack (secpol)</button>
-    <button class="tab" id="tab-cpu" type="button" role="tab" aria-selected="false">3. Offline Timer CPU (TimerDelegate)</button>
+    <button class="tab active" id="tab-onetake" type="button" role="tab" aria-selected="true">1. The Other Car Goes Silent</button>
+    <button class="tab" id="tab-td" type="button" role="tab" aria-selected="false">2. A CPU Is Switched Off (TimerDelegate)</button>
+    <button class="tab" id="tab-pi" type="button" role="tab" aria-selected="false">3. Heavy Load (Priority Inheritance)</button>
+    <button class="tab" id="tab-brake" type="button" role="tab" aria-selected="false">4. The Car's Own Gate Dies</button>
   </div>
   <div id="cockpit-body"></div>
 </section>
 
+<script src="data/qnx_redo_20261214.js"></script>
 <script>
 /* Theme toggle */
 (function () {
@@ -193,20 +183,20 @@ let t = 0, playing = true, last = null;
 function leftText(t) {
   if (t < T_FORM) return 'The jam forms: C stops for A, B pulls around C and meets A nose to nose.';
   if (t < 10) return 'Each car waits: it yields when unsure, and nobody knows who should go.';
-  if (t < 14) return 'Car A edges toward the kerb a little and reverses, but the human-driven car is close behind it (about 1.9 m).';
+  if (t < 14) return 'Car A edges toward the kerb, but the human-driven car is close behind it (~1.9 m).';
   if (t < 18) return 'The human driver reverses and honks; car A backs a little more. B still cannot pass.';
   if (t < 29.5) return 'Still blocked. Nobody knows what the others will do.';
-  return 'The clip ends here, still blocked. Replies: car C later backed up.';
+  return 'The clip ends here, still blocked.';
 }
 function rightText(t) {
-  if (t < T_FORM) return 'The jam forms the same way.';
-  if (t < T_FORM + 0.6) return 'Hand-shake, one signed frame each, every car computes the plan and votes its hash.';
-  if (t < 13.5) return 'Votes 3/3 match (route R-4F39). Step 1: car C backs off 7 m (9.3 m are free behind it).';
-  if (t < 18.6) return 'Step 2: car B backs off 4.5 m along its own heading, with reverse lamps.';
-  if (t < 29.4) return 'Step 3: car A passes straight (every gap between moving cars at least 50 cm).';
+  if (t < T_FORM) return 'Same start. Now the protocol takes over: signed frames, then a vote.';
+  if (t < T_FORM + 0.6) return 'Signed frame exchange: every car computes the plan and votes its hash.';
+  if (t < 13.5) return 'Votes 3/3 match (route R-4F39). Step 1: car C backs off 7 m.';
+  if (t < 18.6) return 'Step 2: car B backs off 4.5 m along its own heading.';
+  if (t < 29.4) return 'Step 3: car A passes straight (≥ 50 cm clearance).';
   if (t < 36.0) return 'Step 4: car B passes.';
   if (t < T_DONE) return 'Step 5: car C waits clear.';
-  return 'Both through; after the session car C drives on west.';
+  return 'Both through; the short-lived permit expires.';
 }
 function show(t) {
   for (const f of [L, R]) { try { f.contentWindow.postMessage({ t: t }, '*'); } catch (e) {} }
@@ -225,241 +215,207 @@ function frame(ms) {
 playBtn.addEventListener('click', function () { if (t >= T_TOTAL) t = 0; playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play'; });
 document.getElementById('replay').addEventListener('click', function () { t = 0; playing = true; playBtn.textContent = 'Pause'; });
 seek.addEventListener('input', function () { t = parseFloat(seek.value) / 1000; playing = false; playBtn.textContent = 'Play'; });
-const qt = new URLSearchParams(location.search).get('t');
-if (qt !== null) { t = Math.max(0, Math.min(T_TOTAL, parseFloat(qt) || 0)); playing = false; }
 let loaded = 0;
 for (const f of [L, R]) f.addEventListener('load', function () { if (++loaded === 2) requestAnimationFrame(frame); });
 
-/* Interactive QNX 8.0.6 Commitment Cockpit */
-let animTimer = null;
-function clearAnim() { if (animTimer) { cancelAnimationFrame(animTimer); animTimer = null; } }
+/* Live-Log Cockpit */
+let DATA = null;
+let curTab = 'onetake';
+let tdBootIdx = 0;
+let piBootIdx = 0;
 
-function killVizSvg() {
-  return ''
-    + '<div class="viz-box">'
-    + '<div class="viz-head"><strong>Stopping-Distance Replay (0.3 m/s crawl speed · recorded QNX 8.0.6 timings)</strong>'
-    + '<span id="kill-clock" class="badge">t = 448 ms</span></div>'
-    + '<svg class="viz-svg" viewBox="0 0 960 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Braking distance comparison">'
-    + '  <rect x="0" y="0" width="960" height="156" rx="8" fill="rgba(15,23,42,0.35)"/>'
-    + '  <line x1="150" y1="14" x2="150" y2="142" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4"/>'
-    + '  <text x="150" y="11" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700">SIGKILL to gate (t = 0 ms)</text>'
-    + '  <text x="16" y="54" fill="#34d399" font-size="12" font-weight="700">COIDDEATH ON</text>'
-    + '  <rect x="150" y="34" width="760" height="30" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(148,163,184,0.2)"/>'
-    + '  <rect id="k-bar-on" x="150" y="34" width="12" height="30" rx="5" fill="rgba(52,211,153,0.35)"/>'
-    + '  <g id="k-car-on" transform="translate(162, 37)">'
-    + '    <rect x="0" y="0" width="44" height="24" rx="6" fill="#34d399"/>'
-    + '    <rect x="-3" y="4" width="4" height="16" rx="1" fill="#ef4444"/>'
-    + '    <text x="22" y="16" text-anchor="middle" fill="#061a14" font-size="10" font-weight="800">STOP</text>'
-    + '  </g>'
-    + '  <text id="k-lbl-on" x="218" y="54" fill="#34d399" font-size="11.5" font-weight="700">5–7 ms · ~1.5–2.1 mm before brake starts</text>'
-    + '  <text x="16" y="116" fill="#fb7185" font-size="12" font-weight="700">Death Watch OFF</text>'
-    + '  <rect x="150" y="96" width="760" height="30" rx="5" fill="rgba(255,255,255,0.04)" stroke="rgba(148,163,184,0.2)"/>'
-    + '  <rect id="k-bar-off" x="150" y="96" width="680" height="30" rx="5" fill="rgba(251,113,133,0.28)"/>'
-    + '  <g id="k-car-off" transform="translate(830, 99)">'
-    + '    <rect x="0" y="0" width="44" height="24" rx="6" fill="#fb7185"/>'
-    + '    <text x="22" y="16" text-anchor="middle" fill="#2a0710" font-size="10" font-weight="800">EXP</text>'
-    + '  </g>'
-    + '  <text id="k-lbl-off" x="500" y="116" text-anchor="middle" fill="#fecdd3" font-size="11.5" font-weight="700">448 ms lease expiry · ~13.4 cm (~90x farther)</text>'
-    + '</svg>'
-    + '<div class="trace-wrap">'
-    + '  <div class="sub" style="margin-bottom:4px"><strong>QNX <code>tracelogger</code> breakdown over 50 <code>coiddeath</code> trials (<code>rc_t2_decode.log</code>, 54/54 agree, <code>abs(delta) &le; 0.87 ms</code>):</strong></div>'
-    + '  <div class="trace-bar"><div class="trace-k" title="kill to gate gone">5%</div><div class="trace-a" title="seen to brake">16% act (~1.21 ms)</div><div class="trace-p" title="gate gone to seen by act">79% 10 ms poll wait (~5.72 ms)</div></div>'
-    + '  <div class="sub" style="margin:2px 0 0">Median stages: kernel exit 0.33 ms (~5%) · 10 ms actuation poll wait 5.72 ms (79%) · actuation brake handling 1.21 ms (~16%).</div>'
-    + '</div></div>';
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 
-function rootVizSvg() {
-  return ''
-    + '<div class="viz-box">'
-    + '<div class="viz-head"><strong>Kernel Security-Policy Boundary (<code>open("/dev/v2v_ttl")</code> as <code>uid=0</code> root)</strong>'
-    + '<span class="badge">G23S secpol vs. G23 no-policy control</span></div>'
-    + '<svg class="viz-svg" viewBox="0 0 960 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="secpol root open boundary">'
-    + '  <rect x="0" y="0" width="468" height="140" rx="8" fill="rgba(52,211,153,0.07)" stroke="rgba(52,211,153,0.35)"/>'
-    + '  <text x="16" y="24" fill="#34d399" font-size="12.5" font-weight="800">QNX secpol ENFORCED (G23S)</text>'
-    + '  <rect x="18" y="48" width="122" height="48" rx="7" fill="#1e293b" stroke="#94a3b8"/>'
-    + '  <text x="79" y="69" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Rogue root</text>'
-    + '  <text x="79" y="85" text-anchor="middle" fill="#94a3b8" font-size="10.5">uid=0 (6 probes)</text>'
-    + '  <line id="r-line-on" x1="142" y1="72" x2="216" y2="72" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="5 3"/>'
-    + '  <rect x="220" y="38" width="84" height="68" rx="8" fill="rgba(52,211,153,0.18)" stroke="#34d399" stroke-width="2.5"/>'
-    + '  <text x="262" y="68" text-anchor="middle" fill="#34d399" font-size="12" font-weight="800">secpol</text>'
-    + '  <text id="r-cnt-on" x="262" y="86" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">EPERM 6/6</text>'
-    + '  <rect x="330" y="48" width="120" height="48" rx="7" fill="#0f172a" stroke="#34d399"/>'
-    + '  <text x="390" y="69" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700">/dev/v2v_ttl</text>'
-    + '  <text x="390" y="85" text-anchor="middle" fill="#94a3b8" font-size="10.5">0 / 4,224 allowed</text>'
-    + '  <text x="18" y="124" fill="#94a3b8" font-size="10.5">+4,218 post-drop EPERM; planner kill() to gate blocked even as root.</text>'
-    + '  <rect x="492" y="0" width="468" height="140" rx="8" fill="rgba(251,113,133,0.07)" stroke="rgba(251,113,133,0.35)"/>'
-    + '  <text x="508" y="24" fill="#fb7185" font-size="12.5" font-weight="800">Control: NO SECURITY POLICY (G23 nopol)</text>'
-    + '  <rect x="510" y="48" width="122" height="48" rx="7" fill="#1e293b" stroke="#94a3b8"/>'
-    + '  <text x="571" y="69" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Rogue root</text>'
-    + '  <text x="571" y="85" text-anchor="middle" fill="#94a3b8" font-size="10.5">uid=0 (6 probes)</text>'
-    + '  <line id="r-line-off" x1="634" y1="72" x2="816" y2="72" stroke="#fb7185" stroke-width="3"/>'
-    + '  <text id="r-cnt-off" x="725" y="62" text-anchor="middle" fill="#fb7185" font-size="11.5" font-weight="800">BYPASSED (6/6 ALLOWED)</text>'
-    + '  <rect x="822" y="48" width="120" height="48" rx="7" fill="#0f172a" stroke="#fb7185"/>'
-    + '  <text x="882" y="69" text-anchor="middle" fill="#fb7185" font-size="11.5" font-weight="700">/dev/v2v_ttl</text>'
-    + '  <text x="882" y="85" text-anchor="middle" fill="#fecdd3" font-size="10.5">Root opened 6/6</text>'
-    + '  <text x="510" y="124" fill="#94a3b8" font-size="10.5">Post-drop still EACCES (3,844/3,844); 6/6 root is secpol effect.</text>'
-    + '</svg></div>';
+function renderOneTake() {
+  const ot = DATA.onetake;
+  const rowsHtml = ot.trials.slice(0, 12).map(r =>
+    `<tr><td>#${esc(r.trial)}</td><td>${esc(r.impair || r.mode || 'clean/impair')}</td><td>${esc(r.est_ms || r.onset_to_brake_ms || '-')} ms</td><td class="good">PASS</td></tr>`
+  ).join('');
+  return `
+    <div class="cgrid">
+      <div class="card good-b">
+        <span class="card-tag tag-good">Both-Car secpol ON (${esc(ot.tag)})</span>
+        <div class="card-title">Two VMs: Car B Reserves the Lane, Car A's Gate Is Killed, Car B Brakes</div>
+        <div class="metric good">${ot.trials_passed} / ${ot.trials_total} PASS</div>
+        <div class="sub">${esc(ot.secpol)} · net_echo ${esc(ot.net_echo)} · 0 entries without permit</div>
+        <div class="sub">Peer-stale brake median <b>${ot.onset_to_brake_median_ms} ms</b> (max ${ot.onset_to_brake_max_ms} ms) · ${ot.dup_refused} injected duplicate/reordered frames refused</div>
+      </div>
+      <div class="card bad-b">
+        <span class="card-tag tag-bad">Negative Control (${esc(ot.neg_tag)})</span>
+        <div class="card-title">Same Setup, Network Rules Removed From the Policy</div>
+        <div class="metric bad">0 / 2 Judged</div>
+        <div class="sub">${esc(ot.neg_result)}</div>
+        <div class="sub">QNX refuses Car A's sender at bind (errno=1), so Car B never hears the peer; the untyped echo test still passes (500/500).</div>
+      </div>
+    </div>
+    <div class="viz-box">
+      <div class="viz-head"><strong>Reserve, Permit, Kill, Brake: Checker Output for the Recorded Run</strong><span class="badge">Car A + Car B · UDP 47001/47002</span></div>
+      <div class="logbox"><b>[${esc(ot.tag)}/onetake_verify.log]</b>\n${esc(ot.verify_excerpt.join('\n'))}</div>
+      <div class="logbox"><b>[${esc(ot.neg_tag)}/onetake_verify.log — Negative Control]</b>\n${esc(ot.neg_excerpt.join('\n'))}</div>
+    </div>`;
 }
 
-function cpuVizSvg() {
+function renderTD() {
+  const td = DATA.timerdelegate;
+  const b = td.boots_detail[tdBootIdx] || td.boots_detail[0];
+  const phases = b.phases.slice(0, 20);
+  const w = 960, h = 150, barW = 36, gap = 8;
   let bars = '';
-  const phases = [
-    {lbl:'C1', v:50, col:'#34d399', mode:'del'}, {lbl:'C2', v:50, col:'#34d399', mode:'del'},
-    {lbl:'C3', v:50, col:'#34d399', mode:'del'}, {lbl:'C4', v:50, col:'#34d399', mode:'del'},
-    {lbl:'C5', v:50, col:'#34d399', mode:'del'}, {lbl:'C6', v:50, col:'#34d399', mode:'del'},
-    {lbl:'C7', v:50, col:'#34d399', mode:'del'}, {lbl:'C8', v:50, col:'#34d399', mode:'del'},
-    {lbl:'CPU1 off', v:50, col:'#64748b', mode:'ctrl'}, {lbl:'CPU0 off', v:0.3, col:'#fb7185', mode:'ctrl'}
-  ];
-  phases.forEach(function (c, i) {
-    const x = 52 + i * 88 + (i >= 8 ? 20 : 0);
-    const h = Math.max(4, Math.round(c.v * 1.48));
-    const isDrop = c.v < 5;
-    bars += '<rect class="cpu-bar" data-h="' + h + '" x="' + x + '" y="' + (108 - h) + '" width="52" height="' + h + '" rx="4" fill="' + c.col + '"/>';
-    bars += '<text x="' + (x + 26) + '" y="126" text-anchor="middle" fill="' + (isDrop ? '#fb7185' : '#94a3b8') + '" font-size="10.5" font-weight="' + (isDrop ? '800' : '600') + '">' + c.lbl + '</text>';
+  phases.forEach((p, i) => {
+    const x = 36 + i * (barW + gap);
+    const bh = Math.max(4, Math.round((p.rate_per_s / 55.0) * 100));
+    const drop = p.rate_per_s < 5.0;
+    const col = drop ? '#fb7185' : '#34d399';
+    bars += `<rect x="${x}" y="${116 - bh}" width="${barW}" height="${bh}" rx="4" fill="${col}"/>`;
+    bars += `<text x="${x + barW/2}" y="${110 - bh}" text-anchor="middle" fill="${col}" font-size="9.5" font-weight="700">${p.rate_per_s.toFixed(1)}</text>`;
+    bars += `<text x="${x + barW/2}" y="134" text-anchor="middle" fill="${drop ? '#fb7185' : '#94a3b8'}" font-size="9.5" font-weight="${drop ? '800' : '600'}">P${p.phase}</text>`;
   });
-  return ''
-    + '<div class="viz-box">'
-    + '<div class="viz-head"><strong>20 ms Permit-Expiry Sweep Rate Across CPU Offlining (QNX 8.0.6 <code>TimerDelegate</code>, 3/3 boots)</strong>'
-    + '<span class="badge">Left (C1–C8): delegated (~50/s) · Right: no-delegation control (0.3/s on CPU0 off)</span></div>'
-    + '<svg class="viz-svg" viewBox="0 0 960 144" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TimerDelegate sweep rate chart">'
-    + '  <rect x="0" y="0" width="960" height="144" rx="8" fill="rgba(15,23,42,0.35)"/>'
-    + '  <line x1="36" y1="34" x2="940" y2="34" stroke="rgba(148,163,184,0.18)" stroke-dasharray="4 4"/>'
-    + '  <line x1="762" y1="14" x2="762" y2="132" stroke="rgba(148,163,184,0.35)" stroke-dasharray="4 3"/>'
-    + '  <text x="404" y="20" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="700">TimerDelegate ON (8 offline/online cycles: 49.7–50.2/s)</text>'
-    + '  <text x="854" y="20" text-anchor="middle" fill="#fb7185" font-size="10.5" font-weight="700">No Delegation</text>'
-    + '  <text x="10" y="38" fill="#94a3b8" font-size="10">50/s</text>'
-    + '  <text x="10" y="110" fill="#94a3b8" font-size="10">0/s</text>'
-    + bars
-    + '</svg></div>';
+  const stall = b.stall_phases[0] || { phase: '?', rate_per_s: 0.3, sweeps: 1 };
+  return `
+    <div class="cgrid">
+      <div class="card good-b">
+        <span class="card-tag tag-good">QNX 8.0.6 TimerDelegate ON (${esc(td.flag)})</span>
+        <div class="card-title">CPU 0 &amp; CPU 1 Offlined Alternately (8 Delegated Cycles / Boot)</div>
+        <div class="metric good">${td.delegated_rate_range[0]}–${td.delegated_rate_range[1]} sweeps/s</div>
+        <div class="sub">3/3 fresh boots · ${td.writes_fail_total} write failures · CPU0 ${esc(b.cpu0_delegated)} &amp; CPU1 ${esc(b.cpu1_delegated)} ok</div>
+      </div>
+      <div class="card bad-b">
+        <span class="card-tag tag-bad">Control (TimerDelegate OFF)</span>
+        <div class="card-title">Timer's CPU Offlined Without Timer Delegation (Phase ${stall.phase})</div>
+        <div class="metric bad">${stall.rate_per_s} sweeps/s</div>
+        <div class="sub">Only ${stall.sweeps} sweep in 3 s (~150× TTL sweep stall) — reproduced 3/3 boots.</div>
+      </div>
+    </div>
+    <div class="viz-box">
+      <div class="viz-head">
+        <strong>Per-Phase TTL Sweep Rate (sweeps/s) — Boot ${b.boot} of ${td.boots}</strong>
+        <div>
+          <label for="td-boot-sel" style="font-size:12px;color:var(--muted);margin-right:6px">Inspect Boot:</label>
+          <select id="td-boot-sel">${td.boots_detail.map((x, idx) => `<option value="${idx}" ${idx===tdBootIdx?'selected':''}>Boot ${x.boot} (${x.end.total_evicted} evicted)</option>`).join('')}</select>
+        </div>
+      </div>
+      <svg class="viz-svg" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="${w}" height="${h}" rx="8" fill="rgba(15,23,42,0.30)"/>
+        ${bars}
+      </svg>
+      <div class="logbox"><b>[${esc(td.tag)}/boot1_serial.log]</b>\n${esc(td.serial_excerpt.join('\n'))}</div>
+    </div>`;
 }
 
-const SCENARIOS = {
-  kill: {
-    action: 'Replay SIGKILL to gate',
-    onTag: 'Protection ON', onTitle: 'QNX _PULSE_CODE_COIDDEATH', onMetric: '5–7 ms median',
-    onSub: '480/480 idle (5 / 12 ms) · 480/480 loaded (6 / 12 ms) · 108/108 via /dev/v2v_ttl (8 / 12 ms, ALL PASS)',
-    offTag: 'Switched-Off Control', offTitle: 'Death Watch OFF (500 ms Lease Expiry)', offMetric: '448 ms median',
-    offSub: '2026-12-09 nopol control (390–499 ms, 139/139 braked; secpol rc_x expiry median 444 ms) — car rolls until lease times out',
-    viz: killVizSvg,
-    log: '<b>[pub_dev_secpol_verify.log]</b> CHECK BRAKE-VERIFY PASS: dev_gate_kill 108/108 (med 8.0 ms, max 12 ms) | dev_resv_kill 108/108 (51.5 / 110 ms)\n<b>[r8_main_verify.log]</b>        r8_kill 480/480 (5.0 / 12 ms) | r8_load_kill 480/480 (6.0 / 12 ms) | rc_t2 54/54 agree (med 6.87 ms, |delta|<=0.87 ms)'
-  },
-  root: {
-    action: 'Replay 6 Root Probes',
-    onTag: 'Protection ON', onTitle: 'QNX secpol Enforced', onMetric: '0 / 4,224 allowed',
-    onSub: '6/6 root opens refused (EPERM) + 4,218/4,218 post-drop refused; planner cannot signal gate even as root',
-    offTag: 'Switched-Off Control', offTitle: 'No Security Policy (nopol)', offMetric: '6 / 6 root ALLOWED',
-    offSub: 'Root bypasses file permissions to open /dev/v2v_ttl (post-drop 3,844/3,844 still refused by EACCES)',
-    viz: rootVizSvg,
-    log: '<b>[g23s_qnx_secpol.serial.clean.log]</b> PASS CHK-DENY secure: 6 loads; attempts as started 6 (refused EPERM 6, allowed 0), after uid drop 4218 (refused EPERM 4218)\n<b>[g23_nopol_qnx_summary.txt]</b>        no-policy control: root allowed 6/6; post-drop refused 3,844/3,844 (EACCES)'
-  },
-  cpu: {
-    action: 'Replay CPU 0 Offline',
-    onTag: 'Protection ON', onTitle: 'QNX 8.0.6 TimerDelegate + SchedCtl', onMetric: '49.7–50.2 / s',
-    onSub: '20 ms permit-expiry sweeps stay uninterrupted across all 8 CPU offline/online cycles (3/3 boots)',
-    offTag: 'Switched-Off Control', offTitle: 'Without TimerDelegate', offMetric: '0.3 / s (STALLED)',
-    offSub: 'When the timer CPU goes offline without delegation, permit-expiry sweeps collapse (3/3 boots)',
-    viz: cpuVizSvg,
-    log: '<b>[evidence/qnx_806/cpu_offline_20261201/]</b> QNX 8.0.6 TimerDelegate (experimental in 8.0), 2-CPU QEMU, 3/3 boots:\n  delegated: 49.7-50.2 sweeps/s across 8 offline/online cycles  |  no delegation: 0.3 sweeps/s on CPU 0 offline'
-  }
-};
-
-function animateKill() {
-  clearAnim();
-  const start = performance.now(), dur = 1100;
-  function step(now) {
-    const p = Math.min(1, (now - start) / dur);
-    const ms = Math.round(p * 448);
-    const clk = document.getElementById('kill-clock');
-    const barOn = document.getElementById('k-bar-on'), carOn = document.getElementById('k-car-on');
-    const barOff = document.getElementById('k-bar-off'), carOff = document.getElementById('k-car-off');
-    if (!clk || !barOn || !barOff) return;
-    clk.textContent = 't = ' + ms + ' ms';
-    const pOn = Math.min(1, ms / 7);
-    const wOn = Math.round(pOn * 12);
-    barOn.setAttribute('width', String(wOn));
-    carOn.setAttribute('transform', 'translate(' + (150 + wOn) + ', 37)');
-    const wOff = Math.round(p * 680);
-    barOff.setAttribute('width', String(wOff));
-    carOff.setAttribute('transform', 'translate(' + (150 + wOff) + ', 99)');
-    if (p < 1) animTimer = requestAnimationFrame(step);
-  }
-  animTimer = requestAnimationFrame(step);
+function renderPI() {
+  const pi = DATA.priority_inheritance;
+  const boots = pi.summary.results || [];
+  const b = boots[piBootIdx] || boots[0];
+  const onP99 = b.pi_on ? b.pi_on.p99_ms : 0;
+  const offP99 = b.pi_off ? b.pi_off.p99_ms : 0;
+  const ratio = onP99 > 0 ? Math.round(offP99 / onP99) : 0;
+  return `
+    <div class="cgrid">
+      <div class="card good-b">
+        <span class="card-tag tag-good">Priority Inheritance ON · secpol secure</span>
+        <div class="card-title">Priority-40 Test Client Under CPU + Planner Flood (n = 300)</div>
+        <div class="metric good">p99 = ${onP99.toFixed(3)} ms</div>
+        <div class="sub">Boot ${b.boot}: p50 = ${b.pi_on.p50_ms.toFixed(3)} ms · max = ${b.pi_on.max_ms.toFixed(3)} ms (&lt; 500 ms permit) · 300/300 served at prio 40</div>
+      </div>
+      <div class="card bad-b">
+        <span class="card-tag tag-bad">Control: _NTO_CHF_FIXED_PRIORITY (PI OFF)</span>
+        <div class="card-title">Same Flood, Priority Inheritance Disabled (n = 300)</div>
+        <div class="metric bad">p99 = ${offP99.toFixed(1)} ms</div>
+        <div class="sub">Boot ${b.boot}: p50 = ${b.pi_off.p50_ms.toFixed(1)} ms · max = ${b.pi_off.max_ms.toFixed(1)} ms (<b>${ratio.toLocaleString()}× slower</b> at p99)</div>
+      </div>
+    </div>
+    <div class="viz-box">
+      <div class="viz-head">
+        <strong>All 3 Boots Under QNX secpol (Role Policy Active)</strong>
+        <div>
+          <label for="pi-boot-sel" style="font-size:12px;color:var(--muted);margin-right:6px">Inspect Boot:</label>
+          <select id="pi-boot-sel">${boots.map((x, idx) => `<option value="${idx}" ${idx===piBootIdx?'selected':''}>Boot ${x.boot} (${Math.round(x.pi_off.p99_ms/x.pi_on.p99_ms)}×)</option>`).join('')}</select>
+        </div>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>Boot</th><th>PI ON p50</th><th>PI ON p99</th><th>PI ON max</th><th>PI OFF p99</th><th>PI OFF max</th><th>p99 Speedup</th></tr></thead>
+        <tbody>${boots.map(x => `<tr><td>Boot ${x.boot}</td><td>${x.pi_on.p50_ms.toFixed(3)} ms</td><td class="good"><b>${x.pi_on.p99_ms.toFixed(3)} ms</b></td><td>${x.pi_on.max_ms.toFixed(3)} ms</td><td class="bad"><b>${x.pi_off.p99_ms.toFixed(1)} ms</b></td><td>${x.pi_off.max_ms.toFixed(1)} ms</td><td><b>${Math.round(x.pi_off.p99_ms/x.pi_on.p99_ms).toLocaleString()}×</b></td></tr>`).join('')}</tbody>
+      </table>
+      <div class="logbox"><b>[${esc(pi.tag)}/boot1_serial.log]</b>\n${esc(pi.serial_excerpt.join('\n'))}</div>
+    </div>`;
 }
 
-function animateRoot() {
-  clearAnim();
-  const start = performance.now(), dur = 900;
-  function step(now) {
-    const p = Math.min(1, (now - start) / dur);
-    const k = Math.max(1, Math.min(6, Math.ceil(p * 6)));
-    const cOn = document.getElementById('r-cnt-on'), cOff = document.getElementById('r-cnt-off');
-    const lOn = document.getElementById('r-line-on'), lOff = document.getElementById('r-line-off');
-    if (!cOn || !cOff) return;
-    cOn.textContent = 'EPERM ' + k + '/6';
-    cOff.textContent = 'BYPASSED (' + k + '/6 ALLOWED)';
-    if (lOn) lOn.setAttribute('x2', String(142 + Math.round(p * 74)));
-    if (lOff) lOff.setAttribute('x2', String(634 + Math.round(p * 182)));
-    if (p < 1) animTimer = requestAnimationFrame(step);
-  }
-  animTimer = requestAnimationFrame(step);
+function renderBrake() {
+  const br = DATA.brake_secpol;
+  const r = br.rows;
+  const ratioGate = Math.round(r.gate_kill_expiry.median_ms / r.gate_kill.median_ms);
+  const ratioDev = Math.round(r.gate_kill_expiry.median_ms / r.dev_gate_kill.median_ms);
+  const barW = (ms) => Math.max(8, Math.round((ms / 500.0) * 680));
+  return `
+    <div class="cgrid">
+      <div class="card good-b">
+        <span class="card-tag tag-good">Kernel Death Notice ON · secpol secure</span>
+        <div class="card-title">QNX Tells the Brake the Gate Died (gate alone / gate wired to /dev/v2v_ttl)</div>
+        <div class="metric good">${r.gate_kill.median_ms} ms / ${r.dev_gate_kill.median_ms} ms</div>
+        <div class="sub">gate_kill: 54/54 (max ${r.gate_kill.max_ms} ms, <b>${ratioGate}× faster</b>) · dev_gate_kill: 54/54 (max ${r.dev_gate_kill.max_ms} ms, <b>${ratioDev}× faster</b>)</div>
+      </div>
+      <div class="card bad-b">
+        <span class="card-tag tag-bad">Control: Permit Expiry Only (gate_kill_expiry)</span>
+        <div class="card-title">Death Notice OFF: Wait for the 500 ms Permit to Expire</div>
+        <div class="metric bad">${r.gate_kill_expiry.median_ms} ms</div>
+        <div class="sub">54/54 braked (range ${r.gate_kill_expiry.min_ms}–${r.gate_kill_expiry.max_ms} ms) · dev_resv_kill: ${r.dev_resv_kill.median_ms} ms median (54/54)</div>
+      </div>
+    </div>
+    <div class="viz-box">
+      <div class="viz-head"><strong>Braking Delay, With and Without the Notice (216 / 216 Braked · 3 Boots · secpol=secure)</strong><span class="badge">3 boots, same day</span></div>
+      <svg class="viz-svg" viewBox="0 0 960 184" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="960" height="184" rx="8" fill="rgba(15,23,42,0.30)"/>
+        <text x="16" y="38" fill="#34d399" font-size="12" font-weight="700">gate_kill (54/54)</text>
+        <rect x="180" y="20" width="${barW(r.gate_kill.median_ms)}" height="24" rx="5" fill="#34d399"/>
+        <text x="${190 + barW(r.gate_kill.median_ms)}" y="37" fill="#34d399" font-size="11.5" font-weight="700">${r.gate_kill.median_ms} ms median (max ${r.gate_kill.max_ms} ms)</text>
+
+        <text x="16" y="80" fill="#38bdf8" font-size="12" font-weight="700">dev_gate_kill (54/54)</text>
+        <rect x="180" y="62" width="${barW(r.dev_gate_kill.median_ms)}" height="24" rx="5" fill="#38bdf8"/>
+        <text x="${190 + barW(r.dev_gate_kill.median_ms)}" y="79" fill="#38bdf8" font-size="11.5" font-weight="700">${r.dev_gate_kill.median_ms} ms median via /dev/v2v_ttl (max ${r.dev_gate_kill.max_ms} ms)</text>
+
+        <text x="16" y="122" fill="#fbbf24" font-size="12" font-weight="700">dev_resv_kill (54/54)</text>
+        <rect x="180" y="104" width="${barW(r.dev_resv_kill.median_ms)}" height="24" rx="5" fill="#fbbf24"/>
+        <text x="${190 + barW(r.dev_resv_kill.median_ms)}" y="121" fill="#fbbf24" font-size="11.5" font-weight="700">${r.dev_resv_kill.median_ms} ms median (max ${r.dev_resv_kill.max_ms} ms)</text>
+
+        <text x="16" y="164" fill="#fb7185" font-size="12" font-weight="700">expiry control (54/54)</text>
+        <rect x="180" y="146" width="${barW(r.gate_kill_expiry.median_ms)}" height="24" rx="5" fill="#fb7185"/>
+        <text x="${190 + barW(r.gate_kill_expiry.median_ms)}" y="163" fill="#fecdd3" font-size="11.5" font-weight="700">${r.gate_kill_expiry.median_ms} ms</text>
+      </svg>
+      <div class="logbox"><b>[${esc(br.tag)}/boot1_serial.log]</b>\n${esc(br.serial_excerpt.join('\n'))}</div>
+    </div>`;
 }
 
-function animateCpu() {
-  clearAnim();
-  const start = performance.now(), dur = 800;
-  const bars = document.querySelectorAll('.cpu-bar');
-  function step(now) {
-    const p = Math.min(1, (now - start) / dur);
-    bars.forEach(function (b) {
-      const targetH = parseInt(b.getAttribute('data-h') || '4', 10);
-      const curH = Math.max(2, Math.round(targetH * p));
-      b.setAttribute('height', String(curH));
-      b.setAttribute('y', String(108 - curH));
-    });
-    if (p < 1) animTimer = requestAnimationFrame(step);
-  }
-  animTimer = requestAnimationFrame(step);
+function render() {
+  if (!DATA) return;
+  document.getElementById('data-source-badge').textContent = `${DATA.platform} · ${DATA.generated_date}`;
+  const body = document.getElementById('cockpit-body');
+  if (curTab === 'onetake') body.innerHTML = renderOneTake();
+  else if (curTab === 'td') {
+    body.innerHTML = renderTD();
+    document.getElementById('td-boot-sel').addEventListener('change', e => { tdBootIdx = Number(e.target.value); render(); });
+  } else if (curTab === 'pi') {
+    body.innerHTML = renderPI();
+    document.getElementById('pi-boot-sel').addEventListener('change', e => { piBootIdx = Number(e.target.value); render(); });
+  } else if (curTab === 'brake') body.innerHTML = renderBrake();
 }
 
-let activeKey = 'kill';
-function renderCockpit(key, animate) {
-  clearAnim();
-  activeKey = key;
-  for (const k of ['kill', 'root', 'cpu']) {
-    const b = document.getElementById('tab-' + k);
-    b.classList.toggle('active', k === key);
-    b.setAttribute('aria-selected', String(k === key));
-  }
-  const s = SCENARIOS[key];
-  document.getElementById('cockpit-body').innerHTML =
-    '<div class="cgrid">'
-    + '<div class="card good-b"><span class="card-tag tag-good">' + s.onTag + '</span>'
-    + '<div class="card-title">' + s.onTitle + '</div>'
-    + '<div class="metric good">' + s.onMetric + '</div><p class="sub">' + s.onSub + '</p></div>'
-    + '<div class="card bad-b"><span class="card-tag tag-bad">' + s.offTag + '</span>'
-    + '<div class="card-title">' + s.offTitle + '</div>'
-    + '<div class="metric bad">' + s.offMetric + '</div><p class="sub">' + s.offSub + '</p></div>'
-    + '</div>'
-    + s.viz()
-    + '<div class="action-row"><button class="btn-primary" id="replay-fault" type="button">' + s.action + '</button>'
-    + '<span class="sub" style="margin:0">Every figure above comes directly from the committed QNX 8.0.6 evidence logs.</span></div>'
-    + '<div class="logbox">' + s.log + '</div>';
-  document.getElementById('replay-fault').addEventListener('click', function () {
-    if (activeKey === 'kill') animateKill();
-    else if (activeKey === 'root') animateRoot();
-    else animateCpu();
+function setTab(id) {
+  curTab = id;
+  ['onetake','td','pi','brake'].forEach(k => {
+    const el = document.getElementById('tab-' + k);
+    el.classList.toggle('active', k === id);
+    el.setAttribute('aria-selected', k === id ? 'true' : 'false');
   });
-  if (animate) {
-    if (key === 'kill') animateKill();
-    else if (key === 'root') animateRoot();
-    else animateCpu();
-  }
+  render();
 }
+['onetake','td','pi','brake'].forEach(k => document.getElementById('tab-' + k).addEventListener('click', () => setTab(k)));
 
-for (const k of ['kill', 'root', 'cpu']) {
-  document.getElementById('tab-' + k).addEventListener('click', function () { renderCockpit(k, true); });
-}
-renderCockpit('kill', false);
+fetch('data/qnx_redo_20261214.json')
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => { DATA = d; render(); })
+  .catch(() => { DATA = window.QNX_REDO_DATA; render(); });
 </script>
 </body>
 </html>

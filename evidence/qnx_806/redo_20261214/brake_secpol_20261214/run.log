@@ -1,0 +1,42 @@
+2026-12-14 12:53:48,430 INFO compiling (source fingerprint 8130625ee46232dd)
+2026-12-14 12:54:32,467 INFO building the boot image
+2026-12-14 12:55:45,455 INFO boot 1 running 60 s, 6 trial lines, memory free 83%
+2026-12-14 12:56:45,713 INFO boot 1 running 121 s, 13 trial lines, memory free 83%
+2026-12-14 12:57:45,941 INFO boot 1 running 181 s, 19 trial lines, memory free 83%
+2026-12-14 12:58:46,162 INFO boot 1 running 241 s, 26 trial lines, memory free 83%
+2026-12-14 12:59:46,405 INFO boot 1 running 301 s, 33 trial lines, memory free 82%
+2026-12-14 13:00:46,646 INFO boot 1 running 361 s, 40 trial lines, memory free 83%
+2026-12-14 13:01:46,862 INFO boot 1 running 422 s, 46 trial lines, memory free 83%
+2026-12-14 13:02:47,113 INFO boot 1 running 482 s, 52 trial lines, memory free 83%
+2026-12-14 13:03:47,362 INFO boot 1 running 542 s, 58 trial lines, memory free 83%
+2026-12-14 13:04:47,592 INFO boot 1 running 602 s, 64 trial lines, memory free 83%
+2026-12-14 13:05:47,821 INFO boot 1 running 663 s, 70 trial lines, memory free 83%
+2026-12-14 13:06:02,892 INFO boot 1 done in 678 s, QEMU peak 405 MB: {"gate_kill": {"n": 18, "braked": 18, "median_ms": 5.5, "p99_ms": 10, "max_ms": 10, "over_10ms": 0, "reasons": ["gate_dead"]}, "gate_kill_expiry": {"n": 18, "braked": 18, "median_ms": 450.0, "p99_ms": 499, "max_ms": 499, "over_10ms": 18, "reasons": ["permit_expired"]}, "_none_": {"n": 0, "braked": 0}, "dev_gate_kill": {"n": 18, "braked": 18, "median_ms": 7.0, "p99_ms": 11, "max_ms": 11, "over_10ms": 2, "reasons": ["gate_dead"]}, "dev_resv_kill": {"n": 18, "braked": 18, "median_ms": 55.5, "p99_ms": 113, "max_ms": 113, "over_10ms": 18, "reasons": ["resv_down"]}}
+2026-12-14 13:06:02,893 INFO boot 1: mode secpol=secure yes; J23B-SECPOL-FILE present yes; J23B-SECPOL-FILE absent no
+2026-12-14 13:07:03,149 INFO boot 2 running 60 s, 6 trial lines, memory free 83%
+2026-12-14 13:08:03,393 INFO boot 2 running 120 s, 12 trial lines, memory free 82%
+2026-12-14 13:09:03,620 INFO boot 2 running 181 s, 19 trial lines, memory free 83%
+2026-12-14 13:10:03,849 INFO boot 2 running 241 s, 26 trial lines, memory free 82%
+2026-12-14 13:11:04,083 INFO boot 2 running 301 s, 33 trial lines, memory free 83%
+2026-12-14 13:12:04,348 INFO boot 2 running 361 s, 39 trial lines, memory free 82%
+2026-12-14 13:13:04,582 INFO boot 2 running 422 s, 46 trial lines, memory free 83%
+2026-12-14 13:14:04,809 INFO boot 2 running 482 s, 52 trial lines, memory free 83%
+2026-12-14 13:15:05,022 INFO boot 2 running 542 s, 58 trial lines, memory free 83%
+2026-12-14 13:16:05,276 INFO boot 2 running 602 s, 64 trial lines, memory free 83%
+2026-12-14 13:17:05,511 INFO boot 2 running 663 s, 70 trial lines, memory free 83%
+2026-12-14 13:17:25,620 INFO boot 2 done in 683 s, QEMU peak 396 MB: {"gate_kill": {"n": 18, "braked": 18, "median_ms": 5.0, "p99_ms": 11, "max_ms": 11, "over_10ms": 1, "reasons": ["gate_dead"]}, "gate_kill_expiry": {"n": 18, "braked": 18, "median_ms": 446.0, "p99_ms": 496, "max_ms": 496, "over_10ms": 18, "reasons": ["permit_expired"]}, "_none_": {"n": 0, "braked": 0}, "dev_gate_kill": {"n": 18, "braked": 18, "median_ms": 8.5, "p99_ms": 12, "max_ms": 12, "over_10ms": 2, "reasons": ["gate_dead"]}, "dev_resv_kill": {"n": 18, "braked": 18, "median_ms": 57.5, "p99_ms": 86, "max_ms": 86, "over_10ms": 18, "reasons": ["resv_down"]}}
+2026-12-14 13:17:25,622 INFO boot 2: mode secpol=secure yes; J23B-SECPOL-FILE present yes; J23B-SECPOL-FILE absent no
+2026-12-14 13:18:25,893 INFO boot 3 running 60 s, 6 trial lines, memory free 83%
+2026-12-14 13:19:26,130 INFO boot 3 running 120 s, 13 trial lines, memory free 83%
+2026-12-14 13:20:26,374 INFO boot 3 running 181 s, 20 trial lines, memory free 83%
+2026-12-14 13:21:26,624 INFO boot 3 running 241 s, 27 trial lines, memory free 82%
+2026-12-14 13:22:26,867 INFO boot 3 running 301 s, 33 trial lines, memory free 82%
+2026-12-14 13:23:27,129 INFO boot 3 running 361 s, 40 trial lines, memory free 82%
+2026-12-14 13:24:27,381 INFO boot 3 running 422 s, 46 trial lines, memory free 82%
+2026-12-14 13:25:27,602 INFO boot 3 running 482 s, 52 trial lines, memory free 82%
+2026-12-14 13:26:27,821 INFO boot 3 running 542 s, 58 trial lines, memory free 82%
+2026-12-14 13:27:28,068 INFO boot 3 running 602 s, 64 trial lines, memory free 82%
+2026-12-14 13:28:28,307 INFO boot 3 running 663 s, 70 trial lines, memory free 82%
+2026-12-14 13:28:43,400 INFO boot 3 done in 678 s, QEMU peak 407 MB: {"gate_kill": {"n": 18, "braked": 18, "median_ms": 4.5, "p99_ms": 9, "max_ms": 9, "over_10ms": 0, "reasons": ["gate_dead"]}, "gate_kill_expiry": {"n": 18, "braked": 18, "median_ms": 444.0, "p99_ms": 497, "max_ms": 497, "over_10ms": 18, "reasons": ["permit_expired"]}, "_none_": {"n": 0, "braked": 0}, "dev_gate_kill": {"n": 18, "braked": 18, "median_ms": 9.0, "p99_ms": 12, "max_ms": 12, "over_10ms": 4, "reasons": ["gate_dead"]}, "dev_resv_kill": {"n": 18, "braked": 18, "median_ms": 64.0, "p99_ms": 100, "max_ms": 100, "over_10ms": 17, "reasons": ["resv_down"]}}
+2026-12-14 13:28:43,402 INFO boot 3: mode secpol=secure yes; J23B-SECPOL-FILE present yes; J23B-SECPOL-FILE absent no
+2026-12-14 13:28:43,403 INFO DONE 3 boot(s): {"gate_kill": {"n": 54, "braked": 54, "median_ms": 5.0, "p99_ms": 11, "max_ms": 11, "over_10ms": 1, "reasons": ["gate_dead"]}, "gate_kill_expiry": {"n": 54, "braked": 54, "median_ms": 449.5, "p99_ms": 499, "max_ms": 499, "over_10ms": 54, "reasons": ["permit_expired"]}, "_none_": {"n": 0, "braked": 0}, "dev_gate_kill": {"n": 54, "braked": 54, "median_ms": 8.0, "p99_ms": 12, "max_ms": 12, "over_10ms": 8, "reasons": ["gate_dead"]}, "dev_resv_kill": {"n": 54, "braked": 54, "median_ms": 57.5, "p99_ms": 113, "max_ms": 113, "over_10ms": 53, "reasons": ["resv_down"]}}

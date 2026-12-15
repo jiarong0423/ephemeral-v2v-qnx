@@ -1,0 +1,5 @@
+row	trial	reason	onset_to_brake_ms	onset_to_safe_ms
+dev_net_peer_stale	0	peer_stale	498	785
+dev_net_peer_stale	1	peer_stale	512	801
+dev_net_peer_stale	2	peer_stale	508	798
+dev_net_peer_stale	3	peer_stale	507	806

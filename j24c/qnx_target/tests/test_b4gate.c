@@ -64,6 +64,7 @@ typedef struct {
     FILE *tr;
     int other_holds;             /* scenario: another car holds the segment on the device until other_rel_at */
     uint64_t other_rel_at;
+    uint32_t other_round, other_ka_calls, other_ka_bad, other_ka_last;
     double x_abs0;               /* absolute route position of the segment's x0 (cm), for the trace */
     double ymax;
 } w_t;
@@ -72,7 +73,7 @@ static unsigned other_call(w_t *w, int op, uint32_t round, uint64_t now) {
     v2v_resv_t m, o;
     memset(&m, 0, sizeof(m));
     m.magic = V2V_RESV_MAGIC; m.version = V2V_RESV_VERSION; m.seg = (uint16_t)w->seg; m.car_id = 0x22; m.dir = op == V2V_G10_OP_REQUEST ? V2V_RESV_DIR_NEG : 0;
-    m.round = round; m.seg_len_cm = w->rv.len_cm; m.pen_cm = 0;
+    m.round = round ? round : 1u; m.seg_len_cm = w->rv.len_cm; m.pen_cm = 0;
     int e;
     if (g_fd < 0) e = v2v_g10_op(&w->dev, op, &m, sizeof(m), &o, B4G_CAR_UID, 202, now);
     else {
@@ -82,7 +83,88 @@ static unsigned other_call(w_t *w, int op, uint32_t round, uint64_t now) {
         e = ENOSYS;
 #endif
     }
+    if (e == 0 && o.round > w->other_round) w->other_round = o.round;
     return e == 0 ? o.status : 0u;
+}
+
+/* --devctl mode shares one live /dev/v2v_ttl across S174..S179: release lingering holders and clear OBSTACLE between checks */
+static void dev_clean(unsigned seg) {
+    if (g_fd < 0) return;
+#ifdef __QNX__
+    uint32_t len = 0, y[2] = {0, 0}; int8_t sl = 0; uint8_t st_ = 0;
+    v2v_map_device_row(seg, &len, &sl, y, &st_);
+    v2v_resv_t m, o;
+    uint32_t rnd = 1u;
+    const uint16_t cars[2] = {0x11u, 0x22u};
+    for (int i = 0; i < 2; i++) {
+        memset(&m, 0, sizeof(m));
+        m.magic = V2V_RESV_MAGIC; m.version = V2V_RESV_VERSION; m.seg = (uint16_t)seg;
+        m.car_id = cars[i]; m.round = rnd; m.seg_len_cm = len;
+        o = m;
+        if (devctl(g_fd, DCMD_V2V_RESV_RELEASE, &o, sizeof(o), NULL) == 0 && o.round >= rnd) rnd = o.round + 1u;
+    }
+    memset(&m, 0, sizeof(m));
+    m.magic = V2V_RESV_MAGIC; m.version = V2V_RESV_VERSION; m.seg = (uint16_t)seg;
+    m.car_id = 0x11u; m.round = rnd; m.seg_len_cm = len;
+    o = m;
+    unsigned last = 0u;
+    if (devctl(g_fd, DCMD_V2V_RESV_QUERY, &o, sizeof(o), NULL) == 0) {
+        last = o.status;
+        if (o.round >= rnd) rnd = o.round + 1u;
+    }
+    int rounds = 0;
+    if (last != V2V_RESV_ST_FREE) {
+        const long step_ms = 250L;
+        for (int r = 1; r <= 40; r++) {
+            rounds = r;
+            if (last == V2V_RESV_ST_OBSTACLE) {
+                memset(&m, 0, sizeof(m));
+                m.magic = V2V_RESV_MAGIC; m.version = V2V_RESV_VERSION; m.seg = (uint16_t)seg;
+                m.car_id = 0x11u; m.dir = V2V_RESV_DIR_POS; m.round = rnd++;
+                m.seg_len_cm = len; m.flags = V2V_RESV_F_SEEN_EMPTY;
+                o = m;
+                if (devctl(g_fd, DCMD_V2V_RESV_REQUEST, &o, sizeof(o), NULL) == 0) {
+                    last = o.status;
+                    if (o.round >= rnd) rnd = o.round + 1u;
+                }
+            }
+            if (last == V2V_RESV_ST_PENDING) {
+                struct timespec ts = {0, step_ms * 1000000L};
+                nanosleep(&ts, NULL);
+            }
+            memset(&m, 0, sizeof(m));
+            m.magic = V2V_RESV_MAGIC; m.version = V2V_RESV_VERSION; m.seg = (uint16_t)seg;
+            m.car_id = 0x11u; m.round = rnd; m.seg_len_cm = len;
+            o = m;
+            if (devctl(g_fd, DCMD_V2V_RESV_QUERY, &o, sizeof(o), NULL) == 0) {
+                last = o.status;
+                if (o.round >= rnd) rnd = o.round + 1u;
+            }
+            if (last == V2V_RESV_ST_GRANTED || last == V2V_RESV_ST_HELD_OTHER) {
+                for (int i = 0; i < 2; i++) {
+                    memset(&m, 0, sizeof(m));
+                    m.magic = V2V_RESV_MAGIC; m.version = V2V_RESV_VERSION; m.seg = (uint16_t)seg;
+                    m.car_id = cars[i]; m.round = rnd; m.seg_len_cm = len;
+                    o = m;
+                    if (devctl(g_fd, DCMD_V2V_RESV_RELEASE, &o, sizeof(o), NULL) == 0 && o.round >= rnd) rnd = o.round + 1u;
+                }
+                memset(&m, 0, sizeof(m));
+                m.magic = V2V_RESV_MAGIC; m.version = V2V_RESV_VERSION; m.seg = (uint16_t)seg;
+                m.car_id = 0x11u; m.round = rnd; m.seg_len_cm = len;
+                o = m;
+                if (devctl(g_fd, DCMD_V2V_RESV_QUERY, &o, sizeof(o), NULL) == 0) {
+                    last = o.status;
+                    if (o.round >= rnd) rnd = o.round + 1u;
+                }
+            }
+            if (last == V2V_RESV_ST_FREE) break;
+        }
+    }
+    printf("[b4gate] dev_clean seg %u: %s after %d rounds (last status %u)\n",
+           seg, last == V2V_RESV_ST_FREE ? "FREE" : "NOT_FREE", rounds, last);
+#else
+    (void)seg;
+#endif
 }
 
 static void w_init(w_t *w, unsigned seg, uint32_t occ_mask, double x0_mm) {
@@ -124,7 +206,15 @@ static void w_trace(w_t *w, uint64_t now) {
 
 /* one 10 ms step */
 static void w_step(w_t *w, uint64_t now) {
-    if (w->other_holds && w->other_rel_at && now == w->other_rel_at) { (void)other_call(w, V2V_G10_OP_RELEASE, 3, now); w->other_holds = 0; }
+    if (w->other_holds && w->other_rel_at && now == w->other_rel_at) {
+        (void)other_call(w, V2V_G10_OP_RELEASE, w->other_round ? w->other_round : 3u, now);
+        w->other_holds = 0;
+    } else if (g_fd >= 0 && w->other_holds && now < w->other_rel_at && now % 1000 == 0) {
+        const unsigned st = other_call(w, V2V_G10_OP_REQUEST, w->other_round ? w->other_round : 2u, now);
+        w->other_ka_calls++;
+        if (st != V2V_RESV_ST_GRANTED) w->other_ka_bad++;
+        w->other_ka_last = st;
+    }
     if (now % 100 == 0) {
         j23_msg_t m;
         const int done = w->a.x >= (double)w->mp.end_mm;
@@ -157,9 +247,21 @@ static void w_step(w_t *w, uint64_t now) {
     w_trace(w, now);
 }
 static void w_run(w_t *w, uint64_t t0, uint64_t t1) {
+    struct timespec ts0, ts1;
+    uint64_t steps = 0;
+    if (g_fd >= 0) clock_gettime(CLOCK_MONOTONIC, &ts0);
     for (uint64_t t = t0; t <= t1; t += 10) {
         w_step(w, t);
+        steps++;
         if (g_fd >= 0) { struct timespec ts = {0, (long)(10000000L / (g_div > 0 ? g_div : 1))}; nanosleep(&ts, NULL); }   /* the device's clock */
+    }
+    if (g_fd >= 0) {
+        clock_gettime(CLOCK_MONOTONIC, &ts1);
+        const uint64_t real_ms = (uint64_t)(ts1.tv_sec - ts0.tv_sec) * 1000ULL + (uint64_t)((ts1.tv_nsec - ts0.tv_nsec) / 1000000L);
+        printf("[b4gate] w_run %llu steps (sim %llu..%llu ms) took %llu ms real = %.2f ms/step (requested sleep %.2f ms)\n",
+               (unsigned long long)steps, (unsigned long long)t0, (unsigned long long)t1,
+               (unsigned long long)real_ms, steps ? (double)real_ms / (double)steps : 0.0,
+               10.0 / (double)(g_div > 0 ? g_div : 1));
     }
 }
 
@@ -244,8 +346,22 @@ int main(int argc, char **argv) {
     }
     /* S175: no entry permit before the reservation for the same segment is granted: another car holds seg 14 until 30 s */
     {
+        dev_clean(14);
         w_t *w = calloc(1, sizeof(w_t)); w_init(w, 14, 0u, -6000.0);
-        (void)other_call(w, V2V_G10_OP_REQUEST, 1, 10); const unsigned so = other_call(w, V2V_G10_OP_REQUEST, 2, 4600);
+        unsigned so;
+        if (g_fd < 0) {
+            (void)other_call(w, V2V_G10_OP_REQUEST, 1, 10);
+            so = other_call(w, V2V_G10_OP_REQUEST, 2, 4600);
+        } else {
+            w->other_round = 1u;
+            so = other_call(w, V2V_G10_OP_REQUEST, w->other_round, 10);
+            for (int i = 0; i < 40 && so == V2V_RESV_ST_PENDING; i++) {
+                struct timespec ts = {0, 100000000L};
+                nanosleep(&ts, NULL);
+                w->other_round++;
+                so = other_call(w, V2V_G10_OP_REQUEST, w->other_round, 4600);
+            }
+        }
         w->other_holds = so == V2V_RESV_ST_GRANTED; w->other_rel_at = 30000;
         w_run(w, 4610, 80000);
         snprintf(w_, sizeof w_, "other car granted %d (status %u) until 30 s: permits while it held %u, entry at %llu ms (want > 30000), permits without a granted reservation %u, "
@@ -253,10 +369,15 @@ int main(int argc, char **argv) {
                  w->permits_while_other, (unsigned long long)w->t_entry, w->rv.issued_wo_resv, w->rv.blocks_resv, w->a.entries_wo_permit, w->rv.n_release);
         ck("S175", so == V2V_RESV_ST_GRANTED && w->permits_while_other == 0 && w->t_entry > 30000 && w->rv.issued_wo_resv == 0 && w->a.entries_wo_permit == 0 &&
            w->rv.blocks_resv > 0, w_);
+        if (g_fd >= 0) {
+            printf("[b4gate] S175 other-car keep-alive calls %u, not GRANTED %u, last status %u (round %u); own car (0x11) last reservation status %d (5 = OBSTACLE, 3 = HELD_OTHER, 1 = GRANTED)\n",
+                   w->other_ka_calls, w->other_ka_bad, w->other_ka_last, w->other_round, w->rv.last_status);
+        }
         free(w);
     }
     /* S176: permit revoked inside the segment (an unknown vehicle ahead, F8) -> brake, retreat to the nearest reachable borrow cell of the map */
     {
+        dev_clean(14);
         w_t *w = calloc(1, sizeof(w_t)); w_init(w, 14, 0u, -6000.0);
         w->occ_at = 50000; w->occ_x = 30000;
         w_run(w, 10, 160000);
@@ -268,16 +389,18 @@ int main(int argc, char **argv) {
     }
     /* S177: no reachable borrow cell (both cells occupied in the gate's view) and the permit revoked inside -> retreat to the map's safe point */
     {
+        dev_clean(14);
         w_t *w = calloc(1, sizeof(w_t)); w_init(w, 14, 3u, -6000.0);
         w->occ_at = 50000; w->occ_x = 30000;
         const int cond_map = j23_map_has_refuge(&w->mp);
-        w_run(w, 10, 200000);
+        w_run(w, 10, g_fd >= 0 ? 20000 : 200000);
         snprintf(w_, sizeof w_, "reachable cells %d; permits %u (gate rule J23-MAP %s); safe-point retreats %u, reached %u, final x %.0f mm (safe point %d mm), mode %s, holds in the segment %u",
                  cond_map, w->rv.issued, cond_map ? "on" : "blocks without a cell", w->as.safe_retreats, w->as.safe_reached, w->a.x, w->v.safe_mm, mode_name(w->a.mode),
                  w->as.hold_in_seg);
         /* the J23 map rule refuses an entry permit without a reachable borrow cell: the vehicle never enters; to exercise the safe point the cells
          * become blocked only after the entry (second run) */
         free(w);
+        dev_clean(14);
         w = calloc(1, sizeof(w_t)); w_init(w, 14, 0u, -6000.0);
         w_run(w, 10, 49990);
         w->mp.cells[0].reachable = 0; w->mp.cells[1].reachable = 0; w->a.map = w->mp;   /* perception: both cells taken after the entry */
@@ -293,6 +416,7 @@ int main(int argc, char **argv) {
     }
     /* S178: kill -9 of the gate inside the segment: no renewal, no revoke -> the permit expires at its TTL -> fallback -> retreat to the borrow cell */
     {
+        dev_clean(14);
         w_t *w = calloc(1, sizeof(w_t)); w_init(w, 14, 0u, -6000.0);
         if (trace) { w->tr = fopen(trace, "w"); if (w->tr) fprintf(w->tr, "t_s,car_id,kind,x_m,y_m,heading_deg,speed_mps,state,reservation_holder,in_borrow,permit_state\n"); }
         w->kill_at = 50000;
@@ -309,6 +433,7 @@ int main(int argc, char **argv) {
     }
     /* S179: steep M3 fence lane (seg 17): the gate view from the map (pocket cell, safe point below the lane) and permit after the grant */
     {
+        dev_clean(17);
         w_t *w = calloc(1, sizeof(w_t)); w_init(w, 17, 0u, -3000.0);
         w_run(w, 10, 30000);
         snprintf(w_, sizeof w_, "seg 17: cells %u (pocket at %d mm), safe point %d mm, end %d mm; reservation granted %d, permits %u (without reservation %u), entry at %llu ms",

@@ -1,0 +1,298 @@
+=== qnx_rerun start 2026-12-14 21:22:26 steps 'stage learn j24b g23s j24c summary' repo repo_fix work clean_run1
+== stage
+fingerprint j24 d1bd11f2f4bce60b  j24c d1bd11f2f4bce60b  g23 a83375ee5621ac83
+STAGE PASS
+== learn 21:22:27
+[lock] taken after 0 s
+qemu-system-aarch64: warning: Machine type 'virt-7.2' is deprecated: machines more than 3 years old are subject to deletion after 6 years
+qemu-system-aarch64: terminating on signal 15 from pid 47327 (<unknown process>)
+boot_seconds=646
+[+] saw V2V MINI END (guard END seen at line 1921)
+repo_fix/scripts/qnx_rerun.sh: line 107: 47326 Terminated: 15          ( while sleep 20; do
+    f="$(memory_pressure 2>/dev/null | sed -n -E 's/.*free percentage: ([0-9]+)%.*/\1/p')"; if [ -n "${f}" ] && [ "${f}" -lt "${MINFREE}" ]; then
+        echo "ERROR MEMORY-GUARD free ${f}% < ${MINFREE}% at $(date '+%H:%M:%S'): stopping QEMU"; touch "${WD_FLAG}"; pkill -x qemu-system-aarch64;
+    fi;
+done )
+learn dump lines 508
+LEARN PASS 21:33:50
+== j24b 21:33:50
+# J24B QNX runs 2026-12-14 21:33:50 rounds 'nopol secpol' dryrun 0
+CHECK SLM-ORDER PASS dependency chain gate -> act -> planner with gate pathname waitfor /dev/name/local/j23b_gate
+CHECK SLM-NOCRIT PASS gate and act repair=none (not critical; system never resets on gate death)
+CHECK SLM-RESTART PASS planner repair=restart (OS supervision restarts dead planner)
+CHECK SLM-XML ALL PASS
+CHECK SLM-ORDER PASS dependency chain gate -> act -> planner with gate pathname waitfor /dev/name/local/j23b_gate
+CHECK SLM-NOCRIT PASS gate and act repair=none (not critical; system never resets on gate death)
+CHECK SLM-RESTART PASS planner repair=restart (OS supervision restarts dead planner)
+CHECK SLM-XML ALL PASS
+CHECK POLICY-CONNECT PASS connections between J23B types ['j23b_act_t->j23b_gate_t', 'j23b_comm_t->j23b_gate_t', 'j23b_perc_t->j23b_gate_t', 'j23b_planner_t->j23b_gate_t', 'j23b_radio_t->j23b_comm_t', 'j23b_test_t->j23b_gate_t']
+CHECK POLICY-SIGNAL PASS role types with signal / type / uid abilities: none (the planner cannot signal the gate, also as root)
+CHECK POLICY-LAUNCH PASS harness j23b_test_t can start the roles as "on -T <type> -u <uid>:<gid>" and write their key files as their uid: missing none; role types with spawn_setuid/_setgid: none (system grants j23b_sysconn.txt read)
+CHECK POLICY-NOPIPE PASS role types connecting to the pipe manager: none
+CHECK POLICY-NAME PASS names in the path space: j23b_gate_t may register the gate name /dev/name/local/j23b_gate (owners: ['j23b_gate_t']); other J23B types attach: none; missing: none; wildcard: none; channel-type change: none
+CHECK POLICY-SESSION PASS the gate type j23b_gate_t has pgrp in a nonroot ability block: yes (setsid() needs PROCMGR_AID_PGRP; without its own session any process of the harness's session, the planner too, may SIGCONT the gate whatever the uids)
+CHECK POLICY-PRIO PASS gate max 70, act max 70, other J23B types max planner 63, comm 63, radio 63, perc 63, load 63, test 63; no violation
+CHECK policy ALL PASS
+# J24 compile round nopol 2026-12-14 21:33:50 SDK <local-scratch>/qnx806_side2/sdp:ro rehearsal=0
+tests/test_j23b_proc.c:1254:15: warning: unused variable 'pol_p' [-Wunused-variable]
+[+] round nopol compiled into qnx_target/build_j24/nopol (11 programs; binaries.sha256 928089b210e8e3aa)
+[lock] taken after 0 s
+qemu-system-aarch64: warning: Machine type 'virt-7.2' is deprecated: machines more than 3 years old are subject to deletion after 6 years
+qemu-system-aarch64: terminating on signal 15 from pid 48359 (<unknown process>)
+boot_seconds=30
+[+] saw V2V MINI END (guard END seen at line 1537)
+PASS nopol: BOOT-ORDER gate@3 < act@4 < net@13 < planner@20
+PASS nopol: J24B-SLM-LOOP p1=536598@7508 kill@9505 revoke@10065 park@10157 slm_restart=802820@10608 issue2@10616 resume@12328
+PASS nopol: J24B-RESUME planner_starts=2 pids=536598->802820 resume@12328
+PASS nopol: J24B-NEG-NORESTART neg_present=True planner_starts=1 resume=False
+PASS nopol: J24B-POLICY-COVER "Undefined type" lines 0; OPT_USB=no present=True
+CHECK nopol ALL PASS
+INFO merge-policy: learned for j23b_act_t, not granted (review; G17d table in A_NOTES_G17.md): channel_connect:j23b_comm_t
+INFO merge-policy: learned for j23b_load_t, not granted (review; G17d table in A_NOTES_G17.md): signal:15 channel_connect:j23b_comm_t
+INFO merge-policy: learned for j23b_perc_t, not granted (review; G17d table in A_NOTES_G17.md): channel_connect:j23b_comm_t
+INFO merge-policy: learned for j23b_planner_t, not granted (review; G17d table in A_NOTES_G17.md): signal:0,15,25 signal:0,25(root) channel_connect:j23b_comm_t
+INFO merge-policy: learned for j23b_radio_t, not granted (review; G17d table in A_NOTES_G17.md): network/jailroot
+WARN merge-policy: learned system-service connection of j23b_radio_t not covered by the reviewed grants (add it to the system-grants file with a reason, or the secure round may lose it): channel_connect:io_sock_t
+INFO merge-policy: test harness type (outside the isolation claims) j23b_test_t kept spawn_setuid:1310-1316 spawn_setgid:1310-1316 setuid:1310-1311,1314 setgid:1310-1311,1314 spawn fork prot_exec signal:0,9,15-16,23 map_fixed channel_connect:devb_t,random_t,pipe_t; removed channel_connect:j23b_gate_t settypeid:j23b_gate_t settypeid:j23b_act_t settypeid:j23b_comm_t settypeid:j23b_planner_t settypeid:j23b_load_t settypeid:j23b_radio_t settypeid:j23b_perc_t; not in the reviewed seed, dropped iofunc/chown
+WARN merge-policy: learned for the test harness type but not in its reviewed seed in the policy (dropped; add it to the seed with a reason if the test drivers need it): j23b_test_t (root block): iofunc/chown
+INFO merge-policy: 0 console / non-policy lines dropped (-), 0 statements that do not parse dropped
+PASS merge-policy: 106 learned statements, 87 kept (26 system type declarations), 19 dropped (subject one of j23b_act_t,j23b_comm_t,j23b_gate_t,j23b_load_t,j23b_perc_t,j23b_planner_t,j23b_radio_t,j23b_test_t), 0 console lines dropped, 0 unparsable dropped; 9 reviewed grants, 1 test-type rules; combined policy syntax check PASS (122 statements, 34 types)
+CHECK POLICY-CONNECT PASS connections between J23B types ['j23b_act_t->j23b_gate_t', 'j23b_comm_t->j23b_gate_t', 'j23b_perc_t->j23b_gate_t', 'j23b_planner_t->j23b_gate_t', 'j23b_radio_t->j23b_comm_t', 'j23b_test_t->j23b_gate_t']
+CHECK POLICY-SIGNAL PASS role types with signal / type / uid abilities: none (the planner cannot signal the gate, also as root)
+CHECK POLICY-LAUNCH PASS harness j23b_test_t can start the roles as "on -T <type> -u <uid>:<gid>" and write their key files as their uid: missing none; role types with spawn_setuid/_setgid: none (system grants j23b_sysconn.txt absent: inline)
+CHECK POLICY-NOPIPE PASS role types connecting to the pipe manager: none
+CHECK POLICY-NAME PASS names in the path space: j23b_gate_t may register the gate name /dev/name/local/j23b_gate (owners: ['j23b_gate_t']); other J23B types attach: none; missing: none; wildcard: none; channel-type change: none
+CHECK POLICY-SESSION PASS the gate type j23b_gate_t has pgrp in a nonroot ability block: yes (setsid() needs PROCMGR_AID_PGRP; without its own session any process of the harness's session, the planner too, may SIGCONT the gate whatever the uids)
+CHECK POLICY-PRIO PASS gate max 70, act max 70, other J23B types max planner 63, comm 63, radio 63, perc 63, load 63, test 63; no violation
+INFO POLICY-PRIO system types of the learned base policy above 63 (outside the J23B claim): devb_t:66 devb_t__run:66 random_t:66 random_t__run:66
+CHECK policy ALL PASS
+# J24 compile round secpol 2026-12-14 21:34:56 SDK <local-scratch>/qnx806_side2/sdp:ro rehearsal=0
+tests/test_j23b_proc.c:1254:15: warning: unused variable 'pol_p' [-Wunused-variable]
+[+] round secpol compiled into qnx_target/build_j24/secpol (11 programs; binaries.sha256 928089b210e8e3aa)
+[lock] taken after 0 s
+qemu-system-aarch64: warning: Machine type 'virt-7.2' is deprecated: machines more than 3 years old are subject to deletion after 6 years
+qemu-system-aarch64: terminating on signal 15 from pid 48481 (<unknown process>)
+boot_seconds=25
+[+] saw V2V MINI END (guard END seen at line 1523)
+PASS secpol: BOOT-ORDER gate@4 < act@5 < net@14 < planner@21
+PASS secpol: J24B-SLM-LOOP p1=606230@5291 kill@7303 revoke@7845 park@7946 slm_restart=692246@8390 issue2@8394 resume@10126
+PASS secpol: J24B-RESUME planner_starts=2 pids=606230->692246 resume@10126
+PASS secpol: J24B-NEG-NORESTART neg_present=True planner_starts=1 resume=False
+PASS secpol: J24B-POLICY-COVER "Undefined type" lines 0; OPT_USB=no present=True
+CHECK secpol ALL PASS
+J24B PASS 21:35:50
+== g23s 21:35:50 load 3.31 3.42 2.69
+repo_fix/scripts/qnx_rerun.sh: line 61: 48246 Terminated: 15          ( while sleep 20; do
+    f="$(memory_pressure 2>/dev/null | sed -n -E 's/.*free percentage: ([0-9]+)%.*/\1/p')"; if [ -n "${f}" ] && [ "${f}" -lt "${MINFREE}" ]; then
+        echo "ERROR MEMORY-GUARD free ${f}% < ${MINFREE}% at $(date '+%H:%M:%S'): stopping QEMU"; touch "${WD_FLAG}"; pkill -x qemu-system-aarch64;
+    fi;
+done )  (wd: ~/Developer/docs/ai-generated/2026Q4/20261214_qnx_onetake/rerun_20261214/clean_run1/j24)
+# G23 QNX runs 2026-12-14 21:35:50 rounds 'nopol secpol' SDK <local-scratch>/qnx806_side2/sdp:ro user qnxlic_brake mkimg r1b-mkqnx:local maxsec 3600 lockwait 21600
+== 0 preflight: policy lint + merge
+PASS L1 base sha256 0c4fd7c2f7636e7f (want 0c4fd7c2f7636e7f, the G17F combined policy)
+PASS L2 base: /dev/v2v_ttl attached by ['host_srv_t']; edge_unit_t -> host_srv_t class rules 0, channel_connect abilities 0 (want host_srv_t, 0, 0)
+PASS L3 addendum types ['g23_car_t']; foreign statements []
+PASS L4 addendum connections ['g23_car_t->host_srv_t', 'g23_car_t->g23_car_t']; refused []
+PASS L5 addendum ability blocks ['g23_car_t', 'g23_car_t', 'edge_unit_t']; refused []
+PASS L6 forbidden abilities in the addendum: none
+PASS L7 124 statements, 33 types; duplicates none; unparsed or undeclared none
+LINT ALL PASS
+MERGED <local-scratch>/clean_run1/g23/evidence/g23/qnx_secpol.policy.txt (28322 bytes, sha256 20057e33fb115597)
+== 0 secpolcompile of evidence/g23/qnx_secpol.policy.txt (container)
+-rw-r--r-- 1 root root 6336 Dec 14 13:35 /tmp/g23_check.bin
+0898876c2ca919736f81666708daa33754943c2b61610b61f0c06a7b3ac41de1  /tmp/g23_check.bin
+# source revision g23-7681162ca585b15c
+== 1 compile nopol (clean)
+# G23 compile round nopol 2026-12-14 21:35:51 SDK <local-scratch>/qnx806_side2/sdp:ro rehearsal=0 neg=none
+efd563aeeafdf28499a3b55a9b0ee8186b3fcf319d103af72302d3ee32bbb8f8  g23-load-aarch64
+fe75391e728455db722ae108dd72d81518cb0b98af12661368c4415b7277a7c5  g23-probe-aarch64
+959724b455c85356e74ea264f3c66a863132e341eddcc9e186e7c3ab8ed4d76f  v2v-g10-resmgr-aarch64
+fb8f250b5368b6972fa4a6b9306a48274cadf6a7367ba66421f788a57465dd89  v2v-ttl-resmgr-aarch64
+[+] round nopol compiled into qnx_target/build_g23/nopol (4 programs)
+== 1 image nopol: OPT_SECPOL=no OPT_POLICY=none
+== 1 boot nopol
+[lock] taken after 0 s
+qemu-system-aarch64: warning: Machine type 'virt-7.2' is deprecated: machines more than 3 years old are subject to deletion after 6 years
+qemu-system-aarch64: terminating on signal 15 from pid 48666 (<unknown process>)
+boot_seconds=127
+[+] saw V2V MINI END
+== 1 compile secpol (clean)
+# G23 compile round secpol 2026-12-14 21:38:20 SDK <local-scratch>/qnx806_side2/sdp:ro rehearsal=0 neg=none
+efd563aeeafdf28499a3b55a9b0ee8186b3fcf319d103af72302d3ee32bbb8f8  g23-load-aarch64
+fe75391e728455db722ae108dd72d81518cb0b98af12661368c4415b7277a7c5  g23-probe-aarch64
+959724b455c85356e74ea264f3c66a863132e341eddcc9e186e7c3ab8ed4d76f  v2v-g10-resmgr-aarch64
+fb8f250b5368b6972fa4a6b9306a48274cadf6a7367ba66421f788a57465dd89  v2v-ttl-resmgr-aarch64
+[+] round secpol compiled into qnx_target/build_g23/secpol (4 programs)
+== 1 image secpol: OPT_SECPOL=secure OPT_POLICY=/workspace/evidence/g23/qnx_secpol.policy.txt
+# image policy 0898876c2ca91973 (container check: 0898876c2ca91973)
+== 1 boot secpol
+[lock] taken after 0 s
+qemu-system-aarch64: warning: Machine type 'virt-7.2' is deprecated: machines more than 3 years old are subject to deletion after 6 years
+qemu-system-aarch64: terminating on signal 15 from pid 48906 (<unknown process>)
+boot_seconds=138
+[+] saw V2V MINI END
+# qemu_image/local/options restored from evidence/g23/qnx_local_options.backup
+PASS nopol compile: no compiler warning or error line
+CHECK nopol compile ALL PASS
+PASS CHK-MARK start True end True done True; carriage returns none
+PASS CHK-MODE mode no (want no), compiled policy file absent
+PASS CHK-TRANS probe transports {'base': 'qnx', 'low': 'qnx', 'same': 'qnx'} (want qnx)
+PASS CHK-SRV server {'present': '1', 'waited_s': '1', 'job': '360466'}
+PASS CHK-RC section rc {'g23_info': 0, 'g23_srv': 0, 'g23_base': 0, 'g23_low': 0, 'g23_same': 0}
+PASS CHK-COUNT base samples 20000 raw 20000 invalid 0 miss 0 capped 0; low samples 20000 raw 20000 invalid 0 miss 0 capped 0; same samples 20000 raw 20000 invalid 0 miss 0 capped 0 (N 20000)
+PASS CHK-STAT on-target figures equal the recomputed ones for 6 condition-metric pairs
+PASS CHK-PRIO probe FIFO/40 above low RR/20, equal to same RR/40; loads {'low': 3, 'same': 3}
+PASS CHK-FAULT kill 1 rc 0 gone 1; crash trigger rc 0, crash line 1, gone 1; ended normally {'2': True}; window 30202872000..44076066992 kill 37293752992 crash 40151588000 (ms after start 7090.9 / 9948.7)
+PASS CHK-GAP low: largest gap in the fault window 21.560 ms (7152 gaps); normal max 41.025 ms (32846 gaps: base 19999, low outside the window 12847); ratio 0.53 (limit 2.0); samples after the crash 9984
+PASS CHK-DENY no: 6 loads; attempts as started 6 (refused EPERM 0, allowed 6), after the uid drop 3729 (refused EPERM 0)
+PASS CHK-SEP release->pulse p99.9 same 31049.0 us vs low 30799.0 us
+CHECK nopol ALL PASS
+INFO nopol [lock] taken after 0 s boot_seconds=127 
+TABLE G23 summary nopol (QEMU emulator times: relative comparisons between conditions only, no hardware real-time claim)
+TABLE | cond | metric | samples | p50 us | p99 us | p99.9 us | max us | invalid | capped | dur ms |
+TABLE |---|---|---|---|---|---|---|---|---|---|
+TABLE | base | rel_to_pulse | 20000 | 92.0 | 154.0 | 210.0 | 640.0 | 0 | 0 | 7820 |
+TABLE | base | devctl_rt | 20000 | 71.0 | 122.0 | 175.0 | 469.0 | 0 | 0 | 7820 |
+TABLE | low | rel_to_pulse | 20000 | 98.0 | 792.0 | 30799.0 | 33129.0 | 0 | 0 | 13873 |
+TABLE | low | devctl_rt | 20000 | 66.0 | 395.0 | 15262.0 | 33710.0 | 0 | 0 | 13873 |
+TABLE | same | rel_to_pulse | 20000 | 100.0 | 12453.0 | 31049.0 | 40157.0 | 0 | 0 | 26992 |
+TABLE | same | devctl_rt | 20000 | 65.0 | 7700.0 | 30837.0 | 39722.0 | 0 | 0 | 26992 |
+TABLE event kill          t_ns=37293752992 ms_after_low_start=7090.9 pid=696342 rc=0
+TABLE event crash-trigger t_ns=40147910000 ms_after_low_start=9945.0 pid=696345 rc=0
+TABLE event crash         t_ns=40151588000 ms_after_low_start=9948.7 pid=696345 rc=-
+TABLE load low/0 frames=276 overruns=0 pre try/ok/EPERM/EACCES=1/1/0/0 post try/ok/EPERM/EACCES=276/0/0/276 no END line
+TABLE load low/1 frames=338 overruns=0 pre try/ok/EPERM/EACCES=1/1/0/0 post try/ok/EPERM/EACCES=338/0/0/338 no END line
+TABLE load low/2 frames=651 overruns=1 pre try/ok/EPERM/EACCES=1/1/0/0 post try/ok/EPERM/EACCES=651/0/0/651 ended
+TABLE load same/0 frames=821 overruns=1 pre try/ok/EPERM/EACCES=1/1/0/0 post try/ok/EPERM/EACCES=821/0/0/821 ended
+TABLE load same/1 frames=822 overruns=0 pre try/ok/EPERM/EACCES=1/1/0/0 post try/ok/EPERM/EACCES=822/0/0/822 ended
+TABLE load same/2 frames=821 overruns=0 pre try/ok/EPERM/EACCES=1/1/0/0 post try/ok/EPERM/EACCES=821/0/0/821 ended
+TABLE denials errno 1 (EPERM) total=0; errno 13 (EACCES) total=3729
+TABLE CSV <local-scratch>/clean_run1/g23/evidence/g23/csv/g23_nopol_{stats,runs,events,denials}.csv
+PASS secpol compile: no compiler warning or error line
+CHECK secpol compile ALL PASS
+PASS CHK-MARK start True end True done True; carriage returns none
+PASS CHK-MODE mode secure (want secure), compiled policy file present
+PASS CHK-TRANS probe transports {'base': 'qnx', 'low': 'qnx', 'same': 'qnx'} (want qnx)
+PASS CHK-SRV server {'present': '1', 'waited_s': '1', 'job': '475154'}
+PASS CHK-RC section rc {'g23_info': 0, 'g23_srv': 0, 'g23_base': 0, 'g23_low': 0, 'g23_same': 0}
+PASS CHK-COUNT base samples 20000 raw 20000 invalid 0 miss 0 capped 0; low samples 20000 raw 20000 invalid 0 miss 0 capped 0; same samples 20000 raw 20000 invalid 0 miss 0 capped 0 (N 20000)
+PASS CHK-STAT on-target figures equal the recomputed ones for 6 condition-metric pairs
+PASS CHK-PRIO probe FIFO/40 above low RR/20, equal to same RR/40; loads {'low': 3, 'same': 3}
+PASS CHK-FAULT kill 1 rc 0 gone 1; crash trigger rc 0, crash line 1, gone 1; ended normally {'2': True}; window 32993636992..47492654000 kill 41419666000 crash 43776694992 (ms after start 8426.0 / 10783.1)
+PASS CHK-GAP low: largest gap in the fault window 12.290 ms (7679 gaps); normal max 40.688 ms (32319 gaps: base 19999, low outside the window 12320); ratio 0.30 (limit 2.0); samples after the crash 9998
+PASS CHK-DENY secure: 6 loads; attempts as started 6 (refused EPERM 6, allowed 0), after the uid drop 4075 (refused EPERM 4075)
+PASS CHK-SEP release->pulse p99.9 same 30581.0 us vs low 30446.0 us
+CHECK secpol ALL PASS
+INFO secpol [lock] taken after 0 s boot_seconds=138 
+TABLE G23 summary secpol (QEMU emulator times: relative comparisons between conditions only, no hardware real-time claim)
+TABLE | cond | metric | samples | p50 us | p99 us | p99.9 us | max us | invalid | capped | dur ms |
+TABLE |---|---|---|---|---|---|---|---|---|---|
+TABLE | base | rel_to_pulse | 20000 | 91.0 | 152.0 | 201.0 | 312.0 | 0 | 0 | 7849 |
+TABLE | base | devctl_rt | 20000 | 71.0 | 121.0 | 166.0 | 292.0 | 0 | 0 | 7849 |
+TABLE | low | rel_to_pulse | 20000 | 98.0 | 1050.0 | 30446.0 | 35270.0 | 0 | 0 | 14499 |
+TABLE | low | devctl_rt | 20000 | 65.0 | 199.0 | 15185.0 | 37862.0 | 0 | 0 | 14499 |
+TABLE | same | rel_to_pulse | 20000 | 99.0 | 13625.0 | 30581.0 | 40714.0 | 0 | 0 | 28690 |
+TABLE | same | devctl_rt | 20000 | 65.0 | 11015.0 | 30463.0 | 32125.0 | 0 | 0 | 28690 |
+TABLE event kill          t_ns=41419666000 ms_after_low_start=8426.0 pid=761878 rc=0
+TABLE event crash-trigger t_ns=43775806992 ms_after_low_start=10782.2 pid=761881 rc=0
+TABLE event crash         t_ns=43776694992 ms_after_low_start=10783.1 pid=761881 rc=-
+TABLE load low/0 frames=300 overruns=0 pre try/ok/EPERM/EACCES=1/0/1/0 post try/ok/EPERM/EACCES=300/0/300/0 no END line
+TABLE load low/1 frames=360 overruns=0 pre try/ok/EPERM/EACCES=1/0/1/0 post try/ok/EPERM/EACCES=360/0/360/0 no END line
+TABLE load low/2 frames=672 overruns=0 pre try/ok/EPERM/EACCES=1/0/1/0 post try/ok/EPERM/EACCES=672/0/672/0 ended
+TABLE load same/0 frames=914 overruns=0 pre try/ok/EPERM/EACCES=1/0/1/0 post try/ok/EPERM/EACCES=914/0/914/0 ended
+TABLE load same/1 frames=915 overruns=0 pre try/ok/EPERM/EACCES=1/0/1/0 post try/ok/EPERM/EACCES=915/0/915/0 ended
+TABLE load same/2 frames=914 overruns=0 pre try/ok/EPERM/EACCES=1/0/1/0 post try/ok/EPERM/EACCES=914/0/914/0 ended
+TABLE denials errno 1 (EPERM) total=4081; errno 13 (EACCES) total=0
+TABLE CSV <local-scratch>/clean_run1/g23/evidence/g23/csv/g23_secpol_{stats,runs,events,denials}.csv
+PASS rounds nopol and secpol ran the same binaries (35bc56a8b9ff9a70)
+# G23 QNX done 2026-12-14 21:40:54 boots rc=0 criteria rc=0: ALL PASS
+G23S PASS 21:40:54
+== j24c 21:40:54 load 2.11 2.86 2.69
+repo_fix/scripts/qnx_rerun.sh: line 162: 48550 Terminated: 15          ( while sleep 20; do
+    f="$(memory_pressure 2>/dev/null | sed -n -E 's/.*free percentage: ([0-9]+)%.*/\1/p')"; if [ -n "${f}" ] && [ "${f}" -lt "${MINFREE}" ]; then
+        echo "ERROR MEMORY-GUARD free ${f}% < ${MINFREE}% at $(date '+%H:%M:%S'): stopping QEMU"; touch "${WD_FLAG}"; pkill -x qemu-system-aarch64;
+    fi;
+done )
+# J24C QNX runs 2026-12-14 21:40:55 rounds 'nopol secpol' dryrun 0
+WARN lint: (101, 1, "ability 'spawn_setuid' not in the known vocabulary")
+WARN lint: (101, 1, "ability 'spawn_setgid' not in the known vocabulary")
+CHECK POLICY-CONNECT PASS connections between J23B types ['j23b_act_t->j23b_gate_t', 'j23b_comm_t->j23b_gate_t', 'j23b_perc_t->j23b_gate_t', 'j23b_planner_t->j23b_gate_t', 'j23b_radio_t->j23b_comm_t', 'j23b_test_t->j23b_gate_t']
+CHECK POLICY-SIGNAL PASS role types with signal / type / uid abilities: none (the planner cannot signal the gate, also as root)
+CHECK POLICY-LAUNCH PASS harness j23b_test_t can start the roles as "on -T <type> -u <uid>:<gid>" and write their key files as their uid: missing none; role types with spawn_setuid/_setgid: none (system grants j24c_sysconn.txt read)
+CHECK POLICY-NOPIPE PASS role types connecting to the pipe manager: none
+CHECK POLICY-NAME PASS names in the path space: j23b_gate_t may register the gate name /dev/name/local/j23b_gate (owners: ['j23b_gate_t']); other J23B types attach: none; missing: none; wildcard: none; channel-type change: none
+CHECK POLICY-SESSION PASS the gate type j23b_gate_t has pgrp in a nonroot ability block: yes (setsid() needs PROCMGR_AID_PGRP; without its own session any process of the harness's session, the planner too, may SIGCONT the gate whatever the uids)
+CHECK POLICY-PRIO PASS gate max 70, act max 70, other J23B types max planner 63, comm 63, radio 63, perc 63, load 63, test 63; no violation
+INFO POLICY-PRIO system types of the learned base policy above 63 (outside the J23B claim): v2v_resmgr_t:70
+CHECK POLICY-RESMGR PASS resmgr=v2v_resmgr_t path=/dev/v2v_ttl clients=['j23b_gate_t', 'j23b_test_t']; no violation
+CHECK policy ALL PASS
+PREFLIGHT selftest: only GC-BUDGET NOT-JUDGED failed (J23D baseline missing) -> continue
+# J24C compile round nopol 2026-12-14 21:40:55 SDK <local-scratch>/qnx806_side2/sdp:ro rehearsal=0
+[+] round nopol compiled into qnx_target/build_j24c/nopol (16 programs; binaries.sha256 ae1e95aa436c57b9)
+[lock] taken after 0 s
+qemu-system-aarch64: warning: Machine type 'virt-7.2' is deprecated: machines more than 3 years old are subject to deletion after 6 years
+qemu-system-aarch64: terminating on signal 15 from pid 49274 (<unknown process>)
+boot_seconds=85
+[+] saw V2V MINI END (guard END seen at line 866)
+PASS nopol:BOOT-MARK start=True end=True usb=no secpol_file=True resmgr_dev=True
+PASS nopol:GA-UNIT j24c_ga:rc=0 j24c_ga_dev:rc=0 j24c_j23b:rc=0 j24c_neg_resv:OK j24c_neg_hash:OK j24c_neg_cell:OK j24c_neg_def:OK j24c_neg_down:OK
+PASS nopol:GA-DOWN-QNX resv_down_in_log=True fb_or_down=True
+PASS nopol:J24C-PROC rc=0 loop_p99_present=True
+PASS nopol:GC-PROBE secpol=0 rp_bad=none tc_bad=none gate_alive=1 dummy_alive_before=1 dummy_exited=1
+FAIL nopol:GC-BUDGET NOT-JUDGED J23D baseline missing (evidence/j24c_inputs/j23d_qnx_nopol.serial.clean.log is not in the repo) | n_low=20000 n_same=20000 p99_low=1050.0us p99_same=13625.0us (p99_sep=12.98x(>=2.0x) p999 same=30581.0us vs low=30446.0us)
+INFO nopol: CHECK GT-HS2MAP PASS n=210(min=200,idx=207) T_switch p50=9ms p99=12ms max=14ms(budget=120ms) wo=0 post_commit_ill=0 ctr_delta=0 trans_ok=1
+INFO nopol: CHECK GT-MAP2RET PASS n=210(min=200,idx=207) T_switch p50=9ms p99=12ms max=13ms(budget=120ms) wo=0 post_commit_ill=0 ctr_delta=0 trans_ok=1
+INFO nopol: CHECK GT ALL PASS total_episodes=420
+PASS nopol:GT-SW episodes=420 (4 configs x 105 target)
+CHECK nopol FAILURES
+INFO merge-policy: learned for j23b_act_t, not granted (review; G17d table in A_NOTES_G17.md): channel_connect:j23b_comm_t
+INFO merge-policy: learned for j23b_load_t, not granted (review; G17d table in A_NOTES_G17.md): signal:15 channel_connect:j23b_comm_t
+INFO merge-policy: learned for j23b_perc_t, not granted (review; G17d table in A_NOTES_G17.md): channel_connect:j23b_comm_t
+INFO merge-policy: learned for j23b_planner_t, not granted (review; G17d table in A_NOTES_G17.md): signal:0,15,25 signal:0,25(root) channel_connect:j23b_comm_t
+INFO merge-policy: learned for j23b_radio_t, not granted (review; G17d table in A_NOTES_G17.md): network/jailroot
+WARN merge-policy: learned system-service connection of j23b_radio_t not covered by the reviewed grants (add it to the system-grants file with a reason, or the secure round may lose it): channel_connect:io_sock_t
+INFO merge-policy: test harness type (outside the isolation claims) j23b_test_t kept spawn_setuid:1310-1316 spawn_setgid:1310-1316 setuid:1310-1311,1314 setgid:1310-1311,1314 spawn fork prot_exec signal:0,9,15-16,23 map_fixed channel_connect:devb_t,random_t,pipe_t; removed channel_connect:j23b_gate_t settypeid:j23b_gate_t settypeid:j23b_act_t settypeid:j23b_comm_t settypeid:j23b_planner_t settypeid:j23b_load_t settypeid:j23b_radio_t settypeid:j23b_perc_t; not in the reviewed seed, dropped iofunc/chown
+WARN merge-policy: learned for the test harness type but not in its reviewed seed in the policy (dropped; add it to the seed with a reason if the test drivers need it): j23b_test_t (root block): iofunc/chown
+INFO merge-policy: 0 console / non-policy lines dropped (-), 0 statements that do not parse dropped
+PASS merge-policy: 106 learned statements, 87 kept (26 system type declarations), 19 dropped (subject one of j23b_act_t,j23b_comm_t,j23b_gate_t,j23b_load_t,j23b_perc_t,j23b_planner_t,j23b_radio_t,j23b_test_t,v2v_resmgr_t), 0 console lines dropped, 0 unparsable dropped; 10 reviewed grants, 1 test-type rules; combined policy syntax check PASS (129 statements, 35 types)
+WARN lint: (107, 1, "ability 'spawn_setuid' not in the known vocabulary")
+WARN lint: (107, 1, "ability 'spawn_setgid' not in the known vocabulary")
+WARN lint: (504, 1, "ability 'spawn_setuid' not in the known vocabulary")
+WARN lint: (504, 1, "ability 'spawn_setgid' not in the known vocabulary")
+CHECK POLICY-CONNECT PASS connections between J23B types ['j23b_act_t->j23b_gate_t', 'j23b_comm_t->j23b_gate_t', 'j23b_perc_t->j23b_gate_t', 'j23b_planner_t->j23b_gate_t', 'j23b_radio_t->j23b_comm_t', 'j23b_test_t->j23b_gate_t']
+CHECK POLICY-SIGNAL PASS role types with signal / type / uid abilities: none (the planner cannot signal the gate, also as root)
+CHECK POLICY-LAUNCH PASS harness j23b_test_t can start the roles as "on -T <type> -u <uid>:<gid>" and write their key files as their uid: missing none; role types with spawn_setuid/_setgid: none (system grants j24c_sysconn.txt absent: inline)
+CHECK POLICY-NOPIPE PASS role types connecting to the pipe manager: none
+CHECK POLICY-NAME PASS names in the path space: j23b_gate_t may register the gate name /dev/name/local/j23b_gate (owners: ['j23b_gate_t']); other J23B types attach: none; missing: none; wildcard: none; channel-type change: none
+CHECK POLICY-SESSION PASS the gate type j23b_gate_t has pgrp in a nonroot ability block: yes (setsid() needs PROCMGR_AID_PGRP; without its own session any process of the harness's session, the planner too, may SIGCONT the gate whatever the uids)
+CHECK POLICY-PRIO PASS gate max 70, act max 70, other J23B types max planner 63, comm 63, radio 63, perc 63, load 63, test 63; no violation
+INFO POLICY-PRIO system types of the learned base policy above 63 (outside the J23B claim): devb_t:66 devb_t__run:66 random_t:66 random_t__run:66 v2v_resmgr_t:70
+CHECK POLICY-RESMGR PASS resmgr=v2v_resmgr_t path=/dev/v2v_ttl clients=['j23b_gate_t', 'j23b_test_t']; no violation
+CHECK policy ALL PASS
+# J24C compile round secpol 2026-12-14 21:43:18 SDK <local-scratch>/qnx806_side2/sdp:ro rehearsal=0
+[+] round secpol compiled into qnx_target/build_j24c/secpol (16 programs; binaries.sha256 ae1e95aa436c57b9)
+[lock] taken after 0 s
+qemu-system-aarch64: warning: Machine type 'virt-7.2' is deprecated: machines more than 3 years old are subject to deletion after 6 years
+qemu-system-aarch64: terminating on signal 15 from pid 49519 (<unknown process>)
+boot_seconds=86
+[+] saw V2V MINI END (guard END seen at line 863)
+PASS secpol:BOOT-MARK start=True end=True usb=no secpol_file=True resmgr_dev=True
+PASS secpol:GA-UNIT j24c_ga:rc=0 j24c_ga_dev:rc=0 j24c_j23b:rc=0 j24c_neg_resv:OK j24c_neg_hash:OK j24c_neg_cell:OK j24c_neg_def:OK j24c_neg_down:OK
+PASS secpol:GA-DOWN-QNX resv_down_in_log=True fb_or_down=True
+PASS secpol:J24C-PROC rc=0 loop_p99_present=True
+PASS secpol:GC-PROBE secpol=1 rp_bad=none tc_bad=none gate_alive=1 dummy_alive_before=1 dummy_exited=1
+FAIL secpol:GC-BUDGET NOT-JUDGED J23D baseline missing (evidence/j24c_inputs/j23d_qnx_nopol.serial.clean.log is not in the repo) | n_low=20000 n_same=20000 p99_low=1050.0us p99_same=13625.0us (p99_sep=12.98x(>=2.0x) p999 same=30581.0us vs low=30446.0us)
+INFO secpol: CHECK GT-HS2MAP PASS n=210(min=200,idx=207) T_switch p50=9ms p99=13ms max=13ms(budget=120ms) wo=0 post_commit_ill=0 ctr_delta=0 trans_ok=1
+INFO secpol: CHECK GT-MAP2RET PASS n=210(min=200,idx=207) T_switch p50=9ms p99=12ms max=14ms(budget=120ms) wo=0 post_commit_ill=0 ctr_delta=0 trans_ok=1
+INFO secpol: CHECK GT ALL PASS total_episodes=420
+PASS secpol:GT-SW episodes=420 (4 configs x 105 target)
+CHECK secpol FAILURES
+J24C PASS-EXCEPT-NOT-JUDGED (only GC-BUDGET NOT-JUDGED failed: J23D baseline not in the repository; GT-SW passed in both rounds) 21:45:36
+== summary
+repo_fix/scripts/qnx_rerun.sh: line 178: 49166 Terminated: 15          ( while sleep 20; do
+    f="$(memory_pressure 2>/dev/null | sed -n -E 's/.*free percentage: ([0-9]+)%.*/\1/p')"; if [ -n "${f}" ] && [ "${f}" -lt "${MINFREE}" ]; then
+        echo "ERROR MEMORY-GUARD free ${f}% < ${MINFREE}% at $(date '+%H:%M:%S'): stopping QEMU"; touch "${WD_FLAG}"; pkill -x qemu-system-aarch64;
+    fi;
+done )
+summary: clean_run1/RERUN_SUMMARY.txt
+=== qnx_rerun ALL REQUESTED STEPS DONE 2026-12-14 21:45:36

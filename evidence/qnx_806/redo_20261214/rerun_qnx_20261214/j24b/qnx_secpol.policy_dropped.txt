@@ -1,0 +1,89 @@
+# G17d: what --merge-policy left out of the combined policy (review; nothing here is used)
+# ---- console lines and other non-policy text in the dump (0)
+# ---- statements that do not parse (0)
+# ---- rules the develop boot learned for the G17 types (NOT used; the G17 policy and the reviewed grants are used)
+type j23b_act_t;
+type j23b_comm_t;
+type j23b_gate_t;
+type j23b_load_t;
+type j23b_perc_t;
+type j23b_planner_t;
+type j23b_radio_t;
+type j23b_test_t;
+allow j23b_act_t self:ability {
+    nonroot
+    prot_exec
+    priority:0-65
+    connection
+    map_fixed
+    channel_connect:j23b_gate_t,j23b_comm_t
+};
+allow_attach j23b_comm_t {
+    /dev/name/local/j23b_comm
+};
+allow j23b_comm_t self:ability {
+    nonroot
+    prot_exec
+    connection
+    map_fixed
+    public_channel
+    channel_connect:j23b_gate_t
+};
+allow_attach j23b_gate_t {
+    /dev/name/local/j23b_gate
+};
+allow j23b_gate_t self:ability {
+    nonroot
+    prot_exec
+    priority:0-66
+    pgrp
+    map_fixed
+    public_channel
+};
+allow j23b_load_t self:ability {
+    nonroot
+    prot_exec
+    priority:0-67
+    signal:15
+    map_fixed
+    channel_connect:j23b_comm_t
+};
+allow j23b_perc_t self:ability {
+    nonroot
+    prot_exec
+    connection
+    map_fixed
+    channel_connect:j23b_gate_t,j23b_comm_t
+};
+allow j23b_planner_t self:ability {
+    nonroot
+    prot_exec
+    connection
+    signal:0,15,25
+    map_fixed
+    channel_connect:j23b_gate_t,j23b_comm_t
+};
+allow j23b_planner_t self:ability {
+    signal:0,25
+};
+allow j23b_radio_t self:ability {
+    nonroot
+    prot_exec
+    map_fixed
+    channel_connect:io_sock_t,j23b_comm_t
+    network/jailroot
+};
+allow j23b_test_t self:ability {
+    spawn_setuid:1310-1316
+    spawn_setgid:1310-1316
+    setuid:1310-1311,1314
+    setgid:1310-1311,1314
+    spawn
+    fork
+    prot_exec
+    signal:0,9,15-16,23
+    map_fixed
+    channel_connect:devb_t,random_t,pipe_t,j23b_gate_t
+    settypeid:j23b_gate_t,j23b_act_t,j23b_comm_t,j23b_planner_t,j23b_load_t,j23b_radio_t,j23b_perc_t
+    iofunc/chown
+};

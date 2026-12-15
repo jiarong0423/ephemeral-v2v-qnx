@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="QNX-Ephemeral-V2V One Story Three Numbers">
+  <rect width="1200" height="340" rx="16" fill="#0b1120"/>
+  <text x="44" y="50" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="24" font-weight="800">One Story, Three Measured QNX 8.0.6 Results (QEMU, 2026-12-14)</text>
+  <text x="44" y="76" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="13.5">Narrow-lane standoff → /dev/v2v_ttl lane reservation + gate 500 ms permit → each fault has its own measured response</text>
+
+  <rect x="44" y="102" width="356" height="202" rx="12" fill="#131c31" stroke="#34d399" stroke-width="1.5"/>
+  <text x="64" y="134" fill="#34d399" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800">1. TWO CARS, SECPOL ON IN BOTH</text>
+  <text x="64" y="184" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="36" font-weight="800">18/18 · 508 ms</text>
+  <text x="64" y="218" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="13">Other car silent → brake 508 ms (stop 801 ms)</text>
+  <text x="64" y="242" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="13">Same-car gate dead (1 VM): 5.0 / 8.0 ms</text>
+  <text x="64" y="266" fill="#fb7185" font-family="system-ui,sans-serif" font-size="13">vs 449.5 ms expiry (stop 301 vs 546 ms)</text>
+
+  <rect x="422" y="102" width="356" height="202" rx="12" fill="#131c31" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="442" y="134" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800">2. TIMERDELEGATE CPU OFFLINE</text>
+  <text x="442" y="184" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="36" font-weight="800">50/s vs 0.3/s</text>
+  <text x="442" y="218" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="13">Timer's CPU offline · 3/3 boots · separate suite</text>
+  <text x="442" y="242" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="13">49.7–50.4 sweeps/s during offline</text>
+  <text x="442" y="266" fill="#fb7185" font-family="system-ui,sans-serif" font-size="13">vs 0.3 sweeps/s without (~150× drop)</text>
+
+  <rect x="800" y="102" width="356" height="202" rx="12" fill="#131c31" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="820" y="134" fill="#fbbf24" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800">3. PRIORITY INHERITANCE FLOOD</text>
+  <text x="820" y="184" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="36" font-weight="800">0.27–0.72 ms</text>
+  <text x="820" y="218" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="13">p99 · priority-40 test client · secpol=secure</text>
+  <text x="820" y="242" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="13">900 / 900 served at prio 40 (3 boots)</text>
+  <text x="820" y="266" fill="#fb7185" font-family="system-ui,sans-serif" font-size="13">vs 1,041–1,207 ms OFF (&gt; 500 ms permit)</text>
+</svg>

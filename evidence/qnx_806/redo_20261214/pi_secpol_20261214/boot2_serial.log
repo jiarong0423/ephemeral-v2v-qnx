@@ -1,0 +1,56 @@
+FOUND GICv3 ITS
+** CPU 0 PE is not awake
+** CPU 1 PE is not awake
+---> Loading security policy
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - 
+ target=0 lun=0     Direct-Access(0) - VIRTIO  Rev: 
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+[rev] source revision brake-4ec95ff462e52f16 (content hash of qnx_target/src, tests, include, Makefile)
+[variant] c
+=== V2V MINI START ===
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le
+[BRAKE] mode secpol=secure
+J23B-SECPOL-FILE present
+[PI] binaries: 3
+=== [QNXRUN] pi_on ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/pi_on tag pi_on mode secpol trials 2 timing 0 root 1 on 1 policy_model 0 neg 0x0
+J23B-PI base_planner_p5 n=100 fail=0 client_prio=5 served_prio=5..40 served_eq=59 p50_ns=533008 p99_ns=1234992 max_ns=1770000
+J23B-PI base_act_p40 n=300 fail=0 client_prio=40 served_prio=40..40 served_eq=300 p50_ns=407008 p99_ns=1004000 max_ns=1986992
+J23B-PI load_act_p40 n=300 fail=0 client_prio=40 served_prio=40..40 served_eq=300 p50_ns=120000 p99_ns=722000 max_ns=51372000
+J23B-PI load_planner_flood n=1951 fail=0 client_prio=5 served_prio=5..40 served_eq=1943 p50_ns=70000 p99_ns=44198000 max_ns=797182992
+J23B-PI gate CHANNEL name=/dev/name/local/j23b_gate chid=1 flags=0x8 fixed_priority=0 base_prio=10
+J23B-PI model pi=1 base n=500 p99_us=60 max_us=60 served_eq_pct=100 | load n=500 p99_us=60 max_us=60 served_eq_pct=100
+CHECK J23B-PI PASS high-priority (40) requests served at 40, low-priority (5) requests never below 5: base_planner_p5 n=100 at_own_prio=59 (59%) min_served=5 p99=1234us; base_act_p40 n=300 at_own_prio=300 (100%) min_served=40 p99=1004us; load_act_p40 n=300 at_own_prio=300 (100%) min_served=40 p99=722us; base p99 1004 us, load p99 722 us (delay: J23B-PI-COMPARE against the fixed-priority control)
+# J23B process test ALL PASS
+[QNXRUN] pi_on rc=0
+=== [QNXRUN] pi_off ===
+# J24 A on (gate 66, act 65, timer pulse 66) J24_NEG 0x0
+# J23B process test bindir /system/bin logdir /tmp/j23b/pi_off tag pi_off mode secpol trials 2 timing 0 root 1 on 1 policy_model 0 neg 0x0
+J23B-PI base_planner_p5 n=100 fail=0 client_prio=5 served_prio=10..10 served_eq=0 p50_ns=566992 p99_ns=1298000 max_ns=3101008
+J23B-PI base_act_p40 n=300 fail=0 client_prio=40 served_prio=10..10 served_eq=0 p50_ns=417008 p99_ns=845008 max_ns=2706000
+J23B-PI load_act_p40 n=300 fail=0 client_prio=40 served_prio=10..10 served_eq=0 p50_ns=92180000 p99_ns=1134996000 max_ns=1821016000
+J23B-PI load_planner_flood n=3379 fail=0 client_prio=5 served_prio=10..10 served_eq=0 p50_ns=66000 p99_ns=653690992 max_ns=2595589008
+J23B-PI gate CHANNEL name=/dev/name/local/j23b_gate chid=1 flags=0x9 fixed_priority=1 base_prio=10
+J23B-PI model pi=1 base n=500 p99_us=60 max_us=60 served_eq_pct=100 | load n=500 p99_us=60 max_us=60 served_eq_pct=100
+CHECK J23B-PI FAIL high-priority (40) requests served at 40, low-priority (5) requests never below 5: base_planner_p5 n=100 at_own_prio=0 (0%) min_served=10 p99=1298us; base_act_p40 n=300 at_own_prio=0 (0%) min_served=10 p99=845us; load_act_p40 n=300 at_own_prio=0 (0%) min_served=10 p99=1134996us; base p99 845 us, load p99 1134996 us (delay: J23B-PI-COMPARE against the fixed-priority control)
+# J23B process test FAIL
+[QNXRUN] pi_off rc=1
+[SECPOL-SLOG] start
+[SECPOL-SLOG] end
+[PI] done
+=== V2V MINI END ===
+
+To exit QEMU, type <ctrl>a x
+
+Process count:20
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:09:47EDT QEMU_virt aarch64le

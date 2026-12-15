@@ -1,0 +1,4 @@
+tag,cond,samples,n,invalid,miss,reanchor,capped,dur_ms,start_ns,end_ns,maxgap_ns,probe_policy,probe_prio,member_policy,member_prio
+secpol,base,20000,20000,0,0,0,0,7849,12470124992,20319432000,904992,FIFO,40,FIFO,40
+secpol,low,20000,20000,0,0,0,0,14499,32993636992,47492654000,40688000,FIFO,40,FIFO,40
+secpol,same,20000,20000,0,0,0,0,28690,80187434000,108878260000,41552000,FIFO,40,FIFO,40
